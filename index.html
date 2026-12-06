@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>📖 中文認字小遊戲</title>
+<meta name="description" content="聽住發音，揀啱答案 — 邊玩邊學嘅中文認字遊戲">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4a9df8">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="認字遊戲">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { height:100%; }
@@ -464,6 +471,14 @@ document.querySelectorAll('.levelsel button').forEach(b=>{
 document.getElementById('resBtns').onclick=()=>{ document.getElementById('result').style.display='none'; startGame(mode,level); };
 document.getElementById('resMenu').onclick=exitGame;
 document.getElementById('exit').onclick=exitGame;
+
+// ---- PWA：註冊 service worker（離線可玩；https 或 localhost 先有意義） ----
+if ('serviceWorker' in navigator &&
+    (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
 </script>
 </body>
 </html>

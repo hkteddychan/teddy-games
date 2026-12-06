@@ -1,0 +1,16 @@
+{
+  "name": "中文認字小遊戲",
+  "short_name": "認字遊戲",
+  "description": "聽住發音，揀啱答案 — 邊玩邊學嘅中文認字遊戲",
+  "lang": "zh-Hant",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e8f4ff",
+  "theme_color": "#4a9df8",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
