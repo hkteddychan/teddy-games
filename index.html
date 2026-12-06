@@ -7,7 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>小學生數學練習｜文字題</title>
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="apple-touch-icon" href="icons/icon.svg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#e8f5e9,#f1f8e9);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
@@ -206,6 +208,29 @@ let selGrade=null;
 let questions=[], qi=0, correct=0, totalAns=0;
 let digitVals=[]; // 每步 digit 值
 
+/* ═══════════ 進度／最佳紀錄（localStorage，refresh 唔會清零） ═══════════ */
+const LS_BEST='pmp-best-v1';   // 每年級最佳 X/10＋星星＋次數
+const LS_GRADE='pmp-grade';    // 記住上次揀嘅年級
+function loadBest(){
+  try{ return JSON.parse(localStorage.getItem(LS_BEST))||{} }catch(e){ return {} }
+}
+function starsFor(pct){ return pct>=.9?3:pct>=.7?2:1 }
+function saveRecord(){
+  // showResult() 先會行到——寫最佳紀錄＋累計次數
+  try{
+    const b=loadBest(), g=String(selGrade), stars=starsFor(correct/ROUND);
+    const prev=b[g]||{best:0,stars:0,plays:0};
+    b[g]={ best: Math.max(prev.best||0, correct),
+           stars: Math.max(prev.stars||0, stars),
+           plays: (prev.plays||0)+1,
+           last: Date.now() };
+    localStorage.setItem(LS_BEST, JSON.stringify(b));
+  }catch(e){}
+}
+function restoreGrade(){
+  try{ const g=+localStorage.getItem(LS_GRADE); if(GRADES.some(x=>x.id===g)) selGrade=g; }catch(e){}
+}
+
 /* ═══════════ 題目生成 ═══════════ */
 function ri(a,b){return Math.floor(Math.random()*(b-a+1))+a}
 function genCore(grade){
@@ -325,6 +350,7 @@ function showResult(){
   document.getElementById('scr-quiz').classList.remove('active');
   const steps=ROUND;
   const pct=correct/steps;
+  saveRecord();  // 寫 localStorage：每年級最佳 X/10＋星星＋次數
   document.getElementById('r-score').textContent=`${correct}/${steps}`;
   document.getElementById('r-detail').textContent=`完成 ${qi} 題，每題只答一次，共答啱 ${correct} 題`;
   document.getElementById('r-stars').textContent=pct>=.9?'⭐⭐⭐':pct>=.7?'⭐⭐':'⭐';
@@ -335,10 +361,17 @@ function showResult(){
 
 /* ═══════════ 事件 ═══════════ */
 function renderMenu(){
-  document.getElementById('grade-row').innerHTML=GRADES.map(g=>
-    `<div class="grade-chip ${selGrade===g.id?'selected':''}" data-g="${g.id}">${g.name}<small>${g.desc}</small></div>`
-  ).join('');
-  document.querySelectorAll('.grade-chip').forEach(g=>g.addEventListener('click',()=>{selGrade=+g.dataset.g;renderMenu();}));
+  const best=loadBest();
+  document.getElementById('grade-row').innerHTML=GRADES.map(g=>{
+    const r=best[g.id];
+    const rec=r?`<small>${r.best}/${ROUND} 題・${'⭐'.repeat(r.stars)||'—'}${r.plays?`・玩過 ${r.plays} 次`:''}</small>`:`<small>${g.desc}</small>`;
+    return `<div class="grade-chip ${selGrade===g.id?'selected':''}" data-g="${g.id}">${g.name}${rec}</div>`;
+  }).join('');
+  document.querySelectorAll('.grade-chip').forEach(g=>g.addEventListener('click',()=>{
+    selGrade=+g.dataset.g;
+    try{ localStorage.setItem(LS_GRADE, String(selGrade)) }catch(e){}
+    renderMenu();
+  }));
   document.getElementById('launch-btn').disabled=!selGrade;
 }
 document.getElementById('launch-btn').addEventListener('click',()=>{qi=0;correct=0;totalAns=0;buildRound();renderQ();go('scr-quiz');});
@@ -346,7 +379,16 @@ document.getElementById('word-read-btn').addEventListener('click',()=>{const q=q
 document.getElementById('r-again').addEventListener('click',()=>{qi=0;correct=0;totalAns=0;buildRound();renderQ();go('scr-quiz');});
 document.getElementById('r-menu').addEventListener('click',()=>{go('scr-menu');renderMenu();});
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+restoreGrade();
 renderMenu();
+
+// ---- PWA：註冊 service worker（離線可玩；https 或 localhost 先有意義） ----
+if ('serviceWorker' in navigator &&
+    (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
 </script>
 </body>
 </html>
