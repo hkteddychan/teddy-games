@@ -5,7 +5,7 @@
 //   activate 時刪走舊 cache（見下方 activate）。
 // ★ Capacitor／D1 bundle 預留：包 app 後將 BUNDLE_KEY 改做 bundle 版本 key
 //   （例如 'd1-2026w50'），bundle 更新時 bump 就成個 cache 換代，策略唔使改。
-const VERSION = 'v1';
+const VERSION = 'v2';
 const BUNDLE_KEY = 'web';                      // 預留 bundle 版本 key
 const CACHE_NAME = `pmp-${BUNDLE_KEY}-${VERSION}`;
 
@@ -13,6 +13,7 @@ const CACHE_NAME = `pmp-${BUNDLE_KEY}-${VERSION}`;
 const PRECACHE = [
   './',
   './index.html',
+  './app.js',
   './manifest.json',
   './icons/icon.svg',
 ];
