@@ -130,6 +130,14 @@ body{color:var(--ink);background:radial-gradient(ellipse at 15% 0%,#dff3e7 0,tra
 .result-btn.secondary{color:#176246;border-color:#8cbea0;background:transparent}
 button:focus-visible,.grade-chip:focus-visible{outline:3px solid #e6a23c;outline-offset:3px}
 @media(max-width:560px){#app{padding:10px}.screen{padding:8px}.grade-row{grid-template-columns:repeat(2,minmax(0,1fr))}.grade-chip{padding:13px 8px}#calc-card{min-height:220px;padding:20px 14px}#word-card{padding:13px 14px}#header h1{font-size:1rem}}
+
+/* 分享（issue #1） */
+#r-share{margin-top:10px}
+.mini-share{margin-top:14px;padding:10px 24px;font-size:.92rem;font-weight:700;border-radius:999px;border:2px solid #21805b;background:#fff;color:#176246;cursor:pointer;transition:transform .15s}
+.mini-share:hover{transform:translateY(-1px)}
+.mini-share:active{transform:scale(.96)}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:rgba(16,46,32,.92);color:#fff;padding:12px 22px;border-radius:24px;font-size:.9rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:86%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -152,6 +160,7 @@ button:focus-visible,.grade-chip:focus-visible{outline:3px solid #e6a23c;outline
     <div class="grade-label">📚 揀年級</div>
     <div class="grade-row" id="grade-row"></div>
     <button class="launch-btn" id="launch-btn" disabled>🚀 開始練習</button>
+    <button class="mini-share" id="share-app">📤 分享俾朋友</button>
   </div>
 
   <!-- 答題 -->
@@ -188,6 +197,7 @@ button:focus-visible,.grade-chip:focus-visible{outline:3px solid #e6a23c;outline
       <div class="result-stars" id="r-stars">☆☆☆</div>
       <div class="result-msg" id="r-msg"></div>
       <button class="result-btn" id="r-again">🔁 再玩一次</button>
+      <button class="result-btn secondary" id="r-share">📤 分享成績卡</button>
       <button class="result-btn secondary" id="r-menu">🏠 返主選單</button>
     </div>
   </div>
@@ -351,6 +361,7 @@ function showResult(){
   const steps=ROUND;
   const pct=correct/steps;
   saveRecord();  // 寫 localStorage：每年級最佳 X/10＋星星＋次數
+  lastResult={grade:selGrade, correct, total:steps, pct, stars:pct>=.9?3:pct>=.7?2:1};  // 分享成績卡用
   document.getElementById('r-score').textContent=`${correct}/${steps}`;
   document.getElementById('r-detail').textContent=`完成 ${qi} 題，每題只答一次，共答啱 ${correct} 題`;
   document.getElementById('r-stars').textContent=pct>=.9?'⭐⭐⭐':pct>=.7?'⭐⭐':'⭐';
@@ -378,6 +389,133 @@ document.getElementById('launch-btn').addEventListener('click',()=>{qi=0;correct
 document.getElementById('word-read-btn').addEventListener('click',()=>{const q=questions[qi];if(q)speakWord(q.word.text);});
 document.getElementById('r-again').addEventListener('click',()=>{qi=0;correct=0;totalAns=0;buildRound();renderQ();go('scr-quiz');});
 document.getElementById('r-menu').addEventListener('click',()=>{go('scr-menu');renderMenu();});
+/* ═══════════ 分享（issue #1）：結果畫面分享成績卡＋主選單分享 app ═══════════ */
+// 優先 navigator.share（包 Capacitor 後行原生分享 sheet）；支援 file share 就分享
+// canvas 成績卡圖；再唔得就分享文字＋連結；連 Web Share 都冇就 clipboard copy＋toast。
+const APP_URL='https://hkteddychan.github.io/primary-math-practice/';
+let lastResult=null;
+
+function roundRect(x,x0,y0,w,h,r){
+  x.beginPath();
+  x.moveTo(x0+r,y0);
+  x.arcTo(x0+w,y0,x0+w,y0+h,r);
+  x.arcTo(x0+w,y0+h,x0,y0+h,r);
+  x.arcTo(x0,y0+h,x0,y0,r);
+  x.arcTo(x0,y0,x0+w,y0,r);
+  x.closePath();
+}
+
+function drawScoreCard(r){
+  // 720x960 成績卡：app 名＋年級＋答啱 X/10＋星星＋插圖＋連結
+  const W=720,H=960, c=document.createElement('canvas');
+  c.width=W; c.height=H;
+  const x=c.getContext('2d');
+  // 背景漸變（綠色主題）
+  const bg=x.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,'#43a047'); bg.addColorStop(1,'#2e7d32');
+  x.fillStyle=bg; x.fillRect(0,0,W,H);
+  // 裝飾圓
+  x.globalAlpha=.15; x.fillStyle='#fff';
+  [[86,120,66],[636,878,88],[606,138,44],[112,846,38]].forEach(p=>{
+    x.beginPath(); x.arc(p[0],p[1],p[2],0,7); x.fill();
+  });
+  x.globalAlpha=1;
+  // 白卡
+  const cx0=48, cy0=60, cw=W-96, ch=H-150;
+  x.fillStyle='#fff';
+  roundRect(x,cx0,cy0,cw,ch,36); x.fill();
+  // 插圖：算盤 emoji
+  x.textAlign='center'; x.textBaseline='middle';
+  x.font='120px sans-serif';
+  x.fillText('🧮', W/2, cy0+160);
+  // app 名
+  x.fillStyle='#176246';
+  x.font='bold 46px -apple-system,"PingFang HK","Microsoft JhengHei",sans-serif';
+  x.fillText('小學生數學練習', W/2, cy0+272);
+  // 年級
+  const g=(GRADES.find(g=>g.id===r.grade)||{}).name||'';
+  x.fillStyle='#6b86a8'; x.font='30px sans-serif';
+  x.fillText(g+(g?' · ':'')+'文字題練習', W/2, cy0+332);
+  // 答啱 X/10
+  x.fillStyle='#1a3a2a'; x.font='bold 92px sans-serif';
+  x.fillText('答啱 '+r.correct+'/'+r.total, W/2, cy0+460);
+  // 百分比
+  x.fillStyle='#2e7d32'; x.font='bold 42px sans-serif';
+  x.fillText(Math.round(r.pct*100)+' 分', W/2, cy0+552);
+  // 星星
+  x.font='64px sans-serif';
+  x.fillText('⭐'.repeat(r.stars||1), W/2, cy0+646);
+  // 連結（卡外底部）
+  x.fillStyle='rgba(255,255,255,.92)'; x.font='26px sans-serif';
+  x.fillText(APP_URL.replace('https://',''), W/2, H-46);
+  return c;
+}
+
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).then(()=>true).catch(()=>legacyCopy(t));
+  }
+  return Promise.resolve(legacyCopy(t));
+}
+function legacyCopy(t){
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=t;
+    ta.style.cssText='position:fixed;opacity:0;left:-999px;top:0';
+    document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }catch(e){ return false; }
+}
+
+let toastTimer=null;
+function toast(msg){
+  let el=document.getElementById('toast');
+  if(!el){ el=document.createElement('div'); el.id='toast'; document.body.appendChild(el); }
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'), 2600);
+}
+
+async function shareScore(){
+  const r=lastResult; if(!r) return;
+  const g=(GRADES.find(g=>g.id===r.grade)||{}).name||'';
+  const text='我喺「小學生數學練習」做'+g+'，答啱 '+r.correct+'/'+r.total+' 題'+'⭐'.repeat(r.stars||1)+'，一齊嚟練習呀！\n'+APP_URL;
+  // 1) canvas 成績卡圖＋原生分享
+  try{
+    const blob=await new Promise((res,rej)=>
+      drawScoreCard(r).toBlob(b=>b?res(b):rej(new Error('toBlob')), 'image/png'));
+    const file=new File([blob],'score-card.png',{type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:'小學生數學練習', text});
+      return;
+    }
+  }catch(e){ if(e && e.name==='AbortError') return; }   // 用戶取消，唔好再跌落其他方式
+  // 2) 純文字原生分享
+  if(navigator.share){
+    try{ await navigator.share({title:'小學生數學練習', text}); return; }
+    catch(e){ if(e && e.name==='AbortError') return; }
+  }
+  // 3) 後備：clipboard copy＋toast
+  const ok=await copyText(text);
+  toast(ok?'📋 已複製成績，貼俾朋友啦！':'分享未支援，可以截圖分享');
+}
+
+async function shareApp(){
+  const text='呢個「小學生數學練習」好好玩，讀文字題計答案，快啲一齊嚟練習！\n'+APP_URL;
+  if(navigator.share){
+    try{ await navigator.share({title:'小學生數學練習', text}); return; }
+    catch(e){ if(e && e.name==='AbortError') return; }
+  }
+  const ok=await copyText(text);
+  toast(ok?'📋 已複製連結，貼俾朋友啦！':'連結：'+APP_URL);
+}
+
+document.getElementById('r-share').addEventListener('click',shareScore);
+document.getElementById('share-app').addEventListener('click',shareApp);
+
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
 restoreGrade();
 renderMenu();
