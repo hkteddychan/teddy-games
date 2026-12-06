@@ -61,8 +61,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft Jheng
 .vertical-calc{font-family:ui-monospace,Menlo,monospace;font-size:2rem;font-weight:700;color:#333;display:inline-block;line-height:1.45;text-align:right}
 .vertical-calc .vc-line{border-bottom:3px solid #333;padding:0 18px}
 /* Digit input */
-#digit-row{display:flex;gap:10px;justify-content:center;margin:14px auto 4px;flex-wrap:wrap}
-.digit-box{width:56px;height:64px;font-size:2rem;font-weight:800;text-align:center;border:3px solid #a5d6a7;border-radius:14px;outline:none;color:#2e7d32;background:#f1f8e9}
+#digit-row{display:flex;gap:14px;justify-content:center;margin:14px auto 4px;flex-wrap:wrap}
+.digit-box{width:64px;height:64px;font-size:2rem;font-weight:800;text-align:center;border:3px solid #a5d6a7;border-radius:14px;outline:none;color:#2e7d32;background:#f1f8e9}
 .digit-box:focus{border-color:#43a047;background:#fff}
 .digit-box.done{border-color:#81c784;background:#e8f5e9}
 .digit-box.correct{border-color:#43a047;background:#c8e6c9}
@@ -120,8 +120,8 @@ body{color:var(--ink);background:radial-gradient(ellipse at 15% 0%,#dff3e7 0,tra
 #calc-display{color:#173f2f;font-size:clamp(2rem,6vw,2.8rem)}
 .vertical-calc{color:#244a37;font-size:clamp(1.8rem,5vw,2.3rem)}
 .vertical-calc .vc-line{border-color:#38694d}
-#digit-row{gap:clamp(7px,2vw,12px);margin:18px auto 6px}
-.digit-box{width:clamp(46px,12vw,60px);height:clamp(54px,14vw,68px);border:2px solid #b8d8c0;border-radius:15px;background:#f3f8f1;color:#175b40;transition:border-color .15s,box-shadow .15s,transform .15s}
+#digit-row{gap:clamp(12px,3.5vw,18px);margin:18px auto 6px}
+.digit-box{width:clamp(64px,18vw,84px);height:clamp(58px,15vw,70px);border:2px solid #b8d8c0;border-radius:15px;background:#f3f8f1;color:#175b40;transition:border-color .15s,box-shadow .15s,transform .15s}
 .digit-box:focus{border-color:#21805b;box-shadow:0 0 0 4px rgba(33,128,91,.13);transform:translateY(-2px)}
 #correct-msg{min-height:1.7em;color:#176246}
 .result-card{background:var(--paper);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
@@ -138,6 +138,22 @@ button:focus-visible,.grade-chip:focus-visible{outline:3px solid #e6a23c;outline
 .mini-share:active{transform:scale(.96)}
 #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:rgba(16,46,32,.92);color:#fff;padding:12px 22px;border-radius:24px;font-size:.9rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:86%;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* UX 修正（issue #2） */
+/* 年級掣＝真 button：字體同外觀對齊 div 版 */
+.grade-chip{font-family:inherit;position:relative;min-height:48px}
+/* 選中：明顯 selected——amber 描邊＋右上角 ✓ 徽章 */
+.grade-chip.selected{box-shadow:0 8px 20px rgba(20,97,69,.22),0 0 0 3px rgba(230,162,60,.85)}
+.grade-chip.selected::after{content:'✓';position:absolute;top:-9px;right:-9px;width:22px;height:22px;border-radius:50%;background:#e6a23c;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+/* 開始掣：未揀年級＝灰階可見（唔係好似壞咗嘅半透明），仍然撳得到出提示 */
+.launch-btn[aria-disabled="true"]{filter:grayscale(1);opacity:.62;box-shadow:none;cursor:not-allowed}
+.launch-btn.shake{animation:lshake .4s}
+@keyframes lshake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#launch-hint{margin-top:10px;min-height:1.4em;color:#b3541e;font-weight:700;font-size:.9rem;text-align:center;opacity:0;transition:opacity .2s}
+#launch-hint.show{opacity:1}
+/* 答案輸入框：≥64px 闊＋加大框間距 */
+#next-btn{margin-top:14px;background:linear-gradient(110deg,#21805b,#146145);color:#fff;border:none;padding:14px 26px;border-radius:15px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(20,97,69,.3)}
+#next-btn:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -159,8 +175,9 @@ button:focus-visible,.grade-chip:focus-visible{outline:3px solid #e6a23c;outline
     </div>
     <div class="grade-label">📚 揀年級</div>
     <div class="grade-row" id="grade-row"></div>
-    <button class="launch-btn" id="launch-btn" disabled>🚀 開始練習</button>
+    <button class="launch-btn" id="launch-btn" aria-disabled="true">🚀 開始練習</button>
     <button class="mini-share" id="share-app">📤 分享俾朋友</button>
+    <div id="launch-hint">👇 請先揀年級</div>
   </div>
 
   <!-- 答題 -->
@@ -185,6 +202,7 @@ button:focus-visible,.grade-chip:focus-visible{outline:3px solid #e6a23c;outline
       <div id="calc-display"></div>
       <div id="digit-row"></div>
       <div id="correct-msg"></div>
+      <button id="next-btn" style="display:none">▶ 下一題</button>
     </div>
   </div>
 
@@ -296,6 +314,7 @@ function renderQ(){
   document.getElementById('word-read-btn').classList.add('pulse');
   setTimeout(()=>speakWord(q.word.text),600);
   document.getElementById('correct-msg').textContent='';
+  document.getElementById('next-btn').style.display='none';
 }
 function buildDigitInput(){
   const ans=questions[qi].core.ans;
@@ -337,10 +356,13 @@ function checkDigit(){
   }else{
     // 顯示正確答案逐位
     const ansStr=String(answer).split('');
-    boxes.forEach((b,i)=>{b.value=ansStr[i]||'';b.classList.add('wrong');});
+    boxes.forEach((b,i)=>{b.value=ansStr[i]||'';b.classList.add('wrong');b.disabled=true;});
     showFeedback('❌');
     document.getElementById('correct-msg').innerHTML=`正確答案係 <b>${answer}</b>`;
-    setTimeout(nextstep,1500);
+    // 答錯唔自動跳題：留時間睇清楚正確答案，撳「下一題」先繼續
+    const nb=document.getElementById('next-btn');
+    nb.style.display='inline-block';
+    nb.focus();
   }
 }
 function nextstep(){
@@ -376,16 +398,29 @@ function renderMenu(){
   document.getElementById('grade-row').innerHTML=GRADES.map(g=>{
     const r=best[g.id];
     const rec=r?`<small>${r.best}/${ROUND} 題・${'⭐'.repeat(r.stars)||'—'}${r.plays?`・玩過 ${r.plays} 次`:''}</small>`:`<small>${g.desc}</small>`;
-    return `<div class="grade-chip ${selGrade===g.id?'selected':''}" data-g="${g.id}">${g.name}${rec}</div>`;
+    return `<button type="button" class="grade-chip ${selGrade===g.id?'selected':''}" data-g="${g.id}">${g.name}${rec}</button>`;
   }).join('');
   document.querySelectorAll('.grade-chip').forEach(g=>g.addEventListener('click',()=>{
     selGrade=+g.dataset.g;
     try{ localStorage.setItem(LS_GRADE, String(selGrade)) }catch(e){}
     renderMenu();
   }));
-  document.getElementById('launch-btn').disabled=!selGrade;
+  // 未揀年級：灰階可見但撳得出提示（aria-disabled 保持讀屏語意；唔用 disabled 屬性，
+  // 等撳嗰下可以彈「請先揀年級」）
+  document.getElementById('launch-btn').setAttribute('aria-disabled', selGrade?'false':'true');
 }
-document.getElementById('launch-btn').addEventListener('click',()=>{qi=0;correct=0;totalAns=0;buildRound();renderQ();go('scr-quiz');});
+document.getElementById('launch-btn').addEventListener('click',()=>{
+  if(!selGrade){
+    // 未揀年級：shake＋提示（唔開局）
+    const b=document.getElementById('launch-btn'), h=document.getElementById('launch-hint');
+    b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+    h.classList.add('show');
+    clearTimeout(h._t); h._t=setTimeout(()=>h.classList.remove('show'), 2200);
+    return;
+  }
+  qi=0;correct=0;totalAns=0;buildRound();renderQ();go('scr-quiz');
+});
+document.getElementById('next-btn').addEventListener('click',()=>nextstep());
 document.getElementById('word-read-btn').addEventListener('click',()=>{const q=questions[qi];if(q)speakWord(q.word.text);});
 document.getElementById('r-again').addEventListener('click',()=>{qi=0;correct=0;totalAns=0;buildRound();renderQ();go('scr-quiz');});
 document.getElementById('r-menu').addEventListener('click',()=>{go('scr-menu');renderMenu();});
