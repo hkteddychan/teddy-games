@@ -85,6 +85,17 @@
   .exbtn { position:absolute; top:14px; right:14px; z-index:6; background:rgba(255,255,255,.9);
            border:1px solid #bcd6f0; color:#1b6dc2; border-radius:20px; padding:6px 14px;
            font-weight:bold; cursor:pointer; font-size:14px; }
+  #resShare { background:linear-gradient(90deg,#34c759,#28a745); }
+  .mini-share { padding:10px 22px; font-size:14px; font-weight:bold; border-radius:20px;
+                border:2px solid #4a9df8; background:#fff; color:#2d7ff9; cursor:pointer;
+                box-shadow:0 3px 10px rgba(30,90,160,.15); transition:.15s; }
+  .mini-share:hover { transform:translateY(-1px); }
+  .mini-share:active { transform:scale(.96); }
+  #toast { position:fixed; left:50%; bottom:34px; transform:translateX(-50%) translateY(20px);
+           background:rgba(20,40,60,.92); color:#fff; padding:12px 22px; border-radius:24px;
+           font-size:14px; font-weight:bold; opacity:0; pointer-events:none;
+           transition:.25s; z-index:99; max-width:86%; text-align:center; }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -111,6 +122,7 @@
         <button class="b2" data-mode="sentence">📖 聽句子選缺字<br><small>聽成句，揀返句中欠咗嘅字</small></button>
         <button class="b3" data-mode="charword">🔤 聽單字選缺字<br><small>聽單字發音，揀返缺咗嘅詞語</small></button>
       </div>
+      <button class="mini-share" id="shareApp">📤 分享俾朋友</button>
     </div>
 
     <div id="game">
@@ -137,6 +149,7 @@
         <div class="score" id="resScore"></div>
         <button id="resBtns">再玩一次</button>
         <div style="margin-top:10px;display:flex;gap:10px;justify-content:center">
+          <button id="resShare">📤 分享成績</button>
           <button id="resMenu" style="background:linear-gradient(90deg,#888,#666)">🏠 主選單</button>
         </div>
       </div>
@@ -427,7 +440,8 @@ function finish(){
   const pct=total?Math.round(correct/total*100):0;
   // 播用戶錄音鼓勵
   playEncourage(pct);
-  let star=''; if(pct>=90)star='⭐⭐⭐';else if(pct>=70)star='⭐⭐';else if(pct>=50)star='⭐';else star='😊';
+  const star=starFor(pct);
+  lastResult={correct, total, pct, star, level, mode};   // 分享成績卡用
   document.getElementById('stars').textContent=star;
   document.getElementById('resTitle').textContent=pct>=80?'好犀利！':'繼續努力！';
   document.getElementById('resScore').textContent=`答啱 ${correct} 題 / 共 ${total} 題（${pct}%）`;
@@ -456,6 +470,130 @@ function exitGame(){
   document.getElementById('result').style.display='none';
 }
 
+// ---- 分享（issue #1）：結果畫面分享成績卡＋主選單分享 app ----
+// 優先 navigator.share（包 Capacitor 後行原生分享 sheet）；
+// 支援 file share 就分享 canvas 成績卡圖；再唔得就 clipboard copy＋toast。
+const APP_URL='https://hkteddychan.github.io/chinese-char-game/';
+let lastResult=null;
+
+function starFor(pct){ return pct>=90?'⭐⭐⭐':pct>=70?'⭐⭐':pct>=50?'⭐':'😊'; }
+
+function roundRect(x,x0,y0,w,h,r){
+  x.beginPath();
+  x.moveTo(x0+r,y0);
+  x.arcTo(x0+w,y0,x0+w,y0+h,r);
+  x.arcTo(x0+w,y0+h,x0,y0+h,r);
+  x.arcTo(x0,y0+h,x0,y0,r);
+  x.arcTo(x0,y0,x0+w,y0,r);
+  x.closePath();
+}
+
+function drawScoreCard(r){
+  // 720x960 成績卡：app 名＋年級＋答啱 X/10＋星星＋插圖＋連結
+  const W=720,H=960, c=document.createElement('canvas');
+  c.width=W; c.height=H;
+  const x=c.getContext('2d');
+  // 背景漸變
+  const bg=x.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,'#4a9df8'); bg.addColorStop(1,'#2d7ff9');
+  x.fillStyle=bg; x.fillRect(0,0,W,H);
+  // 裝飾圓
+  x.globalAlpha=.15; x.fillStyle='#fff';
+  [[86,120,66],[636,878,88],[606,138,44],[112,846,38]].forEach(p=>{
+    x.beginPath(); x.arc(p[0],p[1],p[2],0,7); x.fill();
+  });
+  x.globalAlpha=1;
+  // 白卡
+  const cx0=48, cy0=60, cw=W-96, ch=H-150;
+  x.fillStyle='#fff';
+  roundRect(x,cx0,cy0,cw,ch,36); x.fill();
+  // 插圖：大書
+  x.textAlign='center'; x.textBaseline='middle';
+  x.font='120px sans-serif';
+  x.fillText('📖', W/2, cy0+160);
+  // app 名
+  x.fillStyle='#1b6dc2';
+  x.font='bold 46px -apple-system,"PingFang HK","Microsoft JhengHei",sans-serif';
+  x.fillText('中文認字小遊戲', W/2, cy0+272);
+  // 年級＋模式
+  x.fillStyle='#6b86a8'; x.font='30px sans-serif';
+  x.fillText((r.level>0?lvNames[r.level]:'全部')+' · '+(MODE_NAMES[r.mode]||''), W/2, cy0+332);
+  // 答啱 X/10
+  x.fillStyle='#1a3a5a'; x.font='bold 92px sans-serif';
+  x.fillText('答啱 '+r.correct+'/'+r.total, W/2, cy0+460);
+  // 百分比
+  x.fillStyle='#28a745'; x.font='bold 42px sans-serif';
+  x.fillText(r.pct+' 分', W/2, cy0+552);
+  // 星星
+  x.font='64px sans-serif';
+  x.fillText(r.star==='😊'?'😊 加油！':r.star, W/2, cy0+646);
+  // 連結（卡外底部）
+  x.fillStyle='rgba(255,255,255,.92)'; x.font='26px sans-serif';
+  x.fillText(APP_URL.replace('https://',''), W/2, H-46);
+  return c;
+}
+
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).then(()=>true).catch(()=>legacyCopy(t));
+  }
+  return Promise.resolve(legacyCopy(t));
+}
+function legacyCopy(t){
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=t;
+    ta.style.cssText='position:fixed;opacity:0;left:-999px;top:0';
+    document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }catch(e){ return false; }
+}
+
+let toastTimer=null;
+function toast(msg){
+  let el=document.getElementById('toast');
+  if(!el){ el=document.createElement('div'); el.id='toast'; document.body.appendChild(el); }
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'), 2600);
+}
+
+async function shareScore(){
+  const r=lastResult; if(!r) return;
+  const text='我喺「中文認字小遊戲」答啱 '+r.correct+'/'+r.total+' 題'+(r.star==='😊'?'':r.star)+'，一齊嚟認字呀！\n'+APP_URL;
+  // 1) canvas 成績卡圖＋原生分享
+  try{
+    const blob=await new Promise((res,rej)=>
+      drawScoreCard(r).toBlob(b=>b?res(b):rej(new Error('toBlob')), 'image/png'));
+    const file=new File([blob],'score-card.png',{type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:'中文認字小遊戲', text});
+      return;
+    }
+  }catch(e){ if(e && e.name==='AbortError') return; }   // 用戶取消，唔好再跌落其他方式
+  // 2) 純文字原生分享
+  if(navigator.share){
+    try{ await navigator.share({title:'中文認字小遊戲', text}); return; }
+    catch(e){ if(e && e.name==='AbortError') return; }
+  }
+  // 3) 後備：clipboard copy＋toast
+  const ok=await copyText(text);
+  toast(ok?'📋 已複製成績，貼俾朋友啦！':'分享未支援，可以截圖分享');
+}
+
+async function shareApp(){
+  const text='呢個「中文認字小遊戲」好好玩，聽發音揀答案，快啲一齊嚟認字！\n'+APP_URL;
+  if(navigator.share){
+    try{ await navigator.share({title:'中文認字小遊戲', text}); return; }
+    catch(e){ if(e && e.name==='AbortError') return; }
+  }
+  const ok=await copyText(text);
+  toast(ok?'📋 已複製連結，貼俾朋友啦！':'連結：'+APP_URL);
+}
+
 // 事件
 document.getElementById('playBtn').onclick=playCurrent;
 document.querySelector('.menu').addEventListener('click',e=>{
@@ -470,6 +608,8 @@ document.querySelectorAll('.levelsel button').forEach(b=>{
 });
 document.getElementById('resBtns').onclick=()=>{ document.getElementById('result').style.display='none'; startGame(mode,level); };
 document.getElementById('resMenu').onclick=exitGame;
+document.getElementById('resShare').onclick=shareScore;
+document.getElementById('shareApp').onclick=shareApp;
 document.getElementById('exit').onclick=exitGame;
 
 // ---- PWA：註冊 service worker（離線可玩；https 或 localhost 先有意義） ----
