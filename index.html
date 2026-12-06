@@ -29,17 +29,31 @@
   #start h1 { font-size:34px; color:#1b6dc2; letter-spacing:2px; }
   #start .sub { color:#5a7799; font-size:15px; text-align:center; line-height:1.5; }
   .menu { display:flex; flex-direction:column; gap:12px; width:100%; max-width:360px; }
-  .menu button { padding:15px 18px; font-size:16px; font-weight:bold; border:none; border-radius:14px;
+  .menu button { display:flex; align-items:center; gap:14px; padding:15px 18px; font-size:16px; font-weight:bold;
+                 border:none; border-radius:14px;
                  cursor:pointer; color:#fff; box-shadow:0 4px 12px rgba(30,90,160,.25);
                  transition:.2s; text-align:left; line-height:1.4; }
   .menu button small { display:block; font-size:12px; font-weight:normal; opacity:.85; }
   .menu button:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(30,90,160,.35); }
   .menu button:active { transform:scale(.97); }
+  .mode-ico { width:46px; height:46px; flex-shrink:0; filter:drop-shadow(0 1px 2px rgba(0,0,0,.15)); }
+  .mode-txt { flex:1; }
+  /* 自動播放開關 */
+  .auto-toggle { display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:bold;
+                 color:#5a7799; user-select:none; -webkit-user-select:none; }
+  .auto-toggle input { position:absolute; opacity:0; pointer-events:none; }
+  .at-track { width:42px; height:24px; border-radius:99px; background:#c3d5e8; position:relative;
+              transition:.2s; flex-shrink:0; }
+  .at-knob { position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%;
+             background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.3); transition:.2s; }
+  .auto-toggle input:checked + .at-track { background:#4a9df8; }
+  .auto-toggle input:checked + .at-track .at-knob { left:21px; }
+  .auto-toggle input:focus-visible + .at-track { outline:2px solid #2d7ff9; outline-offset:2px; }
   .b1 { background:linear-gradient(90deg,#4a9df8,#2d7ff9); }
   .b2 { background:linear-gradient(90deg,#34c759,#28a745); }
   .b3 { background:linear-gradient(90deg,#ff9500,#ff7a00); }
   .levelsel { display:flex; gap:8px; margin-top:4px; width:100%; max-width:360px; }
-  .levelsel button { padding:8px 12px; font-size:13px; border-radius:20px; font-weight:bold;
+  .levelsel button { padding:12px 12px; min-height:48px; font-size:15px; border-radius:20px; font-weight:bold;
                      border:2px solid #4a9df8; background:#fff; color:#2d7ff9; cursor:pointer; flex:1; }
   .levelsel button.on { background:#4a9df8; color:#fff; }
 
@@ -83,8 +97,8 @@
   #hudstats .correct { color:#28a745; }
   #hudstats .wrong { color:#ff3b30; }
   .exbtn { position:absolute; top:14px; right:14px; z-index:6; background:rgba(255,255,255,.9);
-           border:1px solid #bcd6f0; color:#1b6dc2; border-radius:20px; padding:6px 14px;
-           font-weight:bold; cursor:pointer; font-size:14px; }
+           border:1px solid #bcd6f0; color:#1b6dc2; border-radius:20px; padding:10px 18px; min-height:44px;
+           font-weight:bold; cursor:pointer; font-size:15px; }
   #resShare { background:linear-gradient(90deg,#34c759,#28a745); }
   .mini-share { padding:10px 22px; font-size:14px; font-weight:bold; border-radius:20px;
                 border:2px solid #4a9df8; background:#fff; color:#2d7ff9; cursor:pointer;
@@ -118,9 +132,32 @@
         <button data-lv="0">全部</button>
       </div>
       <div class="menu">
-        <button class="b1" data-mode="wordword">🔊 聽詞語選詞語<br><small>撳 ▶ 聽發音，揀出播緊嘅詞語</small></button>
-        <button class="b2" data-mode="sentence">📖 聽句子選缺字<br><small>聽成句，揀返句中欠咗嘅字</small></button>
-        <button class="b3" data-mode="charword">🔤 聽單字選缺字<br><small>聽單字發音，揀返缺咗嘅詞語</small></button>
+        <button class="b1" data-mode="wordword">
+          <svg class="mode-ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M5 19v9h6l8 7V12l-8 7H5z" fill="#fff"/>
+            <path d="M24 18c2 1.8 2 9.2 0 11M29 14c3.5 3.2 3.5 15.8 0 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="32" y="27" width="13" height="13" rx="2.5" fill="#fff"/>
+            <text x="38.5" y="37" font-size="9.5" font-weight="bold" fill="#2d7ff9" text-anchor="middle">詞</text>
+          </svg>
+          <span class="mode-txt">聽詞語選詞語<br><small>撳 ▶ 聽發音，揀出播緊嘅詞語</small></span>
+        </button>
+        <button class="b2" data-mode="sentence">
+          <svg class="mode-ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M5 11c5.5-2.8 11-2.8 16 0v25c-5-2.6-10.5-2.6-16 0V11z" fill="#fff"/>
+            <path d="M24 11c5.5-2.8 11-2.8 16 0v25c-5-2.6-10.5-2.6-16 0V11z" fill="#fff" opacity=".55"/>
+            <rect x="13" y="40" width="22" height="4.5" rx="2.25" fill="#fff"/>
+          </svg>
+          <span class="mode-txt">聽句子選缺字<br><small>聽成句，揀返句中欠咗嘅字</small></span>
+        </button>
+        <button class="b3" data-mode="charword">
+          <svg class="mode-ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="4" y="9" width="18" height="30" rx="4" fill="#fff"/>
+            <text x="13" y="30.5" font-size="17" font-weight="bold" fill="#ff7a00" text-anchor="middle">字</text>
+            <rect x="27" y="9" width="18" height="30" rx="4" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="4.5 3.5"/>
+            <path d="M32 24h8M36 20v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+          </svg>
+          <span class="mode-txt">聽單字選缺字<br><small>聽單字發音，揀返缺咗嘅詞語</small></span>
+        </button>
       </div>
       <button class="mini-share" id="shareApp">📤 分享俾朋友</button>
     </div>
@@ -134,6 +171,11 @@
         <div id="qtype"></div>
         <div class="playrow">
           <button id="playBtn">▶️</button>
+          <label class="auto-toggle">
+            <input type="checkbox" id="autoToggle" checked>
+            <span class="at-track"><span class="at-knob"></span></span>
+            <span>⏱ 自動播放</span>
+          </label>
           <div id="autoCount"></div>
         </div>
         <div id="big"></div>
@@ -200,6 +242,22 @@ function tts(text){
     speechSynthesis.speak(u);
   }catch(e){}
 }
+
+// ---- 自動播放開關（預設開，維持原本行為） ----
+let autoPlay=true;
+document.getElementById('autoToggle').addEventListener('change',()=>{
+  autoPlay=document.getElementById('autoToggle').checked;
+  if(!autoPlay){
+    // 關：停倒數、熄提示
+    clearInterval(autoTimer);
+    document.getElementById('autoCount').textContent='';
+    playBtn.classList.remove('pulsing');
+  } else if(currentGen && document.getElementById('game').style.display==='flex' &&
+            !document.querySelector('.opt[data-done]')){
+    // 開：而家有未答嘅題目 → 即場恢復倒數
+    startAutoCount(5);
+  }
+});
 
 // 揀「讀音相近」嘅字做干擾（答案難估）
 function nearChar(w){
@@ -373,12 +431,17 @@ function makeQ(){
   // 進度
   document.getElementById('qCounter').textContent=(correct+wrong+1)+'/10';
   document.getElementById('progressFill').style.width=((correct+wrong)/10*100)+'%';
-  // 每題：可撳 play 或等 5 秒自動播
+  // 每題：自動播放開着先會倒數自動播（toggle 關咗就只可以手動撳 ▶）
   clearInterval(autoTimer);
-  startAutoCount(5);
+  if(autoPlay){
+    startAutoCount(5);
+  } else {
+    document.getElementById('autoCount').textContent='';
+    playBtn.classList.remove('pulsing');
+  }
   // 立即播一次
   playCurrent();
-  playBtn.classList.add('pulsing');
+  if(autoPlay) playBtn.classList.add('pulsing');
 }
 function startAutoCount(n){
   let left=n;
@@ -410,6 +473,8 @@ function answerClick(el,val,ans){
     const cs=[...el.parentNode.children].filter(b=>b.textContent===ans);
     if(cs[0]) cs[0].classList.add('correct');
     if(cs[0] && !cs[0].querySelector('.mark-ok')) cs[0].insertAdjacentHTML('beforeend',' <span class="mark mark-ok">✅</span>');
+    // 答錯：自動讀一次正確答案加強學習（Web Speech 唔支援就靜默跳過）
+    setTimeout(()=>{ try{ tts(ans); }catch(e){} }, 500);
   }
   updateStats();
   // 防重複點擊：停用其他 options
