@@ -6,7 +6,7 @@
 // ★ Capacitor／D1 bundle 預留：包 app 後字庫改由 D1 bundle 下發，
 //   到時將 BUNDLE_KEY 改做 bundle 版本 key（例如 'd1-2026w50'），
 //   bundle 更新時 bump BUNDLE_KEY 就會整個 cache 換代，策略唔使改。
-const VERSION = 'v1';
+const VERSION = 'v2';
 const BUNDLE_KEY = 'web';                      // 預留 bundle 版本 key
 const CACHE_NAME = `ccg-${BUNDLE_KEY}-${VERSION}`;
 
@@ -16,6 +16,7 @@ const PRECACHE = [
   './index.html',
   './manifest.json',
   './wordbank/words.js',
+  './game.js',
   './assets/encourage_50.mp3',
   './assets/encourage_70.mp3',
   './assets/encourage_90.mp3',
