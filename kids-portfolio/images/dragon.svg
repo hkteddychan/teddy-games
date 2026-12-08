@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f0f0ff"/>
+  <ellipse cx="220" cy="200" rx="80" ry="50" fill="#7b68ee"/>
+  <circle cx="280" cy="180" r="30" fill="#7b68ee"/>
+  <polygon points="300,160 320,140 310,180" fill="#7b68ee"/>
+  <circle cx="290" cy="175" r="5" fill="#2c2c2c"/>
+  <path d="M150 180 Q120 150 100 180" stroke="#ff69b4" stroke-width="4" fill="none"/>
+  <circle cx="140" cy="220" r="15" fill="#ffb6c1"/>
+  <text x="200" y="360" font-family="serif" font-size="18" text-anchor="middle" fill="#2c2c2c">龍與公主</text>
+</svg>

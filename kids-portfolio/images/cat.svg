@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fff0f5"/>
+  <ellipse cx="200" cy="220" rx="90" ry="70" fill="#f4a261"/>
+  <circle cx="170" cy="200" r="8" fill="#2c2c2c"/>
+  <circle cx="230" cy="200" r="8" fill="#2c2c2c"/>
+  <path d="M180 230 Q200 250 220 230" stroke="#2c2c2c" stroke-width="3" fill="none"/>
+  <polygon points="150,160 170,120 190,160" fill="#f4a261"/>
+  <polygon points="210,160 230,120 250,160" fill="#f4a261"/>
+  <rect x="170" y="140" width="60" height="30" rx="5" fill="#e76f51"/>
+  <text x="200" y="360" font-family="serif" font-size="18" text-anchor="middle" fill="#2c2c2c">戴帽子的貓</text>
+</svg>

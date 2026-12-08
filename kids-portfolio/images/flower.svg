@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f5fffa"/>
+  <circle cx="200" cy="180" r="30" fill="#ffd700"/>
+  <ellipse cx="200" cy="120" rx="25" ry="40" fill="#ff69b4"/>
+  <ellipse cx="260" cy="180" rx="40" ry="25" fill="#ff69b4"/>
+  <ellipse cx="200" cy="240" rx="25" ry="40" fill="#ff69b4"/>
+  <ellipse cx="140" cy="180" rx="40" ry="25" fill="#ff69b4"/>
+  <line x1="200" y1="210" x2="200" y2="320" stroke="#228b22" stroke-width="6"/>
+  <ellipse cx="180" cy="280" rx="20" ry="10" fill="#32cd32"/>
+  <text x="200" y="360" font-family="serif" font-size="18" text-anchor="middle" fill="#2c2c2c">花朵特寫</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#fff8f0"/>
+  <path d="M50 280 Q200 80 350 280" stroke="#ff6b6b" stroke-width="20" fill="none"/>
+  <path d="M70 280 Q200 100 330 280" stroke="#ffa500" stroke-width="20" fill="none"/>
+  <path d="M90 280 Q200 120 310 280" stroke="#ffd93d" stroke-width="20" fill="none"/>
+  <path d="M110 280 Q200 140 290 280" stroke="#6bcf7f" stroke-width="20" fill="none"/>
+  <path d="M130 280 Q200 160 270 280" stroke="#4d96ff" stroke-width="20" fill="none"/>
+  <rect x="160" y="220" width="80" height="80" fill="#8b5a2b"/>
+  <polygon points="160,220 200,180 240,220" fill="#c45c26"/>
+  <text x="200" y="360" font-family="serif" font-size="18" text-anchor="middle" fill="#2c2c2c">彩虹房子</text>
+</svg>
