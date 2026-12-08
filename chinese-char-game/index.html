@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>📖 中文認字小遊戲</title>
+<meta name="description" content="聽住發音，揀啱答案 — 邊玩邊學嘅中文認字遊戲">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4a9df8">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="認字遊戲">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; }
+  body { font-family:-apple-system,'PingFang HK','Microsoft JhengHei','Segoe UI',sans-serif;
+         background:linear-gradient(160deg,#e8f4ff,#cfe9ff); color:#1a2a3a; overflow:hidden; }
+  #app { max-width:560px; margin:0 auto; height:100vh; display:flex; flex-direction:column;
+         background:linear-gradient(180deg,#f0f8ff,#dff0ff); box-shadow:0 0 40px rgba(0,60,120,.2); }
+  header { padding:14px 18px; background:#fff; border-bottom:2px solid #4a9df8;
+           display:flex; justify-content:space-between; align-items:center;
+           font-size:15px; color:#333; z-index:5; }
+  header .brand { font-weight:bold; color:#1b6dc2; font-size:17px; }
+  main { flex:1; position:relative; overflow:hidden; }
+
+  #start { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+           justify-content:center; gap:18px; padding:28px; background:linear-gradient(160deg,#dff0ff,#cfe4ff); }
+  #start h1 { font-size:34px; color:#1b6dc2; letter-spacing:2px; }
+  #start .sub { color:#5a7799; font-size:15px; text-align:center; line-height:1.5; }
+  .menu { display:flex; flex-direction:column; gap:12px; width:100%; max-width:360px; }
+  .menu button { display:flex; align-items:center; gap:14px; padding:15px 18px; font-size:16px; font-weight:bold;
+                 border:none; border-radius:14px;
+                 cursor:pointer; color:#fff; box-shadow:0 4px 12px rgba(30,90,160,.25);
+                 transition:.2s; text-align:left; line-height:1.4; }
+  .menu button small { display:block; font-size:12px; font-weight:normal; opacity:.85; }
+  .menu button:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(30,90,160,.35); }
+  .menu button:active { transform:scale(.97); }
+  .mode-ico { width:46px; height:46px; flex-shrink:0; filter:drop-shadow(0 1px 2px rgba(0,0,0,.15)); }
+  .mode-txt { flex:1; }
+  /* 自動播放開關 */
+  .auto-toggle { display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:bold;
+                 color:#5a7799; user-select:none; -webkit-user-select:none; }
+  .auto-toggle input { position:absolute; opacity:0; pointer-events:none; }
+  .at-track { width:42px; height:24px; border-radius:99px; background:#c3d5e8; position:relative;
+              transition:.2s; flex-shrink:0; }
+  .at-knob { position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%;
+             background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.3); transition:.2s; }
+  .auto-toggle input:checked + .at-track { background:#4a9df8; }
+  .auto-toggle input:checked + .at-track .at-knob { left:21px; }
+  .auto-toggle input:focus-visible + .at-track { outline:2px solid #2d7ff9; outline-offset:2px; }
+  .b1 { background:linear-gradient(90deg,#4a9df8,#2d7ff9); }
+  .b2 { background:linear-gradient(90deg,#34c759,#28a745); }
+  .b3 { background:linear-gradient(90deg,#ff9500,#ff7a00); }
+  .levelsel { display:flex; gap:8px; margin-top:4px; width:100%; max-width:360px; }
+  .levelsel button { padding:12px 12px; min-height:48px; font-size:15px; border-radius:20px; font-weight:bold;
+                     border:2px solid #4a9df8; background:#fff; color:#2d7ff9; cursor:pointer; flex:1; }
+  .levelsel button.on { background:#4a9df8; color:#fff; }
+
+  #game { position:absolute; inset:0; display:none; flex-direction:column; }
+  #qcard { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center;
+           gap:14px; padding:18px; }
+  #qtype { font-size:13px; color:#6b86a8; font-weight:bold; text-align:center; min-height:18px; }
+  .playrow { display:flex; align-items:center; flex-direction:column; gap:6px; }
+  #playBtn { width:62px; height:62px; border-radius:50%; border:none; font-size:28px;
+             background:linear-gradient(135deg,#4a9df8,#2d7ff9); color:#fff;
+             box-shadow:0 4px 14px rgba(40,120,220,.4); cursor:pointer;
+             display:flex; align-items:center; justify-content:center; }
+  #playBtn:active { transform:scale(.92); }
+  #autoCount { font-size:12px; color:#8aa0b8; font-weight:bold; min-height:16px; }
+  #big { font-size:42px; font-weight:bold; color:#1b3a5a; line-height:1.35; text-align:center;
+         padding:14px 24px; border-radius:16px; background:#fff;
+         box-shadow:0 6px 20px rgba(30,90,160,.18); min-height:100px;
+         display:flex; align-items:center; justify-content:center; width:100%; }
+  #big .b { display:inline-block; min-width:1.1em; border-bottom:3px solid #4a9df8;
+            margin:0 3px; color:#2d7ff9; }
+  #hint { font-size:13px; color:#94a7bd; min-height:18px; }
+  #options { display:flex; flex-direction:column; gap:10px; width:100%; padding:0 18px 28px; }
+  .opt { padding:14px 18px; font-size:24px; font-weight:bold;
+         border:2px solid #bcd6f0; border-radius:14px; background:#fff; color:#1a3a5a;
+         cursor:pointer; transition:.1s; text-align:center; }
+  .opt:active { transform:scale(.96); }
+  .opt.correct { background:#34c759; color:#fff; border-color:#28a745; }
+  .opt.wrong { background:#ff3b30; color:#fff; border-color:#d9372e; }
+  .opt .mark { font-size:18px; margin-left:8px; vertical-align:middle; }
+  .overlay { position:absolute; inset:0; background:rgba(0,40,80,.55); backdrop-filter:blur(4px);
+             display:none; align-items:center; justify-content:center; z-index:10; }
+  .panel { background:#fff; border-radius:20px; padding:28px; text-align:center; max-width:340px;
+           width:90%; box-shadow:0 10px 40px rgba(0,0,0,.4); }
+  .panel h2 { font-size:26px; }
+  .panel .score { font-size:16px; color:#5a7799; margin:10px 0 18px; }
+  .panel button { padding:14px 28px; font-size:16px; font-weight:bold; border:none;
+                  border-radius:14px; background:linear-gradient(90deg,#4a9df8,#2d7ff9);
+                  color:#fff; cursor:pointer; }
+  .stars { font-size:44px; margin-bottom:8px; }
+  #hudstats { display:flex; gap:16px; font-size:14px; font-weight:bold; }
+  #hudstats .correct { color:#28a745; }
+  #hudstats .wrong { color:#ff3b30; }
+  .exbtn { position:absolute; top:14px; right:14px; z-index:6; background:rgba(255,255,255,.9);
+           border:1px solid #bcd6f0; color:#1b6dc2; border-radius:20px; padding:10px 18px; min-height:44px;
+           font-weight:bold; cursor:pointer; font-size:15px; }
+  #resShare { background:linear-gradient(90deg,#34c759,#28a745); }
+  .mini-share { padding:10px 22px; font-size:14px; font-weight:bold; border-radius:20px;
+                border:2px solid #4a9df8; background:#fff; color:#2d7ff9; cursor:pointer;
+                box-shadow:0 3px 10px rgba(30,90,160,.15); transition:.15s; }
+  .mini-share:hover { transform:translateY(-1px); }
+  .mini-share:active { transform:scale(.96); }
+  #toast { position:fixed; left:50%; bottom:34px; transform:translateX(-50%) translateY(20px);
+           background:rgba(20,40,60,.92); color:#fff; padding:12px 22px; border-radius:24px;
+           font-size:14px; font-weight:bold; opacity:0; pointer-events:none;
+           transition:.25s; z-index:99; max-width:86%; text-align:center; }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <span class="brand">📖 中文認字 <span id="modeName" style="font-size:13px;color:#6b86a8;font-weight:normal"></span></span>
+    <span id="hudstats" style="display:none">
+      <span class="correct" id="statC">✓ 0</span>
+      <span class="wrong" id="statW">✗ 0</span>
+    </span>
+  </header>
+  <main>
+    <div id="start">
+      <h1>📖 中文認字</h1>
+      <div class="sub">聽住發音，揀啱答案 — 邊玩邊學</div>
+      <div class="levelsel">
+        <button data-lv="1" class="on">一年級</button>
+        <button data-lv="2">二年級</button>
+        <button data-lv="3">三年級</button>
+        <button data-lv="0">全部</button>
+      </div>
+      <div class="menu">
+        <button class="b1" data-mode="wordword">
+          <svg class="mode-ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M5 19v9h6l8 7V12l-8 7H5z" fill="#fff"/>
+            <path d="M24 18c2 1.8 2 9.2 0 11M29 14c3.5 3.2 3.5 15.8 0 19" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="32" y="27" width="13" height="13" rx="2.5" fill="#fff"/>
+            <text x="38.5" y="37" font-size="9.5" font-weight="bold" fill="#2d7ff9" text-anchor="middle">詞</text>
+          </svg>
+          <span class="mode-txt">聽詞語選詞語<br><small>撳 ▶ 聽發音，揀出播緊嘅詞語</small></span>
+        </button>
+        <button class="b2" data-mode="sentence">
+          <svg class="mode-ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M5 11c5.5-2.8 11-2.8 16 0v25c-5-2.6-10.5-2.6-16 0V11z" fill="#fff"/>
+            <path d="M24 11c5.5-2.8 11-2.8 16 0v25c-5-2.6-10.5-2.6-16 0V11z" fill="#fff" opacity=".55"/>
+            <rect x="13" y="40" width="22" height="4.5" rx="2.25" fill="#fff"/>
+          </svg>
+          <span class="mode-txt">聽句子選缺字<br><small>聽成句，揀返句中欠咗嘅字</small></span>
+        </button>
+        <button class="b3" data-mode="charword">
+          <svg class="mode-ico" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="4" y="9" width="18" height="30" rx="4" fill="#fff"/>
+            <text x="13" y="30.5" font-size="17" font-weight="bold" fill="#ff7a00" text-anchor="middle">字</text>
+            <rect x="27" y="9" width="18" height="30" rx="4" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="4.5 3.5"/>
+            <path d="M32 24h8M36 20v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+          </svg>
+          <span class="mode-txt">聽單字選缺字<br><small>聽單字發音，揀返缺咗嘅詞語</small></span>
+        </button>
+      </div>
+      <button class="mini-share" id="shareApp">📤 分享俾朋友</button>
+    </div>
+
+    <div id="game">
+      <div id="qcard">
+        <div id="progressWrap">
+          <div id="progressBar"><div id="progressFill"></div></div>
+          <span id="qCounter">1/10</span>
+        </div>
+        <div id="qtype"></div>
+        <div class="playrow">
+          <button id="playBtn">▶️</button>
+          <label class="auto-toggle">
+            <input type="checkbox" id="autoToggle" checked>
+            <span class="at-track"><span class="at-knob"></span></span>
+            <span>⏱ 自動播放</span>
+          </label>
+          <div id="autoCount"></div>
+        </div>
+        <div id="big"></div>
+        <div id="hint"></div>
+        <div id="options"></div>
+      </div>
+    </div>
+
+    <div class="overlay" id="result">
+      <div class="panel">
+        <div class="stars" id="stars"></div>
+        <h2 id="resTitle"></h2>
+        <div class="score" id="resScore"></div>
+        <button id="resBtns">再玩一次</button>
+        <div style="margin-top:10px;display:flex;gap:10px;justify-content:center">
+          <button id="resShare">📤 分享成績</button>
+          <button id="resMenu" style="background:linear-gradient(90deg,#888,#666)">🏠 主選單</button>
+        </div>
+      </div>
+    </div>
+    <button class="exbtn" id="exit" style="display:none">✕ 退出</button>
+    <!-- 用戶錄音鼓勵音效（完成時播放） -->
+    <audio id="encourageAudio" preload="auto"></audio>
+  </main>
+</div>
+
+<script src="wordbank/words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
