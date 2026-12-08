@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teddy Games</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;
+  background:radial-gradient(1200px 600px at 20% -10%,#1c2b4a,transparent),#0b0f16;color:#e8eefc;
+  display:flex;align-items:center;justify-content:center;padding:32px}
+.wrap{width:100%;max-width:860px}
+h1{font-size:clamp(26px,5vw,40px);margin:0 0 6px;letter-spacing:.5px}
+p.sub{margin:0 0 28px;color:#8b9bb8;font-size:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+a.card{display:block;padding:18px 18px 16px;border-radius:14px;text-decoration:none;color:inherit;
+  background:linear-gradient(#151d2c,#111826);border:1px solid #24304a;transition:.18s}
+a.card:hover{transform:translateY(-3px);border-color:#3f7ddb;background:linear-gradient(#182338,#121a29)}
+a.card b{display:block;font-size:16px;margin-bottom:6px}
+a.card span{font-size:12.5px;color:#8496b4;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Teddy Games</h1>
+  <p class="sub">小遊戲合集 · 8 個專案合併</p>
+  <div class="grid">
+    <a class="card" href="./canossia-school-adventure/"><b>Canossia School Adventure</b><span>校園冒險遊戲</span></a>
+    <a class="card" href="./fps-arena/"><b>FPS Arena</b><span>第一身射擊競技場</span></a>
+    <a class="card" href="./xdos/"><b>XDOS</b><span>復古系統介面</span></a>
+    <a class="card" href="./chinese-char-game/"><b>Chinese Char Game</b><span>中文字學習遊戲</span></a>
+    <a class="card" href="./primary-math-practice/"><b>Primary Math Practice</b><span>小學數學練習</span></a>
+    <a class="card" href="./kids-portfolio/"><b>Kids Portfolio</b><span>小朋友作品集</span></a>
+  </div>
+</div>
+</body>
+</html>
