@@ -1,4 +1,4 @@
-# game.spot.hk 新外殼（Teddy Games UI/UX）
+# game.spot.hk 新外殼（Haily Games UI/UX）
 
 `index.html` 是為 https://game.spot.hk/ 準備的新首頁外殼，套用
 https://hkteddychan.github.io/teddy-games/#games 的 UI/UX 設計，
@@ -31,7 +31,7 @@ https://hkteddychan.github.io/teddy-games/#games 的 UI/UX 設計，
 
 ## Template / review 摘要
 
-設計來源即現有 Teddy Games 首頁（不另行生成圖片，避免重複設計與用量）：
+設計來源即現有遊戲首頁（不另行生成圖片，避免重複設計與用量）：
 
 - 色板：深海軍藍 `#070b16` / `#0b1222`，cyan `#38e1ff` → violet
   `#8b7bff` → pink `#ff6ec7` 漸變，玻璃擬態固定導覽列。
