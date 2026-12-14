@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>game.spot.hk — Teddy Games 遊戲平台｜21 款遊戲一個網址</title>
+<meta name="description" content="game.spot.hk 匯集 21 款遊戲：賽車、人生模擬、地理猜謎、AI 對戰、兒童教育與派對遊戲。無需安裝，開啟瀏覽器即開即玩。">
+<meta name="theme-color" content="#070b16">
+<link rel="canonical" href="https://game.spot.hk/">
+<style>
+:root{--bg:#070b16;--bg2:#0b1222;--panel:rgba(17,25,45,.72);--ink:#f2f6ff;--muted:#a7b6d3;--faint:#7286a8;
+--line:rgba(148,178,255,.18);--cyan:#38e1ff;--violet:#8b7bff;--pink:#ff6ec7;--green:#3dffb0;
+--grad:linear-gradient(92deg,var(--cyan),var(--violet) 52%,var(--pink));--glass:rgba(9,14,28,.72);
+--input:rgba(255,255,255,.06);--chip:rgba(255,255,255,.07);--radius:22px;--nav-h:68px}
+[data-theme=light]{--bg:#eef2fb;--bg2:#e2e9f8;--panel:rgba(255,255,255,.8);--ink:#101a30;--muted:#44557a;
+--faint:#71809f;--line:rgba(35,60,120,.16);--glass:rgba(244,247,255,.85);--input:rgba(20,40,90,.06);--chip:rgba(20,40,90,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;line-height:1.6}
+a{color:inherit}.wrap{width:min(1180px,92vw);margin:0 auto}
+.nav{position:fixed;inset:0 0 auto;height:var(--nav-h);z-index:100;background:var(--glass);
+backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
+.nav-in{height:100%;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.04em}
+.brand small{display:block;font-size:10px;letter-spacing:.28em;color:var(--muted);font-weight:700}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;flex:none}
+.logo svg{width:20px;height:20px}.nav-links{display:flex;gap:22px;margin-left:auto}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:15px}.nav-links a:hover{color:var(--ink)}
+.icon-btn{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--input);
+color:var(--ink);cursor:pointer;font:inherit;font-weight:700;padding:8px 16px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border-radius:999px;
+padding:13px 26px;border:1px solid transparent;min-height:48px}.btn svg{width:17px;height:17px}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(110,90,255,.45)}
+.btn-ghost{background:var(--input);color:var(--ink);border-color:var(--line)}.btn-sm{padding:10px 20px;font-size:14px;min-height:44px}
+.hero{position:relative;padding:calc(var(--nav-h) + 72px) 0 84px;overflow:hidden;
+background:radial-gradient(900px 480px at 15% -10%,rgba(56,225,255,.22),transparent 60%),
+radial-gradient(820px 460px at 88% 0,rgba(255,110,199,.18),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:.24em;
+color:var(--cyan);border:1px solid var(--line);background:var(--panel);padding:7px 15px;border-radius:999px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.08;margin:22px 0 16px;letter-spacing:-.01em}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(16px,2.2vw,20px);color:var(--muted);max-width:44em;margin:0 0 30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px}
+.stats{display:flex;flex-wrap:wrap;gap:14px}.stat{background:var(--panel);border:1px solid var(--line);
+border-radius:18px;padding:16px 22px;min-width:132px}.stat b{display:block;font-size:27px;line-height:1.15;
+background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--muted);font-weight:700}
+.block{padding:72px 0 8px}.sec-kicker{font-size:13px;font-weight:800;letter-spacing:.28em;color:var(--cyan);margin:0 0 8px}
+h2{font-size:clamp(30px,4.5vw,44px);margin:0 0 10px;line-height:1.15}.sec-sub{color:var(--muted);margin:0 0 28px;max-width:46em}
+.spot{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:34px;position:relative;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--spot-grad,var(--grad))}
+.spot-cat{font-weight:800;color:var(--cyan);letter-spacing:.18em;font-size:13px}
+.spot h3{font-size:clamp(26px,4vw,40px);margin:8px 0 4px}.spot .sub{color:var(--muted);font-weight:700;margin:0}
+.spot p.desc{color:var(--muted);max-width:42em}.spot-ctrl{display:flex;gap:10px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.dot{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--input);color:var(--muted);
+cursor:pointer;font:inherit;font-weight:800}.dot[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}
+.toolbar{display:grid;gap:16px;margin-bottom:8px}.search{display:flex;align-items:center;gap:10px;background:var(--input);
+border:1px solid var(--line);border-radius:999px;padding:6px 18px;min-height:52px}.search svg{width:20px;height:20px;color:var(--muted);flex:none}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:16px;min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:9px}.filter-btn{font:inherit;font-size:14px;font-weight:700;cursor:pointer;
+color:var(--muted);background:var(--input);border:1px solid var(--line);padding:10px 19px;border-radius:999px;min-height:44px}
+.filter-btn:hover{color:var(--ink);border-color:var(--cyan)}
+.filter-btn[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}
+.fcount{opacity:.75;font-size:12px}.result-line{color:var(--faint);font-size:13.5px;margin:6px 2px 22px;min-height:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:var(--cyan)}.card[hidden]{display:none}
+.card-art{height:150px;background:var(--card-grad);position:relative;overflow:hidden;flex:none}
+.card-initial{position:absolute;inset:0;display:grid;place-items:center;font-size:76px;font-weight:900;color:rgba(255,255,255,.92);
+text-shadow:0 10px 34px rgba(0,0,0,.35)}
+.orb{position:absolute;border-radius:50%;background:rgba(255,255,255,.22)}.orb-a{width:120px;height:120px;right:-34px;top:-44px}
+.orb-b{width:64px;height:64px;left:22px;bottom:-28px}
+.chip{font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+.card-cat{position:absolute;left:16px;top:16px;z-index:4;color:#fff;background:rgba(5,10,22,.55);border-color:rgba(255,255,255,.28)}
+.fav-btn{position:absolute;right:14px;top:14px;z-index:5;width:44px;height:44px;border-radius:50%;cursor:pointer;
+border:1px solid rgba(255,255,255,.3);background:rgba(5,10,22,.5);color:#fff;display:grid;place-items:center}
+.fav-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.fav-btn[aria-pressed=true]{background:linear-gradient(135deg,#ff7a59,var(--pink))}.fav-btn[aria-pressed=true] svg{fill:#fff}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-en{margin:0;font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--cyan)}
+.card-body h3{margin:0;font-size:21px;line-height:1.25}.card-sub{margin:0;font-weight:800;color:var(--ink)}
+.card-body p{margin:0;color:var(--muted);font-size:15px}.card-body .meta{font-size:13px;color:var(--faint);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.tag{font-size:12px;font-weight:700;color:var(--muted);
+background:var(--chip);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.play-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px}
+.play-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;color:#fff;
+background:var(--card-grad);padding:11px 20px;border-radius:999px;min-height:44px}.play-link svg{width:15px;height:15px}
+.card-num{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--faint)}
+.empty{grid-column:1/-1;text-align:center;padding:64px 24px;border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
+.cat-tile{text-align:left;font:inherit;cursor:pointer;color:#fff;border:0;border-radius:var(--radius);padding:24px;
+background:var(--tile-grad);min-height:150px}.cat-tile h3{margin:0 0 6px;font-size:21px}.cat-tile p{margin:0;color:rgba(255,255,255,.88);font-size:14px}
+.cat-go{display:inline-block;margin-top:14px;font-weight:800;font-size:14px}
+.about-panel{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:34px;display:grid;
+grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}.about-panel h3{font-size:28px;margin:0 0 10px}
+.about-panel p{color:var(--muted)}.about-acts{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+footer{margin-top:84px;border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px}footer h4{margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer li a{color:var(--muted);text-decoration:none;font-size:14px}
+footer li a:hover{color:var(--ink)}.foot-about{color:var(--muted);max-width:26em}
+.foot-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--line);
+margin-top:36px;padding-top:22px;color:var(--faint);font-size:13px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.cat-grid{grid-template-columns:repeat(2,1fr)}
+.about-panel{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.cat-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}
+.spot,.about-panel{padding:24px}.stat{min-width:calc(50% - 7px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+<a class="brand" href="#top" aria-label="game.spot.hk 返回頁首">
+<span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg></span>
+<span>TEDDY GAMES<small>GAME.SPOT.HK</small></span></a>
+<nav class="nav-links" aria-label="主要導覽">
+<a href="#featured">本期精選</a><a href="#games">遊戲庫</a><a href="#categories">分類</a><a href="#about">關於平台</a></nav>
+<button class="icon-btn" type="button" data-theme-toggle aria-label="切換深色／淺色顯示">顯示</button>
+<a class="btn btn-primary btn-sm" href="#games">開始遊玩</a>
+</div></header>
+<main id="main">
+<div class="hero" id="top"><div class="wrap">
+<p class="eyebrow">TEDDY GAMES · 遊戲平台</p>
+<h1>所有遊戲，<br><span class="grad-text">一個網址。</span></h1>
+<p class="lede">匯集賽車、人生模擬、地理猜謎、AI 對戰、兒童教育、復古介面和派對遊戲。精心編排的遊戲庫，讓你隨時找到下一款心水作品。</p>
+<div class="hero-cta">
+<a class="btn btn-primary" href="#games"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>探索遊戲庫</a>
+<a class="btn btn-ghost" href="#featured">本期精選</a></div>
+<div class="stats" aria-label="平台概覽">
+<div class="stat"><b>21</b><span>款遊戲作品</span></div>
+<div class="stat"><b>10</b><span>大主題分類</span></div>
+<div class="stat"><b>即開即玩</b><span>無需安裝，瀏覽器直接暢玩</span></div>
+</div></div></div>
+
+<section class="block wrap" id="featured" aria-labelledby="featured-title">
+<p class="sec-kicker">FEATURED</p><h2 id="featured-title">本期精選</h2>
+<p class="sec-sub">輪流展示平台作品，點選下方指示或箭咀即可切換。</p>
+<div class="spot" id="spot">
+<p class="spot-cat" id="spot-cat">精選推薦</p>
+<h3 id="spot-title"></h3><p class="sub" id="spot-sub"></p><p class="desc" id="spot-desc"></p>
+<a class="btn btn-primary" id="spot-play" href="https://game.spot.hk/horse/">立即遊玩</a>
+<div class="spot-ctrl">
+<button class="dot" type="button" id="spot-prev" aria-label="上一款精選">‹</button>
+<span id="spot-dots"></span>
+<button class="dot" type="button" id="spot-next" aria-label="下一款精選">›</button>
+</div></div></section>
+
+<section class="block wrap" id="games" aria-labelledby="games-title">
+<p class="sec-kicker">GAME LIBRARY</p><h2 id="games-title">遊戲庫</h2>
+<p class="sec-sub">以關鍵字搜尋或按分類篩選；按下心形即可收藏，下次更快找到心水作品。按「/」鍵可快速跳至搜尋。</p>
+<div class="toolbar">
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="game-search" type="search" placeholder="搜尋遊戲名稱、分類或關鍵字…" aria-label="搜尋遊戲"></div>
+<div class="filters" role="group" aria-label="按分類篩選"><button class="filter-btn" type="button" data-filter="全部" aria-pressed="true">全部 <span class="fcount">21</span></button><button class="filter-btn" type="button" data-filter="模擬" aria-pressed="false">模擬 <span class="fcount">3</span></button><button class="filter-btn" type="button" data-filter="教育" aria-pressed="false">教育 <span class="fcount">5</span></button><button class="filter-btn" type="button" data-filter="策略" aria-pressed="false">策略 <span class="fcount">2</span></button><button class="filter-btn" type="button" data-filter="街機" aria-pressed="false">街機 <span class="fcount">2</span></button><button class="filter-btn" type="button" data-filter="派對" aria-pressed="false">派對 <span class="fcount">3</span></button><button class="filter-btn" type="button" data-filter="冒險" aria-pressed="false">冒險 <span class="fcount">1</span></button><button class="filter-btn" type="button" data-filter="沙盒" aria-pressed="false">沙盒 <span class="fcount">1</span></button><button class="filter-btn" type="button" data-filter="猜謎" aria-pressed="false">猜謎 <span class="fcount">1</span></button><button class="filter-btn" type="button" data-filter="動作" aria-pressed="false">動作 <span class="fcount">1</span></button><button class="filter-btn" type="button" data-filter="工具" aria-pressed="false">工具 <span class="fcount">2</span></button><button class="filter-btn" type="button" data-filter="收藏" aria-pressed="false">收藏</button></div>
+</div>
+<p class="result-line" id="result-line" role="status" aria-live="polite"></p>
+<div class="grid" id="game-grid">
+<article class="card reveal" data-cat="模擬" data-key="horse" data-search="horse 香港賽馬大亨：三捷傳奇 sim 模擬 workers 拍賣買馬、育成訓練、請騎師落注，沙田跑馬地 3d 直播衝線，贏齊三場頭馬通關。 經營模擬 · 3d · 繁體中文 賽馬 模擬 3d" style="--card-grad:linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">H</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">模擬 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="horse" aria-pressed="false" aria-label="收藏 HORSE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">SIM</p><h3>HORSE</h3><p class="card-sub">香港賽馬大亨：三捷傳奇</p><p>拍賣買馬、育成訓練、請騎師落注，沙田跑馬地 3D 直播衝線，贏齊三場頭馬通關。</p><p class="meta">經營模擬 · 3D · 繁體中文</p>
+<div class="tags"><span class="tag">賽馬</span><span class="tag">模擬</span><span class="tag">3D</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/horse/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 01</span></div></div></article>
+<article class="card reveal" data-cat="教育" data-key="github" data-search="github 一人公司 github 指揮官 edu 教育 workers 帶住人工智能助手經營一人公司，邊玩邊學倉庫、分支、拉取請求、自動質檢同自動合併。 五關 · 繁體中文 github 教育 一人公司" style="--card-grad:linear-gradient(92deg,#0d9488,#f59e0b)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">G</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">教育 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="github" aria-pressed="false" aria-label="收藏 GITHUB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">EDU</p><h3>GITHUB</h3><p class="card-sub">一人公司 GitHub 指揮官</p><p>帶住人工智能助手經營一人公司，邊玩邊學倉庫、分支、拉取請求、自動質檢同自動合併。</p><p class="meta">五關 · 繁體中文</p>
+<div class="tags"><span class="tag">GitHub</span><span class="tag">教育</span><span class="tag">一人公司</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/github/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 02</span></div></div></article>
+<article class="card reveal" data-cat="模擬" data-key="apex-sim" data-search="apex sim 真實物理賽車模擬器 sim 模擬 workers pacejka 輪胎模型、三款賽車三條賽道，單車計時或全場對決。 pacejka tyre model 賽車 物理 3d" style="--card-grad:linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">A</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">模擬 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="apex-sim" aria-pressed="false" aria-label="收藏 APEX SIM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">SIM</p><h3>APEX SIM</h3><p class="card-sub">真實物理賽車模擬器</p><p>Pacejka 輪胎模型、三款賽車三條賽道，單車計時或全場對決。</p><p class="meta">Pacejka tyre model</p>
+<div class="tags"><span class="tag">賽車</span><span class="tag">物理</span><span class="tag">3D</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/apex-sim/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 03</span></div></div></article>
+<article class="card reveal" data-cat="沙盒" data-key="clay-world" data-search="open clay world 黏土小鎮 sandbox 沙盒 workers 一齊捏出會呼吸嘅溫暖微縮世界，拍張相就自動寫入居民日記。 webgl · indexeddb 沙盒 webgl 建造" style="--card-grad:linear-gradient(92deg,#f59e0b,#ec4899)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">O</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">沙盒 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="clay-world" aria-pressed="false" aria-label="收藏 OPEN CLAY WORLD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">SANDBOX</p><h3>OPEN CLAY WORLD</h3><p class="card-sub">黏土小鎮</p><p>一齊捏出會呼吸嘅溫暖微縮世界，拍張相就自動寫入居民日記。</p><p class="meta">WebGL · IndexedDB</p>
+<div class="tags"><span class="tag">沙盒</span><span class="tag">WebGL</span><span class="tag">建造</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/clay-world/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 04</span></div></div></article>
+<article class="card reveal" data-cat="模擬" data-key="life-in-hong-kong" data-search="life in hong kong 人生在香港 sim 模擬 workers 由出生到離世，升學、置業、投資、退休，看你累積幾多財富同幸福。 香港政府開放數據 人生模擬 香港 開放數據" style="--card-grad:linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">L</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">模擬 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="life-in-hong-kong" aria-pressed="false" aria-label="收藏 LIFE IN HONG KONG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">SIM</p><h3>LIFE IN HONG KONG</h3><p class="card-sub">人生在香港</p><p>由出生到離世，升學、置業、投資、退休，看你累積幾多財富同幸福。</p><p class="meta">香港政府開放數據</p>
+<div class="tags"><span class="tag">人生模擬</span><span class="tag">香港</span><span class="tag">開放數據</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/life-in-hong-kong/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 05</span></div></div></article>
+<article class="card reveal" data-cat="猜謎" data-key="geomap-lcsd" data-search="geomap of hk lcsd 康文地圖大冒險 quiz 猜謎 workers 喺真實香港地圖上，靠街景同相片猜出康文署場館位置。 geoguessr 玩法 · 真實街景 地理 猜謎 康文署" style="--card-grad:linear-gradient(92deg,#2563eb,#06b6d4)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">G</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">猜謎 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="geomap-lcsd" aria-pressed="false" aria-label="收藏 GEOMAP OF HK LCSD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">QUIZ</p><h3>GEOMAP OF HK LCSD</h3><p class="card-sub">康文地圖大冒險</p><p>喺真實香港地圖上，靠街景同相片猜出康文署場館位置。</p><p class="meta">GeoGuessr 玩法 · 真實街景</p>
+<div class="tags"><span class="tag">地理</span><span class="tag">猜謎</span><span class="tag">康文署</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/geomap-lcsd/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 06</span></div></div></article>
+<article class="card reveal" data-cat="工具" data-key="hung-hom-terrain" data-search="hung hom terrain 紅磡三維地形 tool 工具 workers 任意坐標即時生成真實三維地形，可自由旋轉同縮放。 dem 高程數據 地形 3d 地理" style="--card-grad:linear-gradient(92deg,#0e5c3d,#10b981)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">H</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">工具 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="hung-hom-terrain" aria-pressed="false" aria-label="收藏 HUNG HOM TERRAIN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">TOOL</p><h3>HUNG HOM TERRAIN</h3><p class="card-sub">紅磡三維地形</p><p>任意坐標即時生成真實三維地形，可自由旋轉同縮放。</p><p class="meta">DEM 高程數據</p>
+<div class="tags"><span class="tag">地形</span><span class="tag">3D</span><span class="tag">地理</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/hung-hom-terrain/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 07</span></div></div></article>
+<article class="card reveal" data-cat="教育" data-key="maojili-forest" data-search="maojili forest 毛吉利嘅森林童軍任務 edu 教育 workers 森林童軍任務，邊玩邊學。 v2 兒童 教育 冒險" style="--card-grad:linear-gradient(92deg,#0d9488,#f59e0b)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">M</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">教育 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="maojili-forest" aria-pressed="false" aria-label="收藏 MAOJILI FOREST"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">EDU</p><h3>MAOJILI FOREST</h3><p class="card-sub">毛吉利嘅森林童軍任務</p><p>森林童軍任務，邊玩邊學。</p><p class="meta">V2</p>
+<div class="tags"><span class="tag">兒童</span><span class="tag">教育</span><span class="tag">冒險</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/maojili-forest/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 08</span></div></div></article>
+<article class="card reveal" data-cat="教育" data-key="type-master" data-search="type//master 寶可夢屬性相剋學習中心 edu 教育 workers 記住十八種屬性嘅相剋關係，答得快就贏。 屬性相剋矩陣 寶可夢 教育 記憶" style="--card-grad:linear-gradient(92deg,#0d9488,#f59e0b)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">T</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">教育 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="type-master" aria-pressed="false" aria-label="收藏 TYPE//MASTER"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">EDU</p><h3>TYPE//MASTER</h3><p class="card-sub">寶可夢屬性相剋學習中心</p><p>記住十八種屬性嘅相剋關係，答得快就贏。</p><p class="meta">屬性相剋矩陣</p>
+<div class="tags"><span class="tag">寶可夢</span><span class="tag">教育</span><span class="tag">記憶</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/type-master/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 09</span></div></div></article>
+<article class="card reveal" data-cat="街機" data-key="hello-game" data-search="hello world game 收集光點 arcade 街機 workers 收集發光嘅 hello，一個細細嘅瀏覽器遊戲。  小品 收集" style="--card-grad:linear-gradient(92deg,#6d28d9,#db2777)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">H</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">街機 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="hello-game" aria-pressed="false" aria-label="收藏 HELLO WORLD GAME"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">ARCADE</p><h3>HELLO WORLD GAME</h3><p class="card-sub">收集光點</p><p>收集發光嘅 hello，一個細細嘅瀏覽器遊戲。</p>
+<div class="tags"><span class="tag">小品</span><span class="tag">收集</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/hello-game/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 10</span></div></div></article>
+<article class="card reveal" data-cat="策略" data-key="grid-war" data-search="ai grid war ai 網格戰 strategy 策略 pages 兩個 ai 喺網格上搶地盤，即時對戰，睇佢哋點樣打。 v6.0 · clash of ai ai 策略 對戰" style="--card-grad:linear-gradient(92deg,#1d4ed8,#7c3aed)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">A</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">策略 · PAGES</span>
+<button class="fav-btn" type="button" data-fav="grid-war" aria-pressed="false" aria-label="收藏 AI GRID WAR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">STRATEGY</p><h3>AI GRID WAR</h3><p class="card-sub">AI 網格戰</p><p>兩個 AI 喺網格上搶地盤，即時對戰，睇佢哋點樣打。</p><p class="meta">V6.0 · Clash of AI</p>
+<div class="tags"><span class="tag">AI</span><span class="tag">策略</span><span class="tag">對戰</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/grid-war/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 11</span></div></div></article>
+<article class="card reveal" data-cat="策略" data-key="grid-hegemony" data-search="grid hegemony 網格霸權 strategy 策略 pages 即時網格戰，領土一寸一寸咁爭。 即時對戰 ai 策略 即時" style="--card-grad:linear-gradient(92deg,#1d4ed8,#7c3aed)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">G</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">策略 · PAGES</span>
+<button class="fav-btn" type="button" data-fav="grid-hegemony" aria-pressed="false" aria-label="收藏 GRID HEGEMONY"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">STRATEGY</p><h3>GRID HEGEMONY</h3><p class="card-sub">網格霸權</p><p>即時網格戰，領土一寸一寸咁爭。</p><p class="meta">即時對戰</p>
+<div class="tags"><span class="tag">AI</span><span class="tag">策略</span><span class="tag">即時</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/grid-hegemony/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 12</span></div></div></article>
+<article class="card reveal" data-cat="街機" data-key="neon-serpent" data-search="neon serpent 3d 霓虹多蛇競技場 arcade 街機 pages 30×30×30 霓虹立體競技場，多蛇同玩，支援 ai agent 接入控制。 30³ 立體網格 · agent api 貪食蛇 3d agent" style="--card-grad:linear-gradient(92deg,#6d28d9,#db2777)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">N</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">街機 · PAGES</span>
+<button class="fav-btn" type="button" data-fav="neon-serpent" aria-pressed="false" aria-label="收藏 NEON SERPENT 3D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">ARCADE</p><h3>NEON SERPENT 3D</h3><p class="card-sub">霓虹多蛇競技場</p><p>30×30×30 霓虹立體競技場，多蛇同玩，支援 AI Agent 接入控制。</p><p class="meta">30³ 立體網格 · Agent API</p>
+<div class="tags"><span class="tag">貪食蛇</span><span class="tag">3D</span><span class="tag">Agent</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/neon-serpent/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 13</span></div></div></article>
+<article class="card reveal" data-cat="冒險" data-key="canossa" data-search="canossa school adventure 校園冒險 adventure 冒險 gh pages 喺學校入面探險，搵線索、解謎、揭開校園秘密。  冒險 校園 解謎" style="--card-grad:linear-gradient(92deg,#0ea5b7,#22c55e)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">C</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">冒險 · GH PAGES</span>
+<button class="fav-btn" type="button" data-fav="canossa" aria-pressed="false" aria-label="收藏 CANOSSA SCHOOL ADVENTURE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">ADVENTURE</p><h3>CANOSSA SCHOOL ADVENTURE</h3><p class="card-sub">校園冒險</p><p>喺學校入面探險，搵線索、解謎、揭開校園秘密。</p>
+<div class="tags"><span class="tag">冒險</span><span class="tag">校園</span><span class="tag">解謎</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/canossa/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 14</span></div></div></article>
+<article class="card reveal" data-cat="動作" data-key="pokemon-arena" data-search="pokemon arena 寶可夢競技場 action 動作 gh pages 第一身射擊演變成嘅寶可夢競技場，v3.2。 v3.2 射擊 寶可夢 動作" style="--card-grad:linear-gradient(92deg,#dc2626,#f97316)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">P</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">動作 · GH PAGES</span>
+<button class="fav-btn" type="button" data-fav="pokemon-arena" aria-pressed="false" aria-label="收藏 POKEMON ARENA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">ACTION</p><h3>POKEMON ARENA</h3><p class="card-sub">寶可夢競技場</p><p>第一身射擊演變成嘅寶可夢競技場，V3.2。</p><p class="meta">V3.2</p>
+<div class="tags"><span class="tag">射擊</span><span class="tag">寶可夢</span><span class="tag">動作</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/pokemon-arena/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 15</span></div></div></article>
+<article class="card reveal" data-cat="教育" data-key="chinese-char" data-search="中文認字 聽音認字 edu 教育 gh pages 聽住發音，揀啱答案，邊玩邊學嘅中文認字遊戲。 語音合成 中文 教育 語音" style="--card-grad:linear-gradient(92deg,#0d9488,#f59e0b)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">中</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">教育 · GH PAGES</span>
+<button class="fav-btn" type="button" data-fav="chinese-char" aria-pressed="false" aria-label="收藏 中文認字"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">EDU</p><h3>中文認字</h3><p class="card-sub">聽音認字</p><p>聽住發音，揀啱答案，邊玩邊學嘅中文認字遊戲。</p><p class="meta">語音合成</p>
+<div class="tags"><span class="tag">中文</span><span class="tag">教育</span><span class="tag">語音</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/chinese-char/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 16</span></div></div></article>
+<article class="card reveal" data-cat="教育" data-key="math-practice" data-search="數學練習 小學文字題 edu 教育 gh pages 小學數學文字題練習，跟進度、記錄成績。 離線可用 · pwa 數學 教育 pwa" style="--card-grad:linear-gradient(92deg,#0d9488,#f59e0b)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">數</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">教育 · GH PAGES</span>
+<button class="fav-btn" type="button" data-fav="math-practice" aria-pressed="false" aria-label="收藏 數學練習"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">EDU</p><h3>數學練習</h3><p class="card-sub">小學文字題</p><p>小學數學文字題練習，跟進度、記錄成績。</p><p class="meta">離線可用 · PWA</p>
+<div class="tags"><span class="tag">數學</span><span class="tag">教育</span><span class="tag">PWA</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/math-practice/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 17</span></div></div></article>
+<article class="card reveal" data-cat="工具" data-key="xdos" data-search="xd os 復古 dos 系統 tool 工具 gh pages 復古 dos 介面，內含 flappy 同 hill1k 兩隻遊戲。 x86 emulation 復古 dos 模擬" style="--card-grad:linear-gradient(92deg,#0e5c3d,#10b981)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">X</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">工具 · GH PAGES</span>
+<button class="fav-btn" type="button" data-fav="xdos" aria-pressed="false" aria-label="收藏 XD OS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">TOOL</p><h3>XD OS</h3><p class="card-sub">復古 DOS 系統</p><p>復古 DOS 介面，內含 Flappy 同 Hill1k 兩隻遊戲。</p><p class="meta">x86 emulation</p>
+<div class="tags"><span class="tag">復古</span><span class="tag">DOS</span><span class="tag">模擬</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/xdos/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 18</span></div></div></article>
+<article class="card reveal" data-cat="派對" data-key="stop-that-shit-game" data-search="stop that shit 收手啦 party 派對 workers 派對反應遊戲：搗蛋者狂按「搗蛋」製造罪孽，閃光出現時看更要趕快 stop；反應慢或者太心急，都會扣分。 durable object · 多人房間 派對 反應 多人" style="--card-grad:linear-gradient(92deg,#7c3aed,#ff6ec7)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">S</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">派對 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="stop-that-shit-game" aria-pressed="false" aria-label="收藏 STOP THAT SHIT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">PARTY</p><h3>STOP THAT SHIT</h3><p class="card-sub">收手啦</p><p>派對反應遊戲：搗蛋者狂按「搗蛋」製造罪孽，閃光出現時看更要趕快 STOP；反應慢或者太心急，都會扣分。</p><p class="meta">Durable Object · 多人房間</p>
+<div class="tags"><span class="tag">派對</span><span class="tag">反應</span><span class="tag">多人</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/stop-that-shit-game/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 19</span></div></div></article>
+<article class="card reveal" data-cat="派對" data-key="neon-lantern-rush" data-search="neon lantern rush 霓虹夜市：搶燈籠大戰 party 派對 workers 2 人同屏即時對戰，喺霓虹夜市搶燈籠；每局 75 秒、五盤三勝，約 6–10 分鐘。 2 人同屏 · 五盤三勝 派對 同屏 搶燈籠" style="--card-grad:linear-gradient(92deg,#7c3aed,#ff6ec7)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">N</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">派對 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="neon-lantern-rush" aria-pressed="false" aria-label="收藏 NEON LANTERN RUSH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">PARTY</p><h3>NEON LANTERN RUSH</h3><p class="card-sub">霓虹夜市：搶燈籠大戰</p><p>2 人同屏即時對戰，喺霓虹夜市搶燈籠；每局 75 秒、五盤三勝，約 6–10 分鐘。</p><p class="meta">2 人同屏 · 五盤三勝</p>
+<div class="tags"><span class="tag">派對</span><span class="tag">同屏</span><span class="tag">搶燈籠</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/neon-lantern-rush/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 20</span></div></div></article>
+<article class="card reveal" data-cat="派對" data-key="nebula-ore-rush" data-search="nebula ore rush 星際採礦競賽 party 派對 workers 2–4 人同屏即時競賽，90 秒內採集最多星際礦石，避開隕石。 2–4 人同屏 · 90 秒 派對 採礦" style="--card-grad:linear-gradient(92deg,#7c3aed,#ff6ec7)">
+<div class="card-art" aria-hidden="true"><span class="card-initial">N</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<span class="chip card-cat">派對 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="nebula-ore-rush" aria-pressed="false" aria-label="收藏 NEBULA ORE RUSH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">PARTY</p><h3>NEBULA ORE RUSH</h3><p class="card-sub">星際採礦競賽</p><p>2–4 人同屏即時競賽，90 秒內採集最多星際礦石，避開隕石。</p><p class="meta">2–4 人同屏 · 90 秒</p>
+<div class="tags"><span class="tag">派對</span><span class="tag">採礦</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/nebula-ore-rush/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 21</span></div></div></article>
+<div class="empty" id="empty-state" hidden>
+<h3>找不到符合的作品</h3><p>試試其他關鍵字，或清除篩選重新瀏覽全部作品。</p>
+<button class="btn btn-primary btn-sm" type="button" id="empty-reset">清除搜尋與篩選</button></div>
+</div></section>
+
+<section class="block wrap" id="categories" aria-labelledby="categories-title">
+<p class="sec-kicker">CATEGORIES</p><h2 id="categories-title">按心情揀作品</h2>
+<p class="sec-sub">無論想模擬經營、學習、對戰還是派對同樂，都有合適的選擇。點選分類即可篩選遊戲庫。</p>
+<div class="cat-grid">
+<button class="cat-tile" type="button" data-goto-filter="模擬" style="--tile-grad:linear-gradient(135deg,#0ea5b7,#2563eb)"><h3>模擬世界</h3><p>賽馬、賽車與人生模擬，經營屬於你的世界。</p><span class="cat-go">瀏覽此分類 →</span></button>
+<button class="cat-tile" type="button" data-goto-filter="教育" style="--tile-grad:linear-gradient(135deg,#0d9488,#f59e0b)"><h3>學習成長</h3><p>語文、數學與屬性學習，以遊戲節奏鞏固基礎。</p><span class="cat-go">瀏覽此分類 →</span></button>
+<button class="cat-tile" type="button" data-goto-filter="策略" style="--tile-grad:linear-gradient(135deg,#1d4ed8,#7c3aed)"><h3>策略對戰</h3><p>AI 網格戰場，領土一寸一寸咁爭。</p><span class="cat-go">瀏覽此分類 →</span></button>
+<button class="cat-tile" type="button" data-goto-filter="派對" style="--tile-grad:linear-gradient(135deg,#7c3aed,#ff6ec7)"><h3>派對同樂</h3><p>同屏對戰與反應遊戲，約朋友一齊玩。</p><span class="cat-go">瀏覽此分類 →</span></button>
+</div>
+<div class="about-panel" id="about"><div>
+<p class="sec-kicker">ABOUT THE PLATFORM</p>
+<h3>一個為好奇心而設的遊戲平台</h3>
+<p>Teddy Games 將分散的作品整合為一個完整的平台：統一的入口、清晰的分類與收藏功能，讓每位訪客都能快速找到想玩的內容。</p>
+<p>所有作品均可直接在瀏覽器開啟，支援桌面與流動裝置，隨時隨地展開下一段旅程。</p></div>
+<div class="about-acts">
+<button class="btn btn-primary" type="button" data-copy-link>複製連結，分享平台</button>
+<button class="btn btn-ghost" type="button" data-goto-filter="收藏">查看我的收藏</button>
+<p>收藏與顯示偏好只儲存在你的瀏覽器本機。</p></div></div>
+</section>
+</main>
+<footer><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg></span>
+<span>TEDDY GAMES<small>GAME PLATFORM</small></span></a>
+<p class="foot-about">匯集模擬、競技、學習、策略與派對作品的遊戲平台。無需安裝，開啟瀏覽器即可暢玩。</p></div>
+<nav aria-label="遊戲作品"><h4>遊戲作品（21）</h4><ul><li><a href="https://game.spot.hk/horse/">HORSE</a></li><li><a href="https://game.spot.hk/github/">GITHUB</a></li><li><a href="https://game.spot.hk/apex-sim/">APEX SIM</a></li><li><a href="https://game.spot.hk/clay-world/">OPEN CLAY WORLD</a></li><li><a href="https://game.spot.hk/life-in-hong-kong/">LIFE IN HONG KONG</a></li><li><a href="https://game.spot.hk/geomap-lcsd/">GEOMAP OF HK LCSD</a></li><li><a href="https://game.spot.hk/hung-hom-terrain/">HUNG HOM TERRAIN</a></li><li><a href="https://game.spot.hk/maojili-forest/">MAOJILI FOREST</a></li><li><a href="https://game.spot.hk/type-master/">TYPE//MASTER</a></li><li><a href="https://game.spot.hk/hello-game/">HELLO WORLD GAME</a></li><li><a href="https://game.spot.hk/grid-war/">AI GRID WAR</a></li><li><a href="https://game.spot.hk/grid-hegemony/">GRID HEGEMONY</a></li><li><a href="https://game.spot.hk/neon-serpent/">NEON SERPENT 3D</a></li><li><a href="https://game.spot.hk/canossa/">CANOSSA SCHOOL ADVENTURE</a></li><li><a href="https://game.spot.hk/pokemon-arena/">POKEMON ARENA</a></li><li><a href="https://game.spot.hk/chinese-char/">中文認字</a></li><li><a href="https://game.spot.hk/math-practice/">數學練習</a></li><li><a href="https://game.spot.hk/xdos/">XD OS</a></li><li><a href="https://game.spot.hk/stop-that-shit-game/">STOP THAT SHIT</a></li><li><a href="https://game.spot.hk/neon-lantern-rush/">NEON LANTERN RUSH</a></li><li><a href="https://game.spot.hk/nebula-ore-rush/">NEBULA ORE RUSH</a></li></ul></nav>
+<nav aria-label="網站導覽"><h4>網站導覽</h4><ul>
+<li><a href="#featured">本期精選</a></li><li><a href="#games">遊戲庫</a></li>
+<li><a href="#categories">分類</a></li><li><a href="#about">關於平台</a></li>
+<li><a href="https://teddy-portal.teddy-spot.workers.dev/">所有專案 →</a></li></ul></nav>
+</div>
+<div class="foot-bar"><span>© 2026 Teddy Games · Built with Hermes Agent</span>
+<span>21 games · one domain · Cloudflare Worker</span></div>
+</div></footer>
+<script type="application/json" id="spot-data">[{"title": "HORSE", "sub": "香港賽馬大亨：三捷傳奇", "desc": "拍賣買馬、育成訓練、請騎師落注，沙田跑馬地 3D 直播衝線，贏齊三場頭馬通關。", "catlabel": "模擬", "grad": "linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)", "href": "https://game.spot.hk/horse/"}, {"title": "APEX SIM", "sub": "真實物理賽車模擬器", "desc": "Pacejka 輪胎模型、三款賽車三條賽道，單車計時或全場對決。", "catlabel": "模擬", "grad": "linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)", "href": "https://game.spot.hk/apex-sim/"}, {"title": "OPEN CLAY WORLD", "sub": "黏土小鎮", "desc": "一齊捏出會呼吸嘅溫暖微縮世界，拍張相就自動寫入居民日記。", "catlabel": "沙盒", "grad": "linear-gradient(92deg,#f59e0b,#ec4899)", "href": "https://game.spot.hk/clay-world/"}, {"title": "AI GRID WAR", "sub": "AI 網格戰", "desc": "兩個 AI 喺網格上搶地盤，即時對戰，睇佢哋點樣打。", "catlabel": "策略", "grad": "linear-gradient(92deg,#1d4ed8,#7c3aed)", "href": "https://game.spot.hk/grid-war/"}, {"title": "NEON LANTERN RUSH", "sub": "霓虹夜市：搶燈籠大戰", "desc": "2 人同屏即時對戰，喺霓虹夜市搶燈籠；每局 75 秒、五盤三勝，約 6–10 分鐘。", "catlabel": "派對", "grad": "linear-gradient(92deg,#7c3aed,#ff6ec7)", "href": "https://game.spot.hk/neon-lantern-rush/"}, {"title": "CANOSSA SCHOOL ADVENTURE", "sub": "校園冒險", "desc": "喺學校入面探險，搵線索、解謎、揭開校園秘密。", "catlabel": "冒險", "grad": "linear-gradient(92deg,#0ea5b7,#22c55e)", "href": "https://game.spot.hk/canossa/"}]</script>
+<script>
+(function(){"use strict";
+var root=document.documentElement;
+try{var t=localStorage.getItem("game-spot-theme");if(t)root.setAttribute("data-theme",t);}catch(e){}
+document.querySelector("[data-theme-toggle]").addEventListener("click",function(){
+ var next=root.getAttribute("data-theme")==="light"?"dark":"light";
+ root.setAttribute("data-theme",next);
+ try{localStorage.setItem("game-spot-theme",next);}catch(e){}});
+/* featured rotation */
+var spot=JSON.parse(document.getElementById("spot-data").textContent),cur=0,timer=null;
+var el={box:document.getElementById("spot"),cat:document.getElementById("spot-cat"),
+ title:document.getElementById("spot-title"),sub:document.getElementById("spot-sub"),
+ desc:document.getElementById("spot-desc"),play:document.getElementById("spot-play"),
+ dots:document.getElementById("spot-dots")};
+spot.forEach(function(_,i){var b=document.createElement("button");b.type="button";b.className="dot";
+ b.textContent=String(i+1);b.setAttribute("aria-label","精選 "+(i+1));
+ b.addEventListener("click",function(){show(i);restart();});el.dots.appendChild(b);});
+function show(i){cur=(i+spot.length)%spot.length;var s=spot[cur];
+ el.box.style.setProperty("--spot-grad",s.grad);el.cat.textContent="精選推薦 · "+s.catlabel;
+ el.title.textContent=s.title;el.sub.textContent=s.sub;el.desc.textContent=s.desc;el.play.href=s.href;
+ Array.prototype.forEach.call(el.dots.children,function(d,j){
+  d.setAttribute("aria-pressed",j===cur?"true":"false");});}
+function restart(){clearInterval(timer);timer=setInterval(function(){show(cur+1);},6000);}
+document.getElementById("spot-prev").addEventListener("click",function(){show(cur-1);restart();});
+document.getElementById("spot-next").addEventListener("click",function(){show(cur+1);restart();});
+show(0);restart();
+/* search, filter, favourites */
+var cards=Array.prototype.slice.call(document.querySelectorAll(".card[data-cat]"));
+var input=document.getElementById("game-search"),line=document.getElementById("result-line"),
+ empty=document.getElementById("empty-state"),active="全部",favs={};
+try{favs=JSON.parse(localStorage.getItem("game-spot-favs")||"{}");}catch(e){}
+function paintFavs(){document.querySelectorAll("[data-fav]").forEach(function(b){
+ b.setAttribute("aria-pressed",favs[b.getAttribute("data-fav")]?"true":"false");});}
+document.querySelectorAll("[data-fav]").forEach(function(b){b.addEventListener("click",function(){
+ var k=b.getAttribute("data-fav");favs[k]=!favs[k];if(!favs[k])delete favs[k];
+ try{localStorage.setItem("game-spot-favs",JSON.stringify(favs));}catch(e){}
+ paintFavs();apply();});});
+function apply(){var q=(input.value||"").trim().toLowerCase(),shown=0;
+ cards.forEach(function(c){var okCat=active==="全部"||c.getAttribute("data-cat")===active||
+   (active==="收藏"&&!!favs[c.getAttribute("data-key")]);
+  var okQ=!q||c.getAttribute("data-search").indexOf(q)>-1;
+  var ok=okCat&&okQ;c.hidden=!ok;if(ok)shown++;});
+ empty.hidden=shown!==0;
+ line.textContent=shown===cards.length?"顯示全部 "+cards.length+" 款作品":
+  "找到 "+shown+" 款作品"+(active!=="全部"?"（分類："+active+"）":"");}
+document.querySelectorAll("[data-filter]").forEach(function(btn){btn.addEventListener("click",function(){
+ active=btn.getAttribute("data-filter");
+ document.querySelectorAll("[data-filter]").forEach(function(b){
+  b.setAttribute("aria-pressed",b===btn?"true":"false");});apply();});});
+input.addEventListener("input",apply);
+document.getElementById("empty-reset").addEventListener("click",function(){input.value="";
+ document.querySelector('[data-filter="全部"]').click();input.focus();});
+document.addEventListener("keydown",function(ev){
+ if(ev.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+  ev.preventDefault();input.focus();}});
+document.querySelectorAll("[data-goto-filter]").forEach(function(tile){
+ tile.addEventListener("click",function(){
+  var btn=document.querySelector('[data-filter="'+tile.getAttribute("data-goto-filter")+'"]');
+  if(btn)btn.click();
+  document.getElementById("games").scrollIntoView({behavior:"smooth"});});});
+document.querySelector("[data-copy-link]").addEventListener("click",function(){
+ var url="https://game.spot.hk/";
+ if(navigator.clipboard)navigator.clipboard.writeText(url);});
+paintFavs();apply();
+})();
+</script>
+</body>
+</html>
