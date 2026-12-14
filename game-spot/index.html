@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>game.spot.hk — Haily Games 遊戲平台｜21 款遊戲一個網址</title>
-<meta name="description" content="game.spot.hk 匯集 21 款遊戲：賽車、人生模擬、地理猜謎、AI 對戰、兒童教育與派對遊戲。無需安裝，開啟瀏覽器即開即玩。">
+<title>game.spot.hk — Haily Games 遊戲平台｜22 款遊戲一個網址</title>
+<meta name="description" content="game.spot.hk 匯集 22 款遊戲：賽車、人生模擬、地理猜謎、AI 對戰、兒童教育與派對遊戲。無需安裝，開啟瀏覽器即開即玩。">
 <meta name="theme-color" content="#070b16">
 <link rel="canonical" href="https://game.spot.hk/">
 <style>
@@ -66,7 +66,9 @@ color:var(--muted);background:var(--input);border:1px solid var(--line);padding:
 .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
 display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-5px);border-color:var(--cyan)}.card[hidden]{display:none}
-.card-art{height:150px;background:var(--card-grad);position:relative;overflow:hidden;flex:none}
+.card-art{aspect-ratio:16/9;background:var(--card-grad);position:relative;overflow:hidden;flex:none}
+.card-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.spot-cover{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;border-radius:18px;margin:0 0 22px;border:1px solid var(--line)}
 .card-initial{position:absolute;inset:0;display:grid;place-items:center;font-size:76px;font-weight:900;color:rgba(255,255,255,.92);
 text-shadow:0 10px 34px rgba(0,0,0,.35)}
 .orb{position:absolute;border-radius:50%;background:rgba(255,255,255,.22)}.orb-a{width:120px;height:120px;right:-34px;top:-44px}
@@ -128,7 +130,7 @@ margin-top:36px;padding-top:22px;color:var(--faint);font-size:13px}
 <a class="btn btn-primary" href="#games"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>探索遊戲庫</a>
 <a class="btn btn-ghost" href="#featured">本期精選</a></div>
 <div class="stats" aria-label="平台概覽">
-<div class="stat"><b>21</b><span>款遊戲作品</span></div>
+<div class="stat"><b>22</b><span>款遊戲作品</span></div>
 <div class="stat"><b>10</b><span>大主題分類</span></div>
 <div class="stat"><b>即開即玩</b><span>無需安裝，瀏覽器直接暢玩</span></div>
 </div></div></div>
@@ -137,6 +139,7 @@ margin-top:36px;padding-top:22px;color:var(--faint);font-size:13px}
 <p class="sec-kicker">FEATURED</p><h2 id="featured-title">本期精選</h2>
 <p class="sec-sub">輪流展示平台作品，點選下方指示或箭咀即可切換。</p>
 <div class="spot" id="spot">
+<img class="spot-cover" id="spot-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/horse.webp" alt="香港賽馬大亨：三捷傳奇遊戲封面" width="800" height="450" decoding="async" onerror="this.style.display='none'">
 <p class="spot-cat" id="spot-cat">精選推薦</p>
 <h3 id="spot-title"></h3><p class="sub" id="spot-sub"></p><p class="desc" id="spot-desc"></p>
 <a class="btn btn-primary" id="spot-play" href="https://game.spot.hk/horse/">立即遊玩</a>
@@ -152,157 +155,164 @@ margin-top:36px;padding-top:22px;color:var(--faint);font-size:13px}
 <div class="toolbar">
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input id="game-search" type="search" placeholder="搜尋遊戲名稱、分類或關鍵字…" aria-label="搜尋遊戲"></div>
-<div class="filters" role="group" aria-label="按分類篩選"><button class="filter-btn" type="button" data-filter="全部" aria-pressed="true">全部 <span class="fcount">21</span></button><button class="filter-btn" type="button" data-filter="模擬" aria-pressed="false">模擬 <span class="fcount">3</span></button><button class="filter-btn" type="button" data-filter="教育" aria-pressed="false">教育 <span class="fcount">5</span></button><button class="filter-btn" type="button" data-filter="策略" aria-pressed="false">策略 <span class="fcount">2</span></button><button class="filter-btn" type="button" data-filter="街機" aria-pressed="false">街機 <span class="fcount">2</span></button><button class="filter-btn" type="button" data-filter="派對" aria-pressed="false">派對 <span class="fcount">3</span></button><button class="filter-btn" type="button" data-filter="冒險" aria-pressed="false">冒險 <span class="fcount">1</span></button><button class="filter-btn" type="button" data-filter="沙盒" aria-pressed="false">沙盒 <span class="fcount">1</span></button><button class="filter-btn" type="button" data-filter="猜謎" aria-pressed="false">猜謎 <span class="fcount">1</span></button><button class="filter-btn" type="button" data-filter="動作" aria-pressed="false">動作 <span class="fcount">1</span></button><button class="filter-btn" type="button" data-filter="工具" aria-pressed="false">工具 <span class="fcount">2</span></button><button class="filter-btn" type="button" data-filter="收藏" aria-pressed="false">收藏</button></div>
+<div class="filters" role="group" aria-label="按分類篩選"><button class="filter-btn" type="button" data-filter="全部" aria-pressed="true">全部 <span class="fcount">22</span></button><button class="filter-btn" type="button" data-filter="模擬" aria-pressed="false">模擬 <span class="fcount">3</span></button><button class="filter-btn" type="button" data-filter="教育" aria-pressed="false">教育 <span class="fcount">5</span></button><button class="filter-btn" type="button" data-filter="策略" aria-pressed="false">策略 <span class="fcount">2</span></button><button class="filter-btn" type="button" data-filter="街機" aria-pressed="false">街機 <span class="fcount">2</span></button><button class="filter-btn" type="button" data-filter="派對" aria-pressed="false">派對 <span class="fcount">4</span></button><button class="filter-btn" type="button" data-filter="冒險" aria-pressed="false">冒險 <span class="fcount">1</span></button><button class="filter-btn" type="button" data-filter="沙盒" aria-pressed="false">沙盒 <span class="fcount">1</span></button><button class="filter-btn" type="button" data-filter="猜謎" aria-pressed="false">猜謎 <span class="fcount">1</span></button><button class="filter-btn" type="button" data-filter="動作" aria-pressed="false">動作 <span class="fcount">1</span></button><button class="filter-btn" type="button" data-filter="工具" aria-pressed="false">工具 <span class="fcount">2</span></button><button class="filter-btn" type="button" data-filter="收藏" aria-pressed="false">收藏</button></div>
 </div>
 <p class="result-line" id="result-line" role="status" aria-live="polite"></p>
 <div class="grid" id="game-grid">
 <article class="card reveal" data-cat="模擬" data-key="horse" data-search="horse 香港賽馬大亨：三捷傳奇 sim 模擬 workers 拍賣買馬、育成訓練、請騎師落注，沙田跑馬地 3d 直播衝線，贏齊三場頭馬通關。 經營模擬 · 3d · 繁體中文 賽馬 模擬 3d" style="--card-grad:linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">H</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">H</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/horse.webp" alt="香港賽馬大亨：三捷傳奇遊戲封面" width="800" height="450" loading="eager" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">模擬 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="horse" aria-pressed="false" aria-label="收藏 HORSE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">SIM</p><h3>HORSE</h3><p class="card-sub">香港賽馬大亨：三捷傳奇</p><p>拍賣買馬、育成訓練、請騎師落注，沙田跑馬地 3D 直播衝線，贏齊三場頭馬通關。</p><p class="meta">經營模擬 · 3D · 繁體中文</p>
 <div class="tags"><span class="tag">賽馬</span><span class="tag">模擬</span><span class="tag">3D</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/horse/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 01</span></div></div></article>
 <article class="card reveal" data-cat="教育" data-key="github" data-search="github 一人公司 github 指揮官 edu 教育 workers 帶住人工智能助手經營一人公司，邊玩邊學倉庫、分支、拉取請求、自動質檢同自動合併。 五關 · 繁體中文 github 教育 一人公司" style="--card-grad:linear-gradient(92deg,#0d9488,#f59e0b)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">G</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">G</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/github.webp" alt="一人公司 GitHub 指揮官遊戲封面" width="800" height="450" loading="eager" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">教育 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="github" aria-pressed="false" aria-label="收藏 GITHUB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">EDU</p><h3>GITHUB</h3><p class="card-sub">一人公司 GitHub 指揮官</p><p>帶住人工智能助手經營一人公司，邊玩邊學倉庫、分支、拉取請求、自動質檢同自動合併。</p><p class="meta">五關 · 繁體中文</p>
 <div class="tags"><span class="tag">GitHub</span><span class="tag">教育</span><span class="tag">一人公司</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/github/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 02</span></div></div></article>
 <article class="card reveal" data-cat="模擬" data-key="apex-sim" data-search="apex sim 真實物理賽車模擬器 sim 模擬 workers pacejka 輪胎模型、三款賽車三條賽道，單車計時或全場對決。 pacejka tyre model 賽車 物理 3d" style="--card-grad:linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">A</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">A</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/apex-sim.webp" alt="真實物理賽車模擬器遊戲封面" width="800" height="450" loading="eager" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">模擬 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="apex-sim" aria-pressed="false" aria-label="收藏 APEX SIM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">SIM</p><h3>APEX SIM</h3><p class="card-sub">真實物理賽車模擬器</p><p>Pacejka 輪胎模型、三款賽車三條賽道，單車計時或全場對決。</p><p class="meta">Pacejka tyre model</p>
 <div class="tags"><span class="tag">賽車</span><span class="tag">物理</span><span class="tag">3D</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/apex-sim/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 03</span></div></div></article>
 <article class="card reveal" data-cat="沙盒" data-key="clay-world" data-search="open clay world 黏土小鎮 sandbox 沙盒 workers 一齊捏出會呼吸嘅溫暖微縮世界，拍張相就自動寫入居民日記。 webgl · indexeddb 沙盒 webgl 建造" style="--card-grad:linear-gradient(92deg,#f59e0b,#ec4899)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">O</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">O</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/clay-world.webp" alt="黏土小鎮遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">沙盒 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="clay-world" aria-pressed="false" aria-label="收藏 OPEN CLAY WORLD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">SANDBOX</p><h3>OPEN CLAY WORLD</h3><p class="card-sub">黏土小鎮</p><p>一齊捏出會呼吸嘅溫暖微縮世界，拍張相就自動寫入居民日記。</p><p class="meta">WebGL · IndexedDB</p>
 <div class="tags"><span class="tag">沙盒</span><span class="tag">WebGL</span><span class="tag">建造</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/clay-world/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 04</span></div></div></article>
 <article class="card reveal" data-cat="模擬" data-key="life-in-hong-kong" data-search="life in hong kong 人生在香港 sim 模擬 workers 由出生到離世，升學、置業、投資、退休，看你累積幾多財富同幸福。 香港政府開放數據 人生模擬 香港 開放數據" style="--card-grad:linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">L</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">L</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/life-in-hong-kong.webp" alt="人生在香港遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">模擬 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="life-in-hong-kong" aria-pressed="false" aria-label="收藏 LIFE IN HONG KONG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">SIM</p><h3>LIFE IN HONG KONG</h3><p class="card-sub">人生在香港</p><p>由出生到離世，升學、置業、投資、退休，看你累積幾多財富同幸福。</p><p class="meta">香港政府開放數據</p>
 <div class="tags"><span class="tag">人生模擬</span><span class="tag">香港</span><span class="tag">開放數據</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/life-in-hong-kong/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 05</span></div></div></article>
 <article class="card reveal" data-cat="猜謎" data-key="geomap-lcsd" data-search="geomap of hk lcsd 康文地圖大冒險 quiz 猜謎 workers 喺真實香港地圖上，靠街景同相片猜出康文署場館位置。 geoguessr 玩法 · 真實街景 地理 猜謎 康文署" style="--card-grad:linear-gradient(92deg,#2563eb,#06b6d4)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">G</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">G</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/geomap-lcsd.webp" alt="康文地圖大冒險遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">猜謎 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="geomap-lcsd" aria-pressed="false" aria-label="收藏 GEOMAP OF HK LCSD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">QUIZ</p><h3>GEOMAP OF HK LCSD</h3><p class="card-sub">康文地圖大冒險</p><p>喺真實香港地圖上，靠街景同相片猜出康文署場館位置。</p><p class="meta">GeoGuessr 玩法 · 真實街景</p>
 <div class="tags"><span class="tag">地理</span><span class="tag">猜謎</span><span class="tag">康文署</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/geomap-lcsd/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 06</span></div></div></article>
 <article class="card reveal" data-cat="工具" data-key="hung-hom-terrain" data-search="hung hom terrain 紅磡三維地形 tool 工具 workers 任意坐標即時生成真實三維地形，可自由旋轉同縮放。 dem 高程數據 地形 3d 地理" style="--card-grad:linear-gradient(92deg,#0e5c3d,#10b981)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">H</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">H</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/hung-hom-terrain.webp" alt="紅磡三維地形遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">工具 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="hung-hom-terrain" aria-pressed="false" aria-label="收藏 HUNG HOM TERRAIN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">TOOL</p><h3>HUNG HOM TERRAIN</h3><p class="card-sub">紅磡三維地形</p><p>任意坐標即時生成真實三維地形，可自由旋轉同縮放。</p><p class="meta">DEM 高程數據</p>
 <div class="tags"><span class="tag">地形</span><span class="tag">3D</span><span class="tag">地理</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/hung-hom-terrain/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 07</span></div></div></article>
 <article class="card reveal" data-cat="教育" data-key="maojili-forest" data-search="maojili forest 毛吉利嘅森林童軍任務 edu 教育 workers 森林童軍任務，邊玩邊學。 v2 兒童 教育 冒險" style="--card-grad:linear-gradient(92deg,#0d9488,#f59e0b)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">M</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">M</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/maojili-forest.webp" alt="毛吉利嘅森林童軍任務遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">教育 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="maojili-forest" aria-pressed="false" aria-label="收藏 MAOJILI FOREST"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">EDU</p><h3>MAOJILI FOREST</h3><p class="card-sub">毛吉利嘅森林童軍任務</p><p>森林童軍任務，邊玩邊學。</p><p class="meta">V2</p>
 <div class="tags"><span class="tag">兒童</span><span class="tag">教育</span><span class="tag">冒險</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/maojili-forest/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 08</span></div></div></article>
 <article class="card reveal" data-cat="教育" data-key="type-master" data-search="type//master 寶可夢屬性相剋學習中心 edu 教育 workers 記住十八種屬性嘅相剋關係，答得快就贏。 屬性相剋矩陣 寶可夢 教育 記憶" style="--card-grad:linear-gradient(92deg,#0d9488,#f59e0b)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">T</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">T</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/type-master.webp" alt="寶可夢屬性相剋學習中心遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">教育 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="type-master" aria-pressed="false" aria-label="收藏 TYPE//MASTER"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">EDU</p><h3>TYPE//MASTER</h3><p class="card-sub">寶可夢屬性相剋學習中心</p><p>記住十八種屬性嘅相剋關係，答得快就贏。</p><p class="meta">屬性相剋矩陣</p>
 <div class="tags"><span class="tag">寶可夢</span><span class="tag">教育</span><span class="tag">記憶</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/type-master/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 09</span></div></div></article>
 <article class="card reveal" data-cat="街機" data-key="hello-game" data-search="hello world game 收集光點 arcade 街機 workers 收集發光嘅 hello，一個細細嘅瀏覽器遊戲。  小品 收集" style="--card-grad:linear-gradient(92deg,#6d28d9,#db2777)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">H</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">H</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/hello-game.webp" alt="收集光點遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">街機 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="hello-game" aria-pressed="false" aria-label="收藏 HELLO WORLD GAME"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">ARCADE</p><h3>HELLO WORLD GAME</h3><p class="card-sub">收集光點</p><p>收集發光嘅 hello，一個細細嘅瀏覽器遊戲。</p>
 <div class="tags"><span class="tag">小品</span><span class="tag">收集</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/hello-game/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 10</span></div></div></article>
 <article class="card reveal" data-cat="策略" data-key="grid-war" data-search="ai grid war ai 網格戰 strategy 策略 pages 兩個 ai 喺網格上搶地盤，即時對戰，睇佢哋點樣打。 v6.0 · clash of ai ai 策略 對戰" style="--card-grad:linear-gradient(92deg,#1d4ed8,#7c3aed)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">A</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">A</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/grid-war.webp" alt="AI 網格戰遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">策略 · PAGES</span>
 <button class="fav-btn" type="button" data-fav="grid-war" aria-pressed="false" aria-label="收藏 AI GRID WAR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">STRATEGY</p><h3>AI GRID WAR</h3><p class="card-sub">AI 網格戰</p><p>兩個 AI 喺網格上搶地盤，即時對戰，睇佢哋點樣打。</p><p class="meta">V6.0 · Clash of AI</p>
 <div class="tags"><span class="tag">AI</span><span class="tag">策略</span><span class="tag">對戰</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/grid-war/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 11</span></div></div></article>
 <article class="card reveal" data-cat="策略" data-key="grid-hegemony" data-search="grid hegemony 網格霸權 strategy 策略 pages 即時網格戰，領土一寸一寸咁爭。 即時對戰 ai 策略 即時" style="--card-grad:linear-gradient(92deg,#1d4ed8,#7c3aed)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">G</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">G</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/grid-hegemony.webp" alt="網格霸權遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">策略 · PAGES</span>
 <button class="fav-btn" type="button" data-fav="grid-hegemony" aria-pressed="false" aria-label="收藏 GRID HEGEMONY"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">STRATEGY</p><h3>GRID HEGEMONY</h3><p class="card-sub">網格霸權</p><p>即時網格戰，領土一寸一寸咁爭。</p><p class="meta">即時對戰</p>
 <div class="tags"><span class="tag">AI</span><span class="tag">策略</span><span class="tag">即時</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/grid-hegemony/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 12</span></div></div></article>
 <article class="card reveal" data-cat="街機" data-key="neon-serpent" data-search="neon serpent 3d 霓虹多蛇競技場 arcade 街機 pages 30×30×30 霓虹立體競技場，多蛇同玩，支援 ai agent 接入控制。 30³ 立體網格 · agent api 貪食蛇 3d agent" style="--card-grad:linear-gradient(92deg,#6d28d9,#db2777)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">N</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">N</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/neon-serpent.webp" alt="霓虹多蛇競技場遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">街機 · PAGES</span>
 <button class="fav-btn" type="button" data-fav="neon-serpent" aria-pressed="false" aria-label="收藏 NEON SERPENT 3D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">ARCADE</p><h3>NEON SERPENT 3D</h3><p class="card-sub">霓虹多蛇競技場</p><p>30×30×30 霓虹立體競技場，多蛇同玩，支援 AI Agent 接入控制。</p><p class="meta">30³ 立體網格 · Agent API</p>
 <div class="tags"><span class="tag">貪食蛇</span><span class="tag">3D</span><span class="tag">Agent</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/neon-serpent/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 13</span></div></div></article>
 <article class="card reveal" data-cat="冒險" data-key="canossa" data-search="canossa school adventure 校園冒險 adventure 冒險 gh pages 喺學校入面探險，搵線索、解謎、揭開校園秘密。  冒險 校園 解謎" style="--card-grad:linear-gradient(92deg,#0ea5b7,#22c55e)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">C</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">C</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/canossa.webp" alt="校園冒險遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">冒險 · GH PAGES</span>
 <button class="fav-btn" type="button" data-fav="canossa" aria-pressed="false" aria-label="收藏 CANOSSA SCHOOL ADVENTURE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">ADVENTURE</p><h3>CANOSSA SCHOOL ADVENTURE</h3><p class="card-sub">校園冒險</p><p>喺學校入面探險，搵線索、解謎、揭開校園秘密。</p>
 <div class="tags"><span class="tag">冒險</span><span class="tag">校園</span><span class="tag">解謎</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/canossa/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 14</span></div></div></article>
 <article class="card reveal" data-cat="動作" data-key="pokemon-arena" data-search="pokemon arena 寶可夢競技場 action 動作 gh pages 第一身射擊演變成嘅寶可夢競技場，v3.2。 v3.2 射擊 寶可夢 動作" style="--card-grad:linear-gradient(92deg,#dc2626,#f97316)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">P</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">P</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/pokemon-arena.webp" alt="寶可夢競技場遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">動作 · GH PAGES</span>
 <button class="fav-btn" type="button" data-fav="pokemon-arena" aria-pressed="false" aria-label="收藏 POKEMON ARENA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">ACTION</p><h3>POKEMON ARENA</h3><p class="card-sub">寶可夢競技場</p><p>第一身射擊演變成嘅寶可夢競技場，V3.2。</p><p class="meta">V3.2</p>
 <div class="tags"><span class="tag">射擊</span><span class="tag">寶可夢</span><span class="tag">動作</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/pokemon-arena/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 15</span></div></div></article>
 <article class="card reveal" data-cat="教育" data-key="chinese-char" data-search="中文認字 聽音認字 edu 教育 gh pages 聽住發音，揀啱答案，邊玩邊學嘅中文認字遊戲。 語音合成 中文 教育 語音" style="--card-grad:linear-gradient(92deg,#0d9488,#f59e0b)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">中</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">中</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/chinese-char.webp" alt="聽音認字遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">教育 · GH PAGES</span>
 <button class="fav-btn" type="button" data-fav="chinese-char" aria-pressed="false" aria-label="收藏 中文認字"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">EDU</p><h3>中文認字</h3><p class="card-sub">聽音認字</p><p>聽住發音，揀啱答案，邊玩邊學嘅中文認字遊戲。</p><p class="meta">語音合成</p>
 <div class="tags"><span class="tag">中文</span><span class="tag">教育</span><span class="tag">語音</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/chinese-char/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 16</span></div></div></article>
 <article class="card reveal" data-cat="教育" data-key="math-practice" data-search="數學練習 小學文字題 edu 教育 gh pages 小學數學文字題練習，跟進度、記錄成績。 離線可用 · pwa 數學 教育 pwa" style="--card-grad:linear-gradient(92deg,#0d9488,#f59e0b)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">數</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">數</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/math-practice.webp" alt="小學文字題遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">教育 · GH PAGES</span>
 <button class="fav-btn" type="button" data-fav="math-practice" aria-pressed="false" aria-label="收藏 數學練習"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">EDU</p><h3>數學練習</h3><p class="card-sub">小學文字題</p><p>小學數學文字題練習，跟進度、記錄成績。</p><p class="meta">離線可用 · PWA</p>
 <div class="tags"><span class="tag">數學</span><span class="tag">教育</span><span class="tag">PWA</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/math-practice/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 17</span></div></div></article>
 <article class="card reveal" data-cat="工具" data-key="xdos" data-search="xd os 復古 dos 系統 tool 工具 gh pages 復古 dos 介面，內含 flappy 同 hill1k 兩隻遊戲。 x86 emulation 復古 dos 模擬" style="--card-grad:linear-gradient(92deg,#0e5c3d,#10b981)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">X</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">X</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/xdos.webp" alt="復古 DOS 系統遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">工具 · GH PAGES</span>
 <button class="fav-btn" type="button" data-fav="xdos" aria-pressed="false" aria-label="收藏 XD OS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">TOOL</p><h3>XD OS</h3><p class="card-sub">復古 DOS 系統</p><p>復古 DOS 介面，內含 Flappy 同 Hill1k 兩隻遊戲。</p><p class="meta">x86 emulation</p>
 <div class="tags"><span class="tag">復古</span><span class="tag">DOS</span><span class="tag">模擬</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/xdos/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 18</span></div></div></article>
 <article class="card reveal" data-cat="派對" data-key="stop-that-shit-game" data-search="stop that shit 收手啦 party 派對 workers 派對反應遊戲：搗蛋者狂按「搗蛋」製造罪孽，閃光出現時看更要趕快 stop；反應慢或者太心急，都會扣分。 durable object · 多人房間 派對 反應 多人" style="--card-grad:linear-gradient(92deg,#7c3aed,#ff6ec7)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">S</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">S</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/stop-that-shit-game.webp" alt="收手啦遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">派對 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="stop-that-shit-game" aria-pressed="false" aria-label="收藏 STOP THAT SHIT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">PARTY</p><h3>STOP THAT SHIT</h3><p class="card-sub">收手啦</p><p>派對反應遊戲：搗蛋者狂按「搗蛋」製造罪孽，閃光出現時看更要趕快 STOP；反應慢或者太心急，都會扣分。</p><p class="meta">Durable Object · 多人房間</p>
 <div class="tags"><span class="tag">派對</span><span class="tag">反應</span><span class="tag">多人</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/stop-that-shit-game/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 19</span></div></div></article>
 <article class="card reveal" data-cat="派對" data-key="neon-lantern-rush" data-search="neon lantern rush 霓虹夜市：搶燈籠大戰 party 派對 workers 2 人同屏即時對戰，喺霓虹夜市搶燈籠；每局 75 秒、五盤三勝，約 6–10 分鐘。 2 人同屏 · 五盤三勝 派對 同屏 搶燈籠" style="--card-grad:linear-gradient(92deg,#7c3aed,#ff6ec7)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">N</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">N</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/neon-lantern-rush.webp" alt="霓虹夜市：搶燈籠大戰遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">派對 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="neon-lantern-rush" aria-pressed="false" aria-label="收藏 NEON LANTERN RUSH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">PARTY</p><h3>NEON LANTERN RUSH</h3><p class="card-sub">霓虹夜市：搶燈籠大戰</p><p>2 人同屏即時對戰，喺霓虹夜市搶燈籠；每局 75 秒、五盤三勝，約 6–10 分鐘。</p><p class="meta">2 人同屏 · 五盤三勝</p>
 <div class="tags"><span class="tag">派對</span><span class="tag">同屏</span><span class="tag">搶燈籠</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/neon-lantern-rush/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 20</span></div></div></article>
 <article class="card reveal" data-cat="派對" data-key="nebula-ore-rush" data-search="nebula ore rush 星際採礦競賽 party 派對 workers 2–4 人同屏即時競賽，90 秒內採集最多星際礦石，避開隕石。 2–4 人同屏 · 90 秒 派對 採礦" style="--card-grad:linear-gradient(92deg,#7c3aed,#ff6ec7)">
-<div class="card-art" aria-hidden="true"><span class="card-initial">N</span><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+<div class="card-art"><span class="card-initial" aria-hidden="true">N</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/nebula-ore-rush.webp" alt="星際採礦競賽遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
 <span class="chip card-cat">派對 · WORKERS</span>
 <button class="fav-btn" type="button" data-fav="nebula-ore-rush" aria-pressed="false" aria-label="收藏 NEBULA ORE RUSH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
 <div class="card-body"><p class="card-en">PARTY</p><h3>NEBULA ORE RUSH</h3><p class="card-sub">星際採礦競賽</p><p>2–4 人同屏即時競賽，90 秒內採集最多星際礦石，避開隕石。</p><p class="meta">2–4 人同屏 · 90 秒</p>
 <div class="tags"><span class="tag">派對</span><span class="tag">採礦</span></div>
 <div class="play-row"><a class="play-link" href="https://game.spot.hk/nebula-ore-rush/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 21</span></div></div></article>
+<article class="card reveal" data-cat="派對" data-key="pillow-rumble" data-search="pillow rumble 枕頭大戰 party 派對 workers 1p vs ai 或 2 人同屏，40 秒枕頭大戰，羽毛滿天飛。 1p vs ai · 2 人同屏 · 40 秒 派對 同屏 枕頭" style="--card-grad:linear-gradient(92deg,#7c3aed,#ff6ec7)">
+<div class="card-art"><span class="card-initial" aria-hidden="true">P</span><span class="orb orb-a"></span><span class="orb orb-b"></span><img class="card-cover" src="https://hkteddychan.github.io/teddy-games/game-spot/covers/pillow-rumble.webp" alt="枕頭大戰遊戲封面" width="800" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
+<span class="chip card-cat">派對 · WORKERS</span>
+<button class="fav-btn" type="button" data-fav="pillow-rumble" aria-pressed="false" aria-label="收藏 PILLOW RUMBLE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+<div class="card-body"><p class="card-en">PARTY</p><h3>PILLOW RUMBLE</h3><p class="card-sub">枕頭大戰</p><p>1P vs AI 或 2 人同屏，40 秒枕頭大戰，羽毛滿天飛。</p><p class="meta">1P vs AI · 2 人同屏 · 40 秒</p>
+<div class="tags"><span class="tag">派對</span><span class="tag">同屏</span><span class="tag">枕頭大戰</span></div>
+<div class="play-row"><a class="play-link" href="https://game.spot.hk/pillow-rumble/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>立即遊玩</a><span class="card-num">NO. 22</span></div></div></article>
 <div class="empty" id="empty-state" hidden>
 <h3>找不到符合的作品</h3><p>試試其他關鍵字，或清除篩選重新瀏覽全部作品。</p>
 <button class="btn btn-primary btn-sm" type="button" id="empty-reset">清除搜尋與篩選</button></div>
@@ -333,16 +343,16 @@ margin-top:36px;padding-top:22px;color:var(--faint);font-size:13px}
 <div><a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg></span>
 <span>HAILY GAMES<small>GAME PLATFORM</small></span></a>
 <p class="foot-about">匯集模擬、競技、學習、策略與派對作品的遊戲平台。無需安裝，開啟瀏覽器即可暢玩。</p></div>
-<nav aria-label="遊戲作品"><h4>遊戲作品（21）</h4><ul><li><a href="https://game.spot.hk/horse/">HORSE</a></li><li><a href="https://game.spot.hk/github/">GITHUB</a></li><li><a href="https://game.spot.hk/apex-sim/">APEX SIM</a></li><li><a href="https://game.spot.hk/clay-world/">OPEN CLAY WORLD</a></li><li><a href="https://game.spot.hk/life-in-hong-kong/">LIFE IN HONG KONG</a></li><li><a href="https://game.spot.hk/geomap-lcsd/">GEOMAP OF HK LCSD</a></li><li><a href="https://game.spot.hk/hung-hom-terrain/">HUNG HOM TERRAIN</a></li><li><a href="https://game.spot.hk/maojili-forest/">MAOJILI FOREST</a></li><li><a href="https://game.spot.hk/type-master/">TYPE//MASTER</a></li><li><a href="https://game.spot.hk/hello-game/">HELLO WORLD GAME</a></li><li><a href="https://game.spot.hk/grid-war/">AI GRID WAR</a></li><li><a href="https://game.spot.hk/grid-hegemony/">GRID HEGEMONY</a></li><li><a href="https://game.spot.hk/neon-serpent/">NEON SERPENT 3D</a></li><li><a href="https://game.spot.hk/canossa/">CANOSSA SCHOOL ADVENTURE</a></li><li><a href="https://game.spot.hk/pokemon-arena/">POKEMON ARENA</a></li><li><a href="https://game.spot.hk/chinese-char/">中文認字</a></li><li><a href="https://game.spot.hk/math-practice/">數學練習</a></li><li><a href="https://game.spot.hk/xdos/">XD OS</a></li><li><a href="https://game.spot.hk/stop-that-shit-game/">STOP THAT SHIT</a></li><li><a href="https://game.spot.hk/neon-lantern-rush/">NEON LANTERN RUSH</a></li><li><a href="https://game.spot.hk/nebula-ore-rush/">NEBULA ORE RUSH</a></li></ul></nav>
+<nav aria-label="遊戲作品"><h4>遊戲作品（22）</h4><ul><li><a href="https://game.spot.hk/horse/">HORSE</a></li><li><a href="https://game.spot.hk/github/">GITHUB</a></li><li><a href="https://game.spot.hk/apex-sim/">APEX SIM</a></li><li><a href="https://game.spot.hk/clay-world/">OPEN CLAY WORLD</a></li><li><a href="https://game.spot.hk/life-in-hong-kong/">LIFE IN HONG KONG</a></li><li><a href="https://game.spot.hk/geomap-lcsd/">GEOMAP OF HK LCSD</a></li><li><a href="https://game.spot.hk/hung-hom-terrain/">HUNG HOM TERRAIN</a></li><li><a href="https://game.spot.hk/maojili-forest/">MAOJILI FOREST</a></li><li><a href="https://game.spot.hk/type-master/">TYPE//MASTER</a></li><li><a href="https://game.spot.hk/hello-game/">HELLO WORLD GAME</a></li><li><a href="https://game.spot.hk/grid-war/">AI GRID WAR</a></li><li><a href="https://game.spot.hk/grid-hegemony/">GRID HEGEMONY</a></li><li><a href="https://game.spot.hk/neon-serpent/">NEON SERPENT 3D</a></li><li><a href="https://game.spot.hk/canossa/">CANOSSA SCHOOL ADVENTURE</a></li><li><a href="https://game.spot.hk/pokemon-arena/">POKEMON ARENA</a></li><li><a href="https://game.spot.hk/chinese-char/">中文認字</a></li><li><a href="https://game.spot.hk/math-practice/">數學練習</a></li><li><a href="https://game.spot.hk/xdos/">XD OS</a></li><li><a href="https://game.spot.hk/stop-that-shit-game/">STOP THAT SHIT</a></li><li><a href="https://game.spot.hk/neon-lantern-rush/">NEON LANTERN RUSH</a></li><li><a href="https://game.spot.hk/nebula-ore-rush/">NEBULA ORE RUSH</a></li><li><a href="https://game.spot.hk/pillow-rumble/">PILLOW RUMBLE</a></li></ul></nav>
 <nav aria-label="網站導覽"><h4>網站導覽</h4><ul>
 <li><a href="#featured">本期精選</a></li><li><a href="#games">遊戲庫</a></li>
 <li><a href="#categories">分類</a></li><li><a href="#about">關於平台</a></li>
 <li><a href="https://teddy-portal.teddy-spot.workers.dev/">所有專案 →</a></li></ul></nav>
 </div>
 <div class="foot-bar"><span>© 2026 Haily Chow · Built with Hermes Agent</span>
-<span>21 games · one domain · Cloudflare Worker</span></div>
+<span>22 games · one domain · Cloudflare Worker</span></div>
 </div></footer>
-<script type="application/json" id="spot-data">[{"title": "HORSE", "sub": "香港賽馬大亨：三捷傳奇", "desc": "拍賣買馬、育成訓練、請騎師落注，沙田跑馬地 3D 直播衝線，贏齊三場頭馬通關。", "catlabel": "模擬", "grad": "linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)", "href": "https://game.spot.hk/horse/"}, {"title": "APEX SIM", "sub": "真實物理賽車模擬器", "desc": "Pacejka 輪胎模型、三款賽車三條賽道，單車計時或全場對決。", "catlabel": "模擬", "grad": "linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)", "href": "https://game.spot.hk/apex-sim/"}, {"title": "OPEN CLAY WORLD", "sub": "黏土小鎮", "desc": "一齊捏出會呼吸嘅溫暖微縮世界，拍張相就自動寫入居民日記。", "catlabel": "沙盒", "grad": "linear-gradient(92deg,#f59e0b,#ec4899)", "href": "https://game.spot.hk/clay-world/"}, {"title": "AI GRID WAR", "sub": "AI 網格戰", "desc": "兩個 AI 喺網格上搶地盤，即時對戰，睇佢哋點樣打。", "catlabel": "策略", "grad": "linear-gradient(92deg,#1d4ed8,#7c3aed)", "href": "https://game.spot.hk/grid-war/"}, {"title": "NEON LANTERN RUSH", "sub": "霓虹夜市：搶燈籠大戰", "desc": "2 人同屏即時對戰，喺霓虹夜市搶燈籠；每局 75 秒、五盤三勝，約 6–10 分鐘。", "catlabel": "派對", "grad": "linear-gradient(92deg,#7c3aed,#ff6ec7)", "href": "https://game.spot.hk/neon-lantern-rush/"}, {"title": "CANOSSA SCHOOL ADVENTURE", "sub": "校園冒險", "desc": "喺學校入面探險，搵線索、解謎、揭開校園秘密。", "catlabel": "冒險", "grad": "linear-gradient(92deg,#0ea5b7,#22c55e)", "href": "https://game.spot.hk/canossa/"}]</script>
+<script type="application/json" id="spot-data">[{"title": "HORSE", "sub": "香港賽馬大亨：三捷傳奇", "desc": "拍賣買馬、育成訓練、請騎師落注，沙田跑馬地 3D 直播衝線，贏齊三場頭馬通關。", "catlabel": "模擬", "grad": "linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)", "href": "https://game.spot.hk/horse/"}, {"title": "APEX SIM", "sub": "真實物理賽車模擬器", "desc": "Pacejka 輪胎模型、三款賽車三條賽道，單車計時或全場對決。", "catlabel": "模擬", "grad": "linear-gradient(92deg,#0ea5b7,#2563eb 55%,#7c3aed)", "href": "https://game.spot.hk/apex-sim/"}, {"title": "OPEN CLAY WORLD", "sub": "黏土小鎮", "desc": "一齊捏出會呼吸嘅溫暖微縮世界，拍張相就自動寫入居民日記。", "catlabel": "沙盒", "grad": "linear-gradient(92deg,#f59e0b,#ec4899)", "href": "https://game.spot.hk/clay-world/"}, {"title": "AI GRID WAR", "sub": "AI 網格戰", "desc": "兩個 AI 喺網格上搶地盤，即時對戰，睇佢哋點樣打。", "catlabel": "策略", "grad": "linear-gradient(92deg,#1d4ed8,#7c3aed)", "href": "https://game.spot.hk/grid-war/"}, {"title": "NEON LANTERN RUSH", "sub": "霓虹夜市：搶燈籠大戰", "desc": "2 人同屏即時對戰，喺霓虹夜市搶燈籠；每局 75 秒、五盤三勝，約 6–10 分鐘。", "catlabel": "派對", "grad": "linear-gradient(92deg,#7c3aed,#ff6ec7)", "href": "https://game.spot.hk/neon-lantern-rush/"}, {"title": "CANOSSA SCHOOL ADVENTURE", "sub": "校園冒險", "desc": "喺學校入面探險，搵線索、解謎、揭開校園秘密。", "catlabel": "冒險", "grad": "linear-gradient(92deg,#0ea5b7,#22c55e)", "href": "https://game.spot.hk/canossa/"}, {"title": "PILLOW RUMBLE", "sub": "枕頭大戰", "desc": "1P vs AI 或 2 人同屏，40 秒枕頭大戰，羽毛滿天飛。", "catlabel": "派對", "grad": "linear-gradient(92deg,#7c3aed,#ff6ec7)", "href": "https://game.spot.hk/pillow-rumble/"}]</script>
 <script>
 (function(){"use strict";
 var root=document.documentElement;
@@ -355,14 +365,14 @@ document.querySelector("[data-theme-toggle]").addEventListener("click",function(
 var spot=JSON.parse(document.getElementById("spot-data").textContent),cur=0,timer=null;
 var el={box:document.getElementById("spot"),cat:document.getElementById("spot-cat"),
  title:document.getElementById("spot-title"),sub:document.getElementById("spot-sub"),
- desc:document.getElementById("spot-desc"),play:document.getElementById("spot-play"),
+ desc:document.getElementById("spot-desc"),play:document.getElementById("spot-play"),cover:document.getElementById("spot-cover"),
  dots:document.getElementById("spot-dots")};
 spot.forEach(function(_,i){var b=document.createElement("button");b.type="button";b.className="dot";
  b.textContent=String(i+1);b.setAttribute("aria-label","精選 "+(i+1));
  b.addEventListener("click",function(){show(i);restart();});el.dots.appendChild(b);});
 function show(i){cur=(i+spot.length)%spot.length;var s=spot[cur];
  el.box.style.setProperty("--spot-grad",s.grad);el.cat.textContent="精選推薦 · "+s.catlabel;
- el.title.textContent=s.title;el.sub.textContent=s.sub;el.desc.textContent=s.desc;el.play.href=s.href;
+ el.title.textContent=s.title;el.sub.textContent=s.sub;el.desc.textContent=s.desc;el.play.href=s.href;el.cover.style.display="";el.cover.alt=s.sub+"遊戲封面";el.cover.src="https://hkteddychan.github.io/teddy-games/game-spot/covers/"+s.href.split("/").filter(Boolean).pop()+".webp";
  Array.prototype.forEach.call(el.dots.children,function(d,j){
   d.setAttribute("aria-pressed",j===cur?"true":"false");});}
 function restart(){clearInterval(timer);timer=setInterval(function(){show(cur+1);},6000);}
