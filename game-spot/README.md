@@ -43,3 +43,19 @@ https://hkteddychan.github.io/teddy-games/#games 的 UI/UX 設計，
   meta、標籤；只換外殼，不改遊戲本身。
 - 響應式：桌面 3 欄、平板 2 欄、手機 1 欄；觸控目標 ≥44px；
   深色／淺色切換與收藏只存瀏覽器本機；無外部 CDN 依賴。
+
+## 遊戲 cover photo（issue #7）
+
+21 款遊戲各有一幅專屬 cover，放在 `game-spot/covers/<data-key>.webp`
+（800×450、16:9、WebP，平均約 63KB），統一 stylized 3D key art 風格：
+深海軍藍底＋cyan/violet/pink rim light、主體置中、圖內無字無 logo，
+遊戲名由 HTML 文字顯示。卡片 art 區改為 16:9，精選位同步顯示 cover；
+圖片有 alt text、`loading="lazy"`（首 3 張 eager）、`decoding="async"`，
+載入失敗時 `onerror` 移除圖片，露出原有漸變色＋首字母 fallback。
+
+HTML 以絕對 URL
+`https://hkteddychan.github.io/teddy-games/game-spot/covers/<data-key>.webp`
+引用 cover（經本 repo GitHub Pages 供應）。部署次序：先 merge 本 PR，
+等 GitHub Pages 更新、21 幅 cover URL 全部 200 後，才將
+`game-spot/index.html` 部署到 Cloudflare Worker 根路徑（保留 bindings
+同 21 條遊戲路由），部署後逐幅驗證 cover 顯示同遊戲連結。
