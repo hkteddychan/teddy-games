@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>香港賽馬大亨：三捷傳奇</title>
+<meta name="description" content="拍賣買馬、育成訓練、請騎師落注，60 秒 3D 直播衝線。累計 3 場冠軍，成就三捷傳奇。">
+<meta name="theme-color" content="#064e3b">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
 <style>
 :root{--green:#064e3b;--gold:#d97706;--gold2:#f59e0b;--carbon:#0f172a;--panel:#12241f;--panel2:#1a2f28;--text:#f5efe0;--muted:#b8c4bb;--red:#ef4444;--line:#d9770655}
@@ -25,7 +27,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
 .modal{display:none;position:fixed;inset:0;z-index:60;background:#000a;align-items:center;justify-content:center}.modal .box{background:var(--panel2);border:2px solid var(--gold);border-radius:18px;padding:28px;max-width:560px;width:92vw;text-align:center;max-height:90vh;overflow:auto}
 .bigcode{font-size:44px;letter-spacing:6px;color:#fde68a;font-weight:900;margin:14px 0}.grade{font-size:76px;color:var(--gold2);font-weight:900}
 .num{display:inline-block;background:#0f172a;color:#fde68a;border:1px solid var(--gold);border-radius:6px;padding:0 6px;margin-right:6px;font-size:12px}
-@media(max-width:640px){.bigcode{font-size:32px}.hudRank{display:none}.hudTalk{font-size:16px}}
+.hero{position:relative;overflow:hidden;text-align:center;padding:34px 22px;background:radial-gradient(700px 260px at 50% -40px,#d9770655,transparent),linear-gradient(160deg,#0b6b4f,#12241f 55%,#0f172a)}
+.hero:before{content:"🏇";position:absolute;right:4%;top:8px;font-size:110px;opacity:.16;transform:scaleX(-1)}
+.hero h2{font-size:clamp(30px,6vw,52px);line-height:1.15;margin:6px 0;color:#fde68a;text-shadow:0 4px 24px #000}
+.tagline{font-size:clamp(16px,2.6vw,21px);color:#fff;font-weight:700}.sell{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:20px 0;text-align:left}
+.sell div{background:#0f172a99;border:1px solid var(--line);border-radius:14px;padding:14px}.sell b{color:#fde68a;font-size:17px}
+.loop{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}.loop span{background:var(--green);border:1px solid var(--gold);border-radius:999px;padding:7px 13px;font-weight:700}
+.goal{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#064e3b,#0f172a);border:1px solid var(--gold);border-radius:16px;padding:14px 18px;margin:14px 0}
+.winsDots{font-size:30px;letter-spacing:6px;color:var(--gold2)}.nextStep{font-size:17px}.nextStep b{color:#fde68a}
+.liveBadge{position:absolute;top:14px;left:14px;z-index:3;background:#dc2626;color:#fff;font-weight:900;letter-spacing:2px;border-radius:8px;padding:6px 12px;box-shadow:0 4px 18px #0009}
+.raceControls{position:absolute;right:14px;bottom:86px;z-index:3;display:flex;gap:6px}.raceControls button{pointer-events:auto;background:#0f172ad9;color:#fde68a;border:1px solid var(--gold)}
+@media(max-width:640px){.bigcode{font-size:32px}.hudRank{display:block;top:auto;bottom:92px;left:8px;min-width:0;max-width:46vw;font-size:12px;padding:7px 9px}.hudTalk{font-size:16px;bottom:10px}.raceControls{bottom:auto;top:58px;right:8px}.hero:before{font-size:70px}}
 </style>
 </head>
 <body>
@@ -37,6 +49,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
 
 <div id="raceWrap">
   <canvas id="raceCanvas"></canvas>
+  <div class="liveBadge">● LIVE 直播</div>
+  <div class="raceControls" aria-label="直播控制">
+    <button onclick="setRaceSpeed(1)">1×</button><button onclick="setRaceSpeed(2)">2×</button>
+    <button onclick="setRaceSpeed(4)">4×</button><button onclick="skipRace()">⏭ 跳去結果</button>
+  </div>
   <div class="hud hudTop" id="hudTop"></div>
   <div class="hud hudRank" id="hudRank"></div>
   <div class="hud hudTalk" id="hudTalk"></div>
@@ -70,30 +87,44 @@ function mulberry(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;l
 const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1)), pick=arr=>arr[Math.floor(Math.random()*arr.length)];
 const fmt$=n=>"HK$"+Math.round(n).toLocaleString("zh-HK");
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const escHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function normalizeState(d){
+  if(!d||typeof d!=="object"||!Array.isArray(d.horses))return null;
+  d.owner=String(d.owner||"馬主").slice(0,24);d.money=Number.isFinite(+d.money)?+d.money:START_MONEY;
+  d.wins=clamp(parseInt(d.wins)||0,0,99);d.week=Math.max(1,parseInt(d.week)||1);
+  d.log=Array.isArray(d.log)?d.log.map(String).slice(0,30):[];d.over=!!d.over;
+  d.horses=d.horses.filter(h=>h&&Array.isArray(h.stats)&&h.stats.length===6);
+  d.horses.forEach(h=>{h.name=String(h.name||"無名馬");h.stats=h.stats.map(v=>clamp(+v||50,0,100));
+    h.fatigue=clamp(+h.fatigue||0,0,100);h.injured=Math.max(0,parseInt(h.injured)||0);
+    h.rating=clamp(+h.rating||50,20,140);h.equip=Array.isArray(h.equip)?h.equip:[];h.apt=h.apt||{};
+    GOINGS.forEach(g=>{if(!h.apt[g])h.apt[g]="B"});h.races=parseInt(h.races)||0;h.wins=parseInt(h.wins)||0;h.trainedWeek=parseInt(h.trainedWeek)||0});
+  return d;
+}
 
 /* ================= 10 位數字存檔碼：33 bits 封裝 =================
    Wins 2 bits + Week 6 bits + Money 7 bits（每單位 HK$50,000）
    + HorseSeed 6 bits + StatsTier 5 bits + Fatigue 4 bits + Checksum 3 bits = 33 bits */
-function checksum33(v){let c=0;for(let i=0;i<30;i++)c+=(v>>>i)&1;return c%8}
+// 33 bits 超過 JS 32-bit 位移範圍，必須用算術封裝（舊版 0/1 勝存檔碼數值不變，兼容）
+function checksum33(v){let c=0;for(let i=0;i<30;i++)c+=Math.floor(v/2**i)%2;return c%8}
 function encodeSaveCode(s){
   const h=s.horses[0]||{seed:0,stats:[50,50,50,50,50,50],fatigue:0};
   const tier=clamp(Math.round(h.stats.reduce((a,b)=>a+b,0)/6/100*31),0,31);
-  let v=0;
-  v|=(clamp(s.wins,0,3))<<31;                       // Wins 2 bits
-  v|=(clamp(s.week,0,63))<<25;                      // Week 6 bits
-  v|=(clamp(Math.round(s.money/50000),0,127))<<18;  // Money 7 bits
-  v|=(h.seed&63)<<12;                               // HorseSeed 6 bits
-  v|=(tier&31)<<7;                                  // StatsTier 5 bits
-  v|=(clamp(Math.round(h.fatigue/100*15),0,15))<<3; // Fatigue 4 bits
-  v|=checksum33(v);                                 // Checksum 3 bits
-  return String(v>>>0).padStart(10,"0");
+  let v=clamp(s.wins,0,3)*2**31                       // Wins 2 bits
+    +clamp(s.week,0,63)*2**25                         // Week 6 bits
+    +clamp(Math.round(s.money/50000),0,127)*2**18     // Money 7 bits
+    +(h.seed&63)*2**12                                // HorseSeed 6 bits
+    +tier*2**7                                        // StatsTier 5 bits
+    +clamp(Math.round(h.fatigue/100*15),0,15)*2**3;   // Fatigue 4 bits
+  v+=checksum33(v);                                   // Checksum 3 bits
+  return String(v).padStart(10,"0");
 }
 function decodeSaveCode(code){
   if(!/^\d{10}$/.test(code))return null;
-  const v=parseInt(code,10)>>>0;
-  if(checksum33(v&~7)!==(v&7))return null; // 校驗失敗
-  return{wins:(v>>>31)&3,week:(v>>>25)&63,money:((v>>>18)&127)*50000,
-    seed:(v>>>12)&63,tier:(v>>>7)&31,fatigue:Math.round(((v>>>3)&15)/15*100)};
+  const v=parseInt(code,10);
+  if(v>=2**33||checksum33(v-(v%8))!==v%8)return null; // 校驗失敗
+  const field=(shift,bits)=>Math.floor(v/2**shift)%2**bits;
+  return{wins:field(31,2),week:field(25,6),money:field(18,7)*50000,
+    seed:field(12,6),tier:field(7,5),fatigue:Math.round(field(3,4)/15*100)};
 }
 
 /* ================= 馬匹生成 ================= */
@@ -126,11 +157,15 @@ function saveLocal(showCode=true){
     <p class="muted">完整進度亦已存入本機 localStorage。</p>
     <button class="ghost" onclick="closeModal()">1. 返回</button>`);
 }
-function copyCode(c){navigator.clipboard&&navigator.clipboard.writeText(c);alert("已複製存檔碼："+c)}
+async function copyCode(c){
+  try{await navigator.clipboard.writeText(c);alert("已複製存檔碼："+c)}
+  catch(e){const t=document.createElement("textarea");t.value=c;document.body.appendChild(t);t.select();
+    try{document.execCommand("copy");alert("已複製存檔碼："+c)}catch(_){alert("請手動抄低存檔碼："+c)}t.remove()}
+}
 function loadByCode(code){
   // 讀檔次序：先查 localStorage 完整 JSON，冇先用演算法解碼
   const raw=localStorage.getItem("hkHorseSave");
-  if(raw){try{const d=JSON.parse(raw);if(d.code===code){S=d;genAuction();render();return true}}catch(e){}}
+  if(raw){try{const d=normalizeState(JSON.parse(raw));if(d&&d.code===code){S=d;selHorse=0;genAuction();render();return true}}catch(e){}}
   const d=decodeSaveCode(code);
   if(!d)return false;
   const h=makeHorse(d.seed);
@@ -243,11 +278,13 @@ function buildField(){
     if(used.has(opp.name))opp.name+="·"+i;used.add(opp.name);
     field.push({horse:opp,isPlayer:false,weight:clamp(113+Math.round((opp.rating-40)/3)+ri(-2,2),113,135)});
   }
-  // 實力評分 → 勝出機率 → 賠率（扣 17.5% 抽水）
-  field.forEach(f=>{f.power=powerOf(f,rs);f.oddsJitter=1});
-  const total=field.reduce((a,f)=>a+Math.exp(f.power/9),0);
-  field.forEach(f=>{f.prob=Math.exp(f.power/9)/total;f.odds=(1-TAKEOUT)/f.prob});
-  rs.field=field;
+  rs.field=field;recalcOdds(rs);
+}
+function recalcOdds(rs){
+  // 只重算實力/賠率，唔重抽對手：玩家揀咗嘅投注馬同排位必須保持不變
+  rs.field.forEach(f=>{f.power=powerOf(f,rs);if(!f.oddsJitter)f.oddsJitter=1});
+  const total=rs.field.reduce((a,f)=>a+Math.exp(f.power/9),0);
+  rs.field.forEach(f=>{f.prob=Math.exp(f.power/9)/total;f.odds=(1-TAKEOUT)/f.prob});
 }
 function powerOf(f,rs){
   const h=f.horse,v=VENUES[rs.venue];
@@ -303,20 +340,29 @@ function simulateRace(rs){
 }
 
 /* ================= 3D 直播 ================= */
-let three=null;
+let three=null,raceSpeed=1,raceBase=0,raceStartReal=0,raceElapsed=0,raceDone=false;
+function setRaceSpeed(v){raceBase=raceElapsed;raceStartReal=performance.now();raceSpeed=v}
+function skipRace(){raceBase=60;raceStartReal=performance.now()}
 function startRace(){
+  if(document.getElementById("raceWrap").style.display==="block")return;
   const rs=raceSetup,me=S.horses[selHorse];
+  if(!rs||!me)return alert("未有出賽排位，請重新揀馬出賽。");
+  if(typeof THREE==="undefined")return alert("3D 直播引擎載入失敗（網絡問題），未扣任何費用。請重新整理頁面再試。");
   const jockeyCost=JOCKEYS[rs.jockey].cost;
   const bet=clamp(parseInt(document.getElementById("betAmount").value)||0,0,BET_CAP);
-  if(bet>S.money)return alert("投注金額超過資金！");
-  if(jockeyCost>S.money)return alert("唔夠錢請騎師！");
+  if(jockeyCost+bet>S.money)return alert("騎師費加投注合共超過資金！");
+  recalcOdds(rs); // 按最終騎師重算賠率，唔重抽對手
+  rs.betOdds=rs.field[rs.betHorse].odds*rs.field[rs.betHorse].oddsJitter; // 鎖定落注時賠率
   S.money-=jockeyCost+bet;rs.betAmount=bet;
-  buildField(); // 按最終騎師/戰術重算
   const sim=simulateRace(rs);
   clearInterval(betOddsTimer);
   document.getElementById("raceWrap").style.display="block";
-  initThree(rs,sim);
-  const t0=performance.now(),DUR=60000;
+  try{initThree(rs,sim)}catch(e){
+    document.getElementById("raceWrap").style.display="none";
+    S.money+=jockeyCost+bet;rs.betAmount=0;saveLocal(false);render();
+    return alert("3D 直播啟動失敗，已全數退回騎師費同投注。請重新整理再試。");
+  }
+  raceSpeed=1;raceBase=0;raceElapsed=0;raceDone=false;raceStartReal=performance.now();
   const talkAt=[
     [0,`各位觀眾，${rs.venue}馬場 ${rs.distance} 米${classOf(me.rating)}賽事，馬匹入閘喇！`],
     [8,"開閘！馬群衝出嚟，頭段搶位好激烈呀！"],
@@ -327,14 +373,16 @@ function startRace(){
     [58,"Photo Finish！要睇相先知邊匹贏！"]];
   let talked=-1;
   function frame(now){
-    const el=(now-t0)/1000,phase=clamp(el/60,0,1);
+    const el=raceElapsed=raceBase+(now-raceStartReal)/1000*raceSpeed,phase=clamp(el/60,0,1);
     const tick=clamp(Math.floor(phase*sim.ticks),0,sim.ticks-1);
     const snap=sim.snapshots[tick];
     updateThree(rs,sim,snap,el);
     const leader=Math.max(...snap.map(s=>s.dist));
-    document.getElementById("hudTop").innerHTML=
-      `${rs.venue} · ${rs.distance}米 · ${rs.going}　⏱ ${el.toFixed(1)}s　剩餘 ${Math.max(0,Math.round(rs.distance-leader))} 米`;
     const rank=snap.map((s,i)=>({...s,i})).sort((a,b)=>b.dist-a.dist);
+    const myRank=rank.findIndex(s=>rs.field[s.i].isPlayer)+1;
+    const mySpeed=Math.round((snap[rs.field.findIndex(f=>f.isPlayer)]?.speed||0)*3.6);
+    document.getElementById("hudTop").innerHTML=
+      `${rs.venue} · ${rs.distance}米 · ${rs.going}　⏱ ${Math.min(el,60).toFixed(1)}s　剩餘 ${Math.max(0,Math.round(rs.distance-leader))} 米　⭐ 你第 ${myRank} 位 · ${mySpeed} km/h`;
     document.getElementById("hudRank").innerHTML="<b>即時排名</b><br>"+rank.slice(0,8).map((s,k)=>
       `<span class="${rs.field[s.i].isPlayer?"me":""}">${k+1}. ${rs.field[s.i].horse.name}${rs.field[s.i].isPlayer?" ⭐":""}（-${((leader-s.dist)/2.4).toFixed(1)} 馬位）</span>`).join("<br>");
     const ev=sim.events.find(e=>Math.abs(e.tick-tick)<3);
@@ -342,7 +390,7 @@ function startRace(){
     if(ev)document.getElementById("hudTalk").textContent="🎙️ "+ev.msg;
     else if(ti!==talked&&ti!==undefined){talked=ti;document.getElementById("hudTalk").textContent="🎙️ "+talkAt[ti][1]}
     if(el<60)requestAnimationFrame(frame);
-    else setTimeout(()=>finishRace(rs,sim),1200);
+    else if(!raceDone){raceDone=true;setTimeout(()=>finishRace(rs,sim),raceSpeed>1?250:1200)}
   }
   requestAnimationFrame(frame);
 }
@@ -452,8 +500,9 @@ function finishRace(rs,sim){
   let betReturn=0,betMsg="冇投注。";
   if(rs.betAmount>0){
     const bf=rs.field[rs.betHorse],bPlace=sim.order.findIndex(r=>r.horse===bf.horse)+1;
-    if(rs.betType==="獨贏"&&bPlace===1){betReturn=Math.round(rs.betAmount*bf.odds);betMsg=`獨贏命中！派彩 ${fmt$(betReturn)}（賠率 ${bf.odds.toFixed(1)} 倍）`}
-    else if(rs.betType==="位置"&&bPlace<=3){const pOdds=1+(bf.odds-1)/3.2;betReturn=Math.round(rs.betAmount*pOdds);betMsg=`位置命中（第 ${bPlace} 名）！派彩 ${fmt$(betReturn)}（賠率 ${pOdds.toFixed(1)} 倍）`}
+    const lockedOdds=rs.betOdds||bf.odds;
+    if(rs.betType==="獨贏"&&bPlace===1){betReturn=Math.round(rs.betAmount*lockedOdds);betMsg=`獨贏命中！派彩 ${fmt$(betReturn)}（落注賠率 ${lockedOdds.toFixed(1)} 倍）`}
+    else if(rs.betType==="位置"&&bPlace<=3){const pOdds=1+(lockedOdds-1)/3.2;betReturn=Math.round(rs.betAmount*pOdds);betMsg=`位置命中（第 ${bPlace} 名）！派彩 ${fmt$(betReturn)}（賠率 ${pOdds.toFixed(1)} 倍）`}
     else betMsg=`投注「${bf.horse.name}」${rs.betType}落空（第 ${bPlace} 名），輸 ${fmt$(rs.betAmount)}。`;
   }
   S.money+=prize+betReturn;
@@ -489,12 +538,26 @@ function closeModal(){document.getElementById("modal").style.display="none"}
 function renderTop(){
   const el=document.getElementById("topStats");
   if(!S){el.innerHTML=`<span class="pill">目標：累計 <b>3 場冠軍</b></span>`;return}
-  el.innerHTML=`<span class="pill">🏆 頭馬 <b>${S.wins}/3</b></span>
+  el.innerHTML=`<span class="pill">👑 ${escHtml(S.owner)}</span><span class="pill">🏆 頭馬 <b>${S.wins}/3</b></span>
     <span class="pill">📅 第 <b>${S.week}</b> 週</span>
     <span class="pill">💰 資金 <b>${fmt$(S.money)}</b></span>
     <span class="pill">🐴 馬房 <b>${S.horses.length}/${STABLE_CAP}</b></span>
     <span class="pill">🧾 每週開支 <b>${fmt$(S.horses.length*UPKEEP)}</b></span>
+    ${goalHtml()}
     ${S.money<100000?'<span class="pill warn">⚠️ 破產警告</span>':""}`;
+}
+function goalHtml(){
+  const dots="●".repeat(Math.min(S.wins,3))+"○".repeat(Math.max(0,3-S.wins));
+  const nextGrade=S.week<=15?"15 週內通關 = SSS":S.week<=22?"22 週內通關 = SS":S.week<=30?"30 週內通關 = S":"越快攞齊三W，評級越高";
+  const h=S.horses[selHorse];let step,btn;
+  if(!S.horses.length){step="先去拍賣買第一匹馬，傳奇由第一匹開始。";btn=`<button onclick="tab='auction';render()"><span class="num">1</span>去拍賣買馬</button>`}
+  else if(h&&h.injured>0){step=`「${escHtml(h.name)}」養傷中，放草休養或者換另一匹出賽。`;btn=`<button onclick="tab='train';render()"><span class="num">1</span>去休養</button>`}
+  else if(h&&h.fatigue>=75){step=`「${escHtml(h.name)}」疲勞 ${h.fatigue}，唔好硬出賽，先休養回氣。`;btn=`<button onclick="tab='train';render()"><span class="num">1</span>放草休養</button>`}
+  else if(h&&h.trainedWeek!==S.week){step=`今週未訓練：練一課再出賽，或者直接挑戰第 ${S.wins+1} 場頭馬。`;btn=`<button onclick="tab='train';render()"><span class="num">1</span>去訓練</button><button onclick="setupRace()"><span class="num">2</span>直接出賽</button>`}
+  else{step=`狀態就緒，挑戰第 ${Math.min(S.wins+1,3)} 場頭馬，向三W邁進。`;btn=`<button onclick="setupRace()"><span class="num">1</span>出賽衝三W</button>`}
+  return`<section class="goal" aria-label="三W目標"><div><div class="winsDots" aria-label="已贏 ${S.wins} 場，目標 3 場">${dots}</div>
+    <b>三W目標：${S.wins}/3 場冠軍</b><div class="muted">第 ${S.week} 週 · ${nextGrade}</div></div>
+    <div class="nextStep"><b>下一步：</b>${step}<div>${btn}</div></div></section>`;
 }
 function horseCard(h,i){
   return`<div class="horse ${i===selHorse?"sel":""}">
@@ -511,10 +574,17 @@ function render(){
   const app=document.getElementById("app");
   if(!S){ // 開局大廳
     const hasSave=!!localStorage.getItem("hkHorseSave");
-    app.innerHTML=`<div class="card" style="text-align:center">
-      <h2 style="font-size:32px">🏇 香港賽馬大亨：三捷傳奇</h2>
-      <p class="muted">沙田、跑馬地兩大馬場，拍賣買馬、育成訓練、請騎師、落注、3D 直播衝線！<br>
-      目標：累計贏 <b>3 場冠軍</b>，越快通關評級越高（SSS / SS / S / A / B / C）。</p>
+    app.innerHTML=`<div class="card hero">
+      <div class="tag">沙田 × 跑馬地 · 3D 直播賽馬經營</div>
+      <h2>🏇 香港賽馬大亨<br>三捷傳奇</h2>
+      <p class="tagline">用 HK$150 萬起家，買馬、育成、落注——攞齊 3 場頭馬，封王封后。</p>
+      <div class="sell">
+        <div><b>🔨 拍賣識馬</b><p class="muted">每 4 週 4 匹馬上拍，獸醫驗潛力，平買黑馬定重金搶星？</p></div>
+        <div><b>🏋️ 育成有取捨</b><p class="muted">6 屬性、5 訓練、疲勞傷病、配備配種，每一週都係抉擇。</p></div>
+        <div><b>🎬 60 秒電視直播</b><p class="muted">3D 多鏡頭、即時排名、廣東話旁述、Photo Finish，可加速或跳去結果。</p></div>
+      </div>
+      <div class="loop" aria-label="玩法循環"><span>1 買馬</span><span>→</span><span>2 訓練</span><span>→</span><span>3 出賽落注</span><span>→</span><span>4 贏錢升班</span><span>→</span><span>🏆 三W通關</span></div>
+      <p class="muted">目標清晰：累計贏 <b>3 場冠軍</b>；15 週內 SSS、22 週 SS、30 週 S。10 位存檔碼，換機都續玩。</p>
       <h3>🆕 新馬主註冊</h3>
       <input id="ownerName" placeholder="馬主名（例如：陳大文）" maxlength="12">
       <button onclick="register()"><span class="num">1</span>註冊開局（初始 ${fmt$(START_MONEY)} · 馬房容量 ${STABLE_CAP}）</button>
@@ -564,7 +634,7 @@ function render(){
     const rs=raceSetup,me=S.horses[selHorse];
     body=`<div class="card"><h2>🏁 出賽排位 — ${rs.venue} ${rs.distance} 米 · ${rs.going} · ${classOf(me.rating)}</h2>
       <p class="muted">${VENUES[rs.venue].desc}<br>「${me.name}」場地適性 <b>${me.apt[rs.going]}</b> · 負磅 ${rs.field[0].weight} 磅（113–135）· 疲勞 ${me.fatigue}</p>
-      <h3>騎師</h3>${JOCKEYS.map((j,i)=>`<button class="${rs.jockey===i?"":"ghost"}" onclick="raceSetup.jockey=${i};buildField();render()"><span class="num">${i+1}</span>${j.name} ${fmt$(j.cost)}（${j.desc}）</button>`).join("")}
+      <h3>騎師</h3>${JOCKEYS.map((j,i)=>`<button class="${rs.jockey===i?"":"ghost"}" onclick="raceSetup.jockey=${i};recalcOdds(raceSetup);render()"><span class="num">${i+1}</span>${j.name} ${fmt$(j.cost)}（${j.desc}）</button>`).join("")}
       <h3>戰術跑法</h3>${TACTICS.map((t,i)=>`<button class="${rs.tactic===t?"":"ghost"}" onclick="raceSetup.tactic='${t}';render()">${t}</button>`).join("")}
       <h3>💸 投注（獨贏／位置，抽水 17.5%，上限 ${fmt$(BET_CAP)}，賠率即時變動）</h3>
       <select id="betType" onchange="raceSetup.betType=this.value"><option ${rs.betType==="獨贏"?"selected":""}>獨贏</option><option ${rs.betType==="位置"?"selected":""}>位置</option></select>
@@ -591,11 +661,12 @@ function register(){
   newGame(name);showGuide(true);
 }
 function loginLocal(){
-  try{S=JSON.parse(localStorage.getItem("hkHorseSave"));genAuction();tab="stable";render()}
-  catch(e){alert("本機存檔損壞，請用存檔碼登入。")}
+  try{S=normalizeState(JSON.parse(localStorage.getItem("hkHorseSave")));
+    if(!S)throw new Error("bad save");selHorse=0;genAuction();tab="stable";render()}
+  catch(e){S=null;alert("本機存檔損壞，請用存檔碼登入。");render()}
 }
 function loginCode(){
-  const code=(document.getElementById("codeInput").value||"").trim();
+  const code=(document.getElementById("codeInput").value||"").replace(/[\s-]/g,"");
   if(!loadByCode(code)){
     document.getElementById("codeErr").textContent="❌ 存檔碼校驗失敗，請檢查 10 位數字有冇打錯。";
   }else tab="stable",render();
