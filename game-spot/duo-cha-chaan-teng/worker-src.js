@@ -366,6 +366,16 @@ export default {
       return roomStub(id).fetch('https://room/'+action,{method:request.method,
         headers:request.headers,body:request.method==='POST'?await request.text():undefined});
     }
+    if(path==='/api/leaderboard'){
+      const lb=env.LEADERBOARD.get(env.LEADERBOARD.idFromName('global'));
+      if(request.method==='POST'){
+        const b=await request.json().catch(()=>({}));
+        // local submissions only; online scores must go through room submit-score (server-verified)
+        return lb.fetch('https://lb/add',{method:'POST',headers:{'content-type':'application/json'},
+          body:JSON.stringify({...b,verified:false,mode:b.mode==='local-duo'?'local-duo':'local-solo'})});
+      }
+      return lb.fetch('https://lb/list'+url.search);
+    }
     if(path==='/ws'){
       const id=url.searchParams.get('room');
       if(!id) return json({error:'要 room 參數'},400);
