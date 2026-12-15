@@ -4309,7 +4309,7 @@ input,select{padding:10px 14px;border-radius:10px;border:1px solid #334155;backg
 #over{display:none;background:#14532d;border-radius:12px;padding:14px 20px;font-size:19px;text-align:center}
 code{background:#1c2947;padding:2px 7px;border-radius:6px}pre{background:#0f172a;padding:16px;border-radius:12px;overflow:auto}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #26355c;padding:8px;text-align:left}`;
-function page(title,body){return new Response(`<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>${CSS}</style></head><body><div class="wrap">${body}</div></body></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'public, max-age=300'}})}
+function page(title,body){return new Response(`<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>${CSS}</style></head><body><div class="wrap">${body}</div></body></html>`,{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-cache'}})}
 function json(o,st=200){return new Response(JSON.stringify(o),{status:st,headers:{'content-type':'application/json','access-control-allow-origin':'*'}})}
 function hubPage(){
   const cats=[...new Set(GAMES.map(g=>g.cat))];
