@@ -70,3 +70,12 @@ HTML 以絕對 URL
 - 22 幅 cover 改為同域相對路徑 `covers/<data-key>.webp`（不再經 GitHub Pages）；
   部署者需將 `game-spot/covers/` 供應於 `https://game.spot.hk/covers/`。
 - 移除卡片 GH PAGES 託管標籤。
+
+## 茶檔大作戰聯機版（2026-12-15）
+
+- 遊戲：https://game.spot.hk/duo-cha-chaan-teng/（game-portal 代理去 Cloudflare Worker `duo-cha-chaan-teng`，Durable Object 房間）
+- 單機 1 人＋bot 拍檔／2 人同屏；聯機合作 2–4 人，bot 可經 API 參加，spectator view 觀戰唔佔位
+- 齊人自動開始可由房主或 bot 經 settings 設定
+- Bot API 文件：https://duo-cha-chaan-teng.teddy-spot.workers.dev/api/docs
+- 分數天梯：完局輸入名字／隊名提交；聯機分數 server 結算驗證，單機標明 local。GET /api/leaderboard
+- 本目錄 index.html 為遊戲頁副本（API 指向 Worker 絕對網址）
