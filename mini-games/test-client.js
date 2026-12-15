@@ -1,6 +1,7 @@
 // 模擬瀏覽器 DOM，逐款驗證：載入唔自動開始/完局，撳開始後狀態變化
 const fs=require('fs');
-const GAMES=require('./games-only.js');
+const GAMES=[];global.GAMES=GAMES;
+for(let n=1;n<=5;n++)eval(fs.readFileSync(__dirname+'/modules/batch'+n+'.js','utf8'));
 const client=fs.readFileSync(__dirname+'/client.js','utf8');
 function el(){return{children:[],style:{},textContent:'',innerHTML:'',className:'',disabled:false,
  appendChild(c){this.children.push(c)},querySelector(){return el()},

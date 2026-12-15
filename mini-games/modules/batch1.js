@@ -76,8 +76,8 @@ GAMES.push(
   },
   view(s) {
     const items = [];
-    s.bricks.forEach(b => { if (b.alive) items.push({ x: b.x, y: b.y, w: b.w, h: b.h, shape: 'rect', c: b.c }); });
-    items.push({ x: s.paddle, y: 296, w: 80, h: 12, shape: 'rect', c: '#ecf0f1' });
+    s.bricks.forEach(b => { if (b.alive) items.push({ x: b.x, y: b.y, w: b.w, h: b.h, shape: 'rect', anchor: 'tl', c: b.c }); });
+    items.push({ x: s.paddle, y: 296, w: 80, h: 12, shape: 'rect', anchor: 'tl', c: '#ecf0f1' });
     items.push({ x: s.ball.x, y: s.ball.y, r: 8, shape: 'circle', c: '#ffffff' });
     return { type: 'entities', w: 480, h: 320, bg: '#17202a', items: items,
       extra: '命：' + '❤️'.repeat(Math.max(0, s.lives)) + '　剩低磚塊：' + s.bricks.filter(b => b.alive).length };
@@ -139,9 +139,9 @@ GAMES.push(
   },
   view(s) {
     return { type: 'entities', w: 480, h: 320, bg: '#123524', items: [
-      { x: 238, y: 0, w: 4, h: 320, shape: 'rect', c: '#ffffff55' },
-      { x: 16, y: s.py, w: 12, h: 70, shape: 'rect', c: '#f9e79f' },
-      { x: 452, y: s.cy, w: 12, h: 70, shape: 'rect', c: '#f1948a' },
+      { x: 238, y: 0, w: 4, h: 320, shape: 'rect', anchor: 'tl', c: '#ffffff55' },
+      { x: 16, y: s.py, w: 12, h: 70, shape: 'rect', anchor: 'tl', c: '#f9e79f' },
+      { x: 452, y: s.cy, w: 12, h: 70, shape: 'rect', anchor: 'tl', c: '#f1948a' },
       { x: s.ball.x, y: s.ball.y, r: 8, shape: 'circle', c: '#ffffff' }
     ], extra: '你 ' + s.ps + ' ： ' + s.cs + ' 電腦（先到 5 分）' };
   },
@@ -197,8 +197,8 @@ GAMES.push(
   view(s) {
     const items = [];
     s.pipes.forEach(p => {
-      items.push({ x: p.x, y: 0, w: 56, h: Math.max(0, p.gapY - 52), shape: 'rect', c: '#27ae60' });
-      items.push({ x: p.x, y: p.gapY + 52, w: 56, h: Math.max(0, 320 - (p.gapY + 52)), shape: 'rect', c: '#27ae60' });
+      items.push({ x: p.x, y: 0, w: 56, h: Math.max(0, p.gapY - 52), shape: 'rect', anchor: 'tl', c: '#27ae60' });
+      items.push({ x: p.x, y: p.gapY + 52, w: 56, h: Math.max(0, 320 - (p.gapY + 52)), shape: 'rect', anchor: 'tl', c: '#27ae60' });
     });
     items.push({ x: 80, y: s.y, r: 15, t: '🐤', shape: 'circle', c: '#f7dc6f' });
     return { type: 'entities', w: 480, h: 320, bg: '#aed6f1', items: items, extra: '穿柱分數：' + s.score };
