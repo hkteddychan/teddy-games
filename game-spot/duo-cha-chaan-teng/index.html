@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雙人茶檔大作戰｜Duo Cha Chaan Teng</title>
+<style>
+  :root{--ink:#2b2118;--paper:#fff7e8;--teal:#0f766e;--coral:#e4572e;--gold:#f2b705;--red:#b91c1c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#7c2d12,#1c1410 65%);color:var(--ink);min-height:100vh}
+  .wrap{max-width:1040px;margin:0 auto;padding:18px 14px 28px}
+  header{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;color:#fff7e8;margin:4px 2px 12px}
+  h1{font-size:clamp(26px,4vw,42px);margin:0;letter-spacing:.04em}
+  h1 small{display:block;font-size:13px;letter-spacing:.28em;color:#fcd9a8;font-weight:600;margin-top:4px}
+  .tag{font-size:14px;color:#ffe9c4;max-width:430px;line-height:1.55}
+  .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+  .stat{background:var(--paper);border:2px solid #3b2a1c;border-radius:12px;padding:8px 12px;box-shadow:0 3px 0 #3b2a1c}
+  .stat b{display:block;font-size:22px;line-height:1.1}
+  .stat span{font-size:12px;color:#7a6753;letter-spacing:.12em}
+  .stage{position:relative;border:3px solid #3b2a1c;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45);background:#f7e3bd}
+  canvas{display:block;width:100%;height:auto;aspect-ratio:8/5}
+  .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(28,18,10,.62);backdrop-filter:blur(2px);padding:16px}
+  .card{background:var(--paper);border:3px solid #3b2a1c;border-radius:18px;box-shadow:0 8px 0 #3b2a1c;max-width:640px;width:100%;padding:22px 24px;text-align:center}
+  .card h2{margin:0 0 8px;font-size:28px}
+  .card p{margin:6px 0;line-height:1.65;color:#574433}
+  .keys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;text-align:left}
+  .keys div{border-radius:12px;padding:10px 12px;color:#fff;line-height:1.6;font-size:14px}
+  .p1{background:var(--teal)} .p2{background:var(--coral)}
+  kbd{background:rgba(255,255,255,.92);color:#222;border-radius:5px;padding:1px 7px;font-family:inherit;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+  button{font:inherit;font-weight:800;border:2px solid #3b2a1c;border-radius:999px;padding:11px 22px;cursor:pointer;background:var(--gold);box-shadow:0 4px 0 #3b2a1c;margin:4px}
+  button:hover{transform:translateY(-1px)} button:active{transform:translateY(2px);box-shadow:0 1px 0 #3b2a1c}
+  button.ghost{background:#fff}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px;color:#ffe9c4;font-size:13.5px;line-height:1.6}
+  .bar button{padding:7px 16px;font-size:14px}
+  .pads{display:none;justify-content:space-between;margin-top:10px;gap:12px}
+  .pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:4px}
+  .pad button{margin:0;padding:0;border-radius:14px;font-size:18px;background:rgba(255,247,232,.92)}
+  .pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .right{grid-column:3;grid-row:2}.pad .down{grid-column:2;grid-row:3}
+  @media (pointer:coarse){.pads{display:flex}}
+  @media (max-width:640px){.hud{grid-template-columns:repeat(2,1fr)}.keys{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>雙人茶檔大作戰<small>DUO CHA CHAAN TENG</small></h1>
+    <div class="tag">兩位伙計，同一間茶餐廳。分工拎材料、交齊訂單、唔好畀客人等到走人——三更共約 6 分鐘，合作先係贏家。</div>
+  </header>
+
+  <div class="hud">
+    <div class="stat"><span>分數 SCORE</span><b id="score">0</b></div>
+    <div class="stat"><span>更次 SHIFT</span><b id="shift">1 / 3</b></div>
+    <div class="stat"><span>剩餘時間 TIME</span><b id="time">2:00</b></div>
+    <div class="stat"><span>完成訂單 ORDERS</span><b id="done">0</b></div>
+  </div>
+
+  <div class="stage">
+    <canvas id="game" width="960" height="600" aria-label="雙人茶檔大作戰遊戲畫面"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="card">
+        <h2 id="ovTitle">開檔啦！</h2>
+        <p id="ovText">訂單會出現喺畫面上方。每張單需要兩樣材料：去材料站企一陣拎起，再送去中央出餐枱。拎錯可以去右下角垃圾桶掉咗佢。客人耐性耗盡就會走，仲會扣分。</p>
+        <div class="keys">
+          <div class="p1"><b>玩家一 · 阿明（青）</b><br><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動</div>
+          <div class="p2"><b>玩家二 · 阿珍（橙）</b><br><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> 移動</div>
+        </div>
+        <button id="startBtn">開始標準局（約 6 分鐘）</button>
+        <button id="quickBtn" class="ghost">快速試玩（90 秒）</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pads" aria-hidden="true">
+    <div class="pad" data-player="0">
+      <button class="up" data-k="up">▲</button><button class="left" data-k="left">◀</button>
+      <button class="right" data-k="right">▶</button><button class="down" data-k="down">▼</button>
+    </div>
+    <div class="pad" data-player="1">
+      <button class="up" data-k="up">▲</button><button class="left" data-k="left">◀</button>
+      <button class="right" data-k="right">▶</button><button class="down" data-k="down">▼</button>
+    </div>
+  </div>
+
+  <div class="bar">
+    <span>貼士：一人專攻飲品、一人專攻食物，通常快好多。連續準時出餐有連擊加分。</span>
+    <span>
+      <button id="pauseBtn" class="ghost">暫停（P）</button>
+      <button id="soundBtn" class="ghost">音效：開</button>
+    </span>
+  </div>
+</div>
+
+<script>
+"use strict";
+const cv=document.getElementById('game'),ctx=cv.getContext('2d');
+const W=960,H=600;
+const $=id=>document.getElementById(id);
+
+const ING={
+  tea:{n:'茶',e:'🫖',c:'#92400e'}, milk:{n:'奶',e:'🥛',c:'#e5e7eb'},
+  coffee:{n:'咖啡',e:'☕',c:'#4b2e2b'}, bun:{n:'麵包',e:'🍞',c:'#d97706'},
+  butter:{n:'牛油',e:'🧈',c:'#facc15'}, egg:{n:'蛋',e:'🥚',c:'#fde68a'},
+  noodle:{n:'麵',e:'🍜',c:'#f59e0b'}, ham:{n:'火腿',e:'🍖',c:'#f472b6'}
+};
+const MENU=[
+  {n:'港式奶茶',e:'🧋',need:['tea','milk'],pts:100},
+  {n:'鴛鴦',e:'☕',need:['tea','coffee'],pts:120},
+  {n:'菠蘿油',e:'🍍',need:['bun','butter'],pts:100},
+  {n:'西多士',e:'🍞',need:['bun','egg'],pts:120},
+  {n:'餐蛋麵',e:'🍜',need:['noodle','egg'],pts:130},
+  {n:'火腿通粉',e:'🍲',need:['noodle','ham'],pts:130},
+  {n:'火腿蛋治',e:'🥪',need:['bun','ham'],pts:140},
+  {n:'咖啡奶',e:'🥛',need:['coffee','milk'],pts:110}
+];
+const STATIONS=[
+  {id:'tea',x:90,y:150},{id:'milk',x:90,y:300},{id:'coffee',x:90,y:450},
+  {id:'bun',x:870,y:150},{id:'butter',x:870,y:300},{id:'egg',x:870,y:450},
+  {id:'noodle',x:330,y:520},{id:'ham',x:630,y:520}
+];
+const COUNTER={x:480,y:330,w:230,h:64};
+const TRASH={x:872,y:548,r:30};
+
+let state='menu', mode='standard';
+let score=0,done=0,lost=0,combo=0,shift=1,timeLeft=120,spawnT=0,elapsed=0,last=0;
+let orders=[],particles=[],floaters=[],shake=0,soundOn=true,audio=null;
+
+function mkPlayer(x,y,color,name){return{x,y,r:22,color,name,carry:null,stand:0,face:1,bob:Math.random()*6,keys:{}}}
+let players=[mkPlayer(380,330,'#0f766e','阿明'),mkPlayer(580,330,'#e4572e','阿珍')];
+
+const KEYMAP=[{w:'up',a:'left',s:'down',d:'right'},
+              {arrowup:'up',arrowleft:'left',arrowdown:'down',arrowright:'right'}];
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
+  if(k==='p'||k==='escape'){togglePause();return}
+  KEYMAP.forEach((m,i)=>{if(m[k])players[i].keys[m[k]]=true});
+});
+addEventListener('keyup',e=>{
+  const k=e.key.toLowerCase();
+  KEYMAP.forEach((m,i)=>{if(m[k])players[i].keys[m[k]]=false});
+});
+document.querySelectorAll('.pad').forEach(pad=>{
+  const i=+pad.dataset.player;
+  pad.querySelectorAll('button').forEach(b=>{
+    const on=e=>{e.preventDefault();players[i].keys[b.dataset.k]=true};
+    const off=e=>{e.preventDefault();players[i].keys[b.dataset.k]=false};
+    b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);
+    b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);
+  });
+});
+
+function beep(f,d=.09,type='sine',g=.05){
+  if(!soundOn)return;
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    const o=audio.createOscillator(),gn=audio.createGain();
+    o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(g,audio.currentTime);
+    gn.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);
+    o.connect(gn).connect(audio.destination);o.start();o.stop(audio.currentTime+d);
+  }catch(_){}
+}
+function floater(x,y,text,color){floaters.push({x,y,text,color,t:0})}
+function burst(x,y,color){for(let i=0;i<16;i++){const a=Math.random()*6.28,s=40+Math.random()*110;
+  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,t:0,color})}}
+
+function newOrder(){
+  const item=MENU[Math.floor(Math.random()*MENU.length)];
+  const patience=Math.max(38,62-shift*7)+Math.random()*14;
+  orders.push({item,got:[],patience,maxPatience:patience,id:Math.random()});
+}
+function reset(quick){
+  mode=quick?'quick':'standard';
+  score=0;done=0;lost=0;combo=0;shift=1;elapsed=0;
+  timeLeft=quick?90:120;orders=[];particles=[];floaters=[];spawnT=0;
+  players=[mkPlayer(380,330,'#0f766e','阿明'),mkPlayer(580,330,'#e4572e','阿珍')];
+  newOrder();newOrder();newOrder();
+  state='play';$('overlay').style.display='none';updateHud();
+}
+function endShift(){
+  if(mode==='quick'||shift>=3){endGame();return}
+  shift++;timeLeft=120;orders=[];combo=0;
+  players.forEach(p=>p.carry=null);
+  newOrder();newOrder();newOrder();newOrder();
+  floater(W/2,250,'第 '+shift+' 更，客人多咗！','#b91c1c');beep(660,.15,'triangle',.07);
+}
+function endGame(){
+  state='over';
+  const mins=Math.floor(elapsed/60),secs=Math.round(elapsed%60);
+  const grade=score>=2600?'茶檔傳奇':score>=1800?'金牌伙計':score>=1000?'熟手拍檔':score>=400?'新入行':'再練下啦';
+  $('ovTitle').textContent='收檔！'+grade;
+  $('ovText').innerHTML='總分 <b>'+score+'</b> · 完成訂單 <b>'+done+'</b> 張 · 走咗客人 <b>'+lost+'</b> 位 · 用時約 '+mins+' 分 '+secs+' 秒。<br>換個分工再試，通常會快好多。';
+  $('startBtn').textContent='再嚟標準局（約 6 分鐘）';
+  $('overlay').style.display='flex';beep(523,.18,'triangle',.07);setTimeout(()=>beep(784,.22,'triangle',.07),160);
+}
+function togglePause(){
+  if(state==='play'){state='pause';$('ovTitle').textContent='休息一陣';
+    $('ovText').textContent='飲啖水先。撳 P 或者下面粒掣繼續。';
+    $('startBtn').textContent='繼續';$('overlay').style.display='flex';}
+  else if(state==='pause'){state='play';$('overlay').style.display='none';}
+}
+$('startBtn').onclick=()=>{ if(state==='pause'){togglePause()} else reset(false) };
+$('quickBtn').onclick=()=>reset(true);
+$('pauseBtn').onclick=togglePause;
+$('soundBtn').onclick=e=>{soundOn=!soundOn;e.target.textContent='音效：'+(soundOn?'開':'關')};
+
+function updateHud(){
+  $('score').textContent=score;
+  $('shift').textContent=mode==='quick'?'試玩':shift+' / 3';
+  const t=Math.max(0,Math.ceil(timeLeft));
+  $('time').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  $('done').textContent=done;
+}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+
+function deliver(p){
+  if(!p.carry)return;
+  // prefer the order closest to expiring that still needs this ingredient
+  const target=orders.filter(o=>o.item.need.includes(p.carry)&&!o.got.includes(p.carry))
+                     .sort((a,b)=>a.patience-b.patience)[0];
+  if(!target){floater(p.x,p.y-44,'冇單要'+ING[p.carry].n+'！','#b91c1c');beep(160,.12,'square',.04);p.stand=-0.7;return}
+  target.got.push(p.carry);
+  floater(COUNTER.x,COUNTER.y-56,ING[p.carry].e+' '+ING[p.carry].n+' ✓',p.color);
+  p.carry=null;p.stand=-0.35;beep(740,.08,'triangle',.05);
+  if(target.got.length===target.item.need.length){
+    orders=orders.filter(o=>o!==target);done++;combo++;
+    const bonus=Math.round(60*(target.patience/target.maxPatience))+Math.min(50,(combo-1)*10);
+    const pts=target.item.pts+bonus;score+=pts;
+    floater(COUNTER.x,COUNTER.y-92,target.item.e+' '+target.item.n+' +'+pts,'#b45309');
+    burst(COUNTER.x,COUNTER.y-30,'#f2b705');beep(988,.14,'triangle',.06);
+    setTimeout(()=>newOrder(),450);
+  }
+  updateHud();
+}
+
+function update(dt){
+  if(state!=='play')return;
+  elapsed+=dt;timeLeft-=dt;spawnT-=dt;
+  if(timeLeft<=0){endShift();updateHud();return}
+  const cap=mode==='quick'?3:3+shift;
+  if(spawnT<=0&&orders.length<cap){newOrder();spawnT=9-shift}
+  // orders patience
+  for(const o of [...orders]){
+    o.patience-=dt;
+    if(o.patience<=0){
+      orders=orders.filter(x=>x!==o);lost++;combo=0;score=Math.max(0,score-60);shake=8;
+      floater(W/2,120,'😤 客人等唔切，走咗！ −60','#b91c1c');beep(140,.2,'sawtooth',.045);
+      setTimeout(()=>{if(state==='play')newOrder()},600);updateHud();
+    }
+  }
+  for(const p of players){
+    let dx=(p.keys.right?1:0)-(p.keys.left?1:0);
+    let dy=(p.keys.down?1:0)-(p.keys.up?1:0);
+    const len=Math.hypot(dx,dy);
+    if(len){dx/=len;dy/=len;p.face=dx||p.face;p.bob+=dt*11;
+      p.x=Math.max(36,Math.min(W-36,p.x+dx*238*dt));
+      p.y=Math.max(112,Math.min(H-36,p.y+dy*238*dt));
+      // keep players out of the counter itself; they serve from its edge
+      const cx=COUNTER.w/2+18,cy=COUNTER.h/2+18;
+      if(Math.abs(p.x-COUNTER.x)<cx&&Math.abs(p.y-COUNTER.y)<cy){
+        if(cx-Math.abs(p.x-COUNTER.x)<cy-Math.abs(p.y-COUNTER.y))
+          p.x=COUNTER.x+(p.x<COUNTER.x?-cx:cx);
+        else p.y=COUNTER.y+(p.y<COUNTER.y?-cy:cy);
+      }
+      p.stand=0;
+    }else{
+      p.stand+=dt;
+      // pick up
+      if(!p.carry&&p.stand>0.45){
+        const st=STATIONS.find(s=>dist(p,s)<58);
+        if(st){p.carry=st.id;p.stand=-0.25;floater(p.x,p.y-44,ING[st.id].e+' 拎咗'+ING[st.id].n,p.color);beep(560,.07,'sine',.04)}
+      }
+      // deliver at counter
+      if(p.carry&&p.stand>0.3&&Math.abs(p.x-COUNTER.x)<COUNTER.w/2+26&&Math.abs(p.y-COUNTER.y)<COUNTER.h/2+30)deliver(p);
+      // trash
+      if(p.carry&&p.stand>0.4&&dist(p,TRASH)<58){
+        floater(p.x,p.y-44,'掉咗'+ING[p.carry].n,'#6b7280');p.carry=null;p.stand=-0.3;beep(300,.08,'sine',.035);
+      }
+    }
+  }
+  particles=particles.filter(q=>(q.t+=dt)<.7);
+  particles.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=260*dt});
+  floaters=floaters.filter(f=>(f.t+=dt)<1.5);
+  floaters.forEach(f=>f.y-=34*dt);
+  shake=Math.max(0,shake-dt*26);
+  updateHud();
+}
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function draw(){
+  ctx.save();
+  if(shake)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  // floor tiles
+  ctx.fillStyle='#f3dfba';ctx.fillRect(0,0,W,H);
+  for(let x=0;x<W;x+=48)for(let y=96;y<H;y+=48){
+    ctx.fillStyle=((x+y)/48)%2?'#eed9ae':'#f7e7c6';ctx.fillRect(x,y,48,48);
+  }
+  // order rail
+  ctx.fillStyle='#3b2a1c';ctx.fillRect(0,0,W,96);
+  ctx.fillStyle='#fcd9a8';ctx.font='700 15px "Noto Sans TC",sans-serif';ctx.textAlign='left';
+  ctx.fillText('訂單 ORDER',18,26);
+  if(combo>=2){ctx.fillStyle='#f2b705';ctx.textAlign='right';ctx.fillText('連擊 ×'+combo,W-18,26)}
+  orders.slice(0,6).forEach((o,i)=>{
+    const x=18+i*154,y=36,w=142,h=50;
+    rr(x,y,w,h,10);ctx.fillStyle='#fff7e8';ctx.fill();
+    ctx.strokeStyle=o.patience<12?'#b91c1c':'#3b2a1c';ctx.lineWidth=o.patience<12?3:2;ctx.stroke();
+    ctx.fillStyle='#2b2118';ctx.font='700 16px "Noto Sans TC",sans-serif';ctx.textAlign='left';
+    ctx.fillText(o.item.e+' '+o.item.n,x+9,y+21);
+    ctx.font='14px "Noto Sans TC",sans-serif';
+    o.item.need.forEach((id,j)=>{
+      const got=o.got.includes(id);
+      ctx.globalAlpha=got?.35:1;
+      ctx.fillText((got?'✓':'')+ING[id].e+ING[id].n,x+9+j*66,y+42);
+      ctx.globalAlpha=1;
+    });
+    rr(x+8,y+h-6,(w-16)*Math.max(0,o.patience/o.maxPatience),4,2);
+    ctx.fillStyle=o.patience<12?'#b91c1c':'#0f766e';ctx.fill();
+  });
+  // stations
+  for(const s of STATIONS){
+    const ing=ING[s.id];
+    rr(s.x-46,s.y-34,92,68,12);ctx.fillStyle='#fff7e8';ctx.fill();
+    ctx.strokeStyle='#3b2a1c';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle=ing.c;ctx.beginPath();ctx.arc(s.x,s.y-8,19,0,6.29);ctx.fill();
+    ctx.font='24px sans-serif';ctx.textAlign='center';ctx.fillText(ing.e,s.x,s.y+1);
+    ctx.fillStyle='#2b2118';ctx.font='700 15px "Noto Sans TC",sans-serif';
+    ctx.fillText(ing.n,s.x,s.y+26);
+  }
+  // counter
+  rr(COUNTER.x-COUNTER.w/2,COUNTER.y-COUNTER.h/2,COUNTER.w,COUNTER.h,14);
+  ctx.fillStyle='#b91c1c';ctx.fill();ctx.strokeStyle='#3b2a1c';ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle='#fff7e8';ctx.font='800 22px "Noto Sans TC",sans-serif';ctx.textAlign='center';
+  ctx.fillText('出 餐 枱',COUNTER.x,COUNTER.y+2);
+  ctx.font='13px "Noto Sans TC",sans-serif';ctx.fillText('企喺枱邊交材料',COUNTER.x,COUNTER.y+23);
+  // trash
+  ctx.beginPath();ctx.arc(TRASH.x,TRASH.y,TRASH.r,0,6.29);
+  ctx.fillStyle='#e5e7eb';ctx.fill();ctx.strokeStyle='#3b2a1c';ctx.lineWidth=2;ctx.stroke();
+  ctx.font='24px sans-serif';ctx.fillText('🗑️',TRASH.x,TRASH.y+2);
+  ctx.fillStyle='#574433';ctx.font='700 12px "Noto Sans TC",sans-serif';ctx.fillText('垃圾桶',TRASH.x,TRASH.y+46);
+  // steam
+  ctx.fillStyle='rgba(255,255,255,.55)';
+  for(let i=0;i<5;i++){
+    const t=(performance.now()/900+i*.7)%1;
+    ctx.beginPath();ctx.arc(COUNTER.x-70+i*35,COUNTER.y-44-t*26,5+t*7,0,6.29);ctx.fill();
+  }
+  // players
+  for(const p of players){
+    const bobY=Math.sin(p.bob)*2.5;
+    ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(p.x,p.y+24,22,7,0,0,6.29);ctx.fill();
+    ctx.beginPath();ctx.arc(p.x,p.y+bobY,p.r,0,6.29);ctx.fillStyle=p.color;ctx.fill();
+    ctx.strokeStyle='#3b2a1c';ctx.lineWidth=3;ctx.stroke();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y-4+bobY,13,0,6.29);ctx.fill();
+    ctx.fillStyle='#2b2118';
+    ctx.beginPath();ctx.arc(p.x-4+p.face*2,p.y-6+bobY,2,0,6.29);ctx.arc(p.x+5+p.face*2,p.y-6+bobY,2,0,6.29);ctx.fill();
+    ctx.beginPath();ctx.arc(p.x+p.face*2,p.y+1+bobY,4,0,3.14);ctx.strokeStyle='#2b2118';ctx.lineWidth=2;ctx.stroke();
+    // cap
+    ctx.fillStyle='#fff7e8';ctx.beginPath();ctx.arc(p.x,p.y-15+bobY,11,3.14,6.29);ctx.fill();
+    ctx.strokeStyle='#3b2a1c';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#2b2118';ctx.font='700 13px "Noto Sans TC",sans-serif';ctx.textAlign='center';
+    ctx.fillText(p.name,p.x,p.y+40);
+    if(p.carry){
+      rr(p.x-27,p.y-62+bobY,54,30,9);ctx.fillStyle='#fff';ctx.fill();
+      ctx.strokeStyle=p.color;ctx.lineWidth=2.5;ctx.stroke();
+      ctx.font='17px sans-serif';ctx.fillText(ING[p.carry].e+' '+ING[p.carry].n,p.x,p.y-41+bobY);
+    }else if(p.stand>0&&p.stand<0.45&&STATIONS.some(s=>dist(p,s)<58)){
+      rr(p.x-24,p.y-52,48,7,3);ctx.fillStyle='rgba(0,0,0,.2)';ctx.fill();
+      rr(p.x-24,p.y-52,48*Math.min(1,p.stand/0.45),7,3);ctx.fillStyle=p.color;ctx.fill();
+    }
+  }
+  for(const q of particles){ctx.globalAlpha=1-q.t/.7;ctx.fillStyle=q.color;
+    ctx.beginPath();ctx.arc(q.x,q.y,4,0,6.29);ctx.fill()}
+  ctx.globalAlpha=1;
+  ctx.textAlign='center';
+  for(const f of floaters){ctx.globalAlpha=Math.max(0,1-f.t/1.5);
+    ctx.font='800 19px "Noto Sans TC",sans-serif';ctx.fillStyle=f.color;
+    ctx.strokeStyle='rgba(255,247,232,.9)';ctx.lineWidth=4;ctx.strokeText(f.text,f.x,f.y);ctx.fillText(f.text,f.x,f.y)}
+  ctx.globalAlpha=1;
+  ctx.restore();
+}
+function frame(ts){
+  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  update(dt);draw();requestAnimationFrame(frame);
+}
+newOrder();newOrder();newOrder();updateHud();requestAnimationFrame(frame);
+</script>
+</body>
+</html>

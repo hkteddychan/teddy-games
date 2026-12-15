@@ -61,3 +61,12 @@ HTML 以絕對 URL
 等 GitHub Pages 更新、22 幅 cover URL 全部 200 後，才將
 `game-spot/index.html` 部署到 Cloudflare Worker 根路徑（保留 bindings
 同 22 條遊戲路由），部署後逐幅驗證 cover 顯示同遊戲連結。
+
+## 2026-12-15 更新（M6 Elaine）
+
+- 新增第 23 款《雙人茶檔大作戰》源碼：`game-spot/duo-cha-chaan-teng/index.html`，
+  slug `duo-cha-chaan-teng`，首頁卡片連結 `https://game.spot.hk/duo-cha-chaan-teng/`。
+  部署者需在 Worker 新增該路由指向此源碼，現有 22 條路由不變。
+- 22 幅 cover 改為同域相對路徑 `covers/<data-key>.webp`（不再經 GitHub Pages）；
+  部署者需將 `game-spot/covers/` 供應於 `https://game.spot.hk/covers/`。
+- 移除卡片 GH PAGES 託管標籤。
