@@ -43,7 +43,9 @@ function render(){
     const cv=document.createElement('canvas');cv.width=v.w||480;cv.height=v.h||320;cv.className='canvas';
     const ctx=cv.getContext('2d');ctx.fillStyle=v.bg||'#0f172a';ctx.fillRect(0,0,cv.width,cv.height);
     (v.items||[]).forEach(it=>{
-      if(it.shape==='rect'){ctx.fillStyle=it.c||'#fff';ctx.fillRect(it.x-(it.w||20)/2,it.y-(it.h||20)/2,it.w||20,it.h||20)}
+      if(it.shape==='rect'){ctx.fillStyle=it.c||'#fff';const rw=it.w||20,rh=it.h||20;
+        // anchor:'tl' = x/y 係左上角（breakout/pong/flappy/platformer/stack-tower）；預設中心
+        if(it.anchor==='tl')ctx.fillRect(it.x,it.y,rw,rh);else ctx.fillRect(it.x-rw/2,it.y-rh/2,rw,rh)}
       else if(it.t){ctx.font=(it.r?it.r*1.6:28)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(it.t,it.x,it.y)}
       else{ctx.fillStyle=it.c||'#fff';ctx.beginPath();ctx.arc(it.x,it.y,it.r||10,0,6.29);ctx.fill()}
     });
@@ -61,7 +63,7 @@ function render(){
     const b=document.createElement('button');b.className='abtn';b.textContent=a.label;b.onclick=()=>act(a.id);ab.appendChild(b)});
 }
 function act(a){
-  if(a==='restart'){seed=(Date.now()%2147483647)||1;s=game.init(rng);started=true;paused=false;render();return s}
+  if(a==='restart'){seed=(Date.now()%2147483647)||1;s=game.init(rng);started=true;paused=false;render();startAuto();return s}
   if(!started||paused||s.over)return s;
   game.act(s,a,rng);render();return s;
 }
@@ -85,7 +87,7 @@ addEventListener('keydown',e=>{
 window.BotAPI={
   slug, getState:()=>JSON.parse(JSON.stringify(s)),
   listActions:()=>game.actions(s),
-  act:(a)=>{if(!started)startGame();paused=false;act(a);return window.BotAPI.getState()},
+  act:(a)=>{if(!started)startGame();paused=false;act(a);startAuto();return window.BotAPI.getState()},
   start:()=>{startGame();return window.BotAPI.getState()},started:()=>started,
   view:()=>game.view(s)
 };

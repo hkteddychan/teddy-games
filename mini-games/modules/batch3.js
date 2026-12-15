@@ -88,7 +88,7 @@ GAMES.push(
     view(s) {
       const items = [];
       s.platforms.forEach(function (p) {
-        items.push({ x: p.x, y: p.y, shape: 'rect', w: p.w, h: p.h, c: '#6d4c41', t: '' });
+        items.push({ x: p.x, y: p.y, shape: 'rect', anchor: 'tl', w: p.w, h: p.h, c: '#6d4c41', t: '' });
       });
       s.coins.forEach(function (c) {
         if (!c.taken) items.push({ x: c.x, y: c.y, r: 10, shape: 'circle', c: '#fdd835', t: '🪙' });
@@ -602,13 +602,13 @@ GAMES.push(
       const items = [];
       s.blocks.forEach(function (b, i) {
         items.push({
-          x: b.x, y: 360 - i * 24 + offset, shape: 'rect', w: b.w, h: 22,
+          x: b.x, y: 360 - i * 24 + offset, shape: 'rect', anchor: 'tl', w: b.w, h: 22,
           c: ['#ef5350', '#ab47bc', '#5c6bc0', '#26a69a', '#9ccc65', '#ffca28'][i % 6], t: ''
         });
       });
       if (!s.over) {
         items.push({
-          x: s.moving.x, y: 360 - s.blocks.length * 24 + offset, shape: 'rect',
+          x: s.moving.x, y: 360 - s.blocks.length * 24 + offset, shape: 'rect', anchor: 'tl',
           w: s.moving.w, h: 22, c: '#78909c', t: ''
         });
       }

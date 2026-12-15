@@ -2,6 +2,10 @@
 const GAMES=[];
 __GAMES_JS__
 const BY_SLUG={}; for(const g of GAMES) BY_SLUG[g.slug]=g;
+// GAMES_JS / CLIENT_JS 以 JSON string 嵌入（build.mjs 生成）：原文 escape（\n、\d 等）
+// 完整保留。切勿將 games code 直接塞入 template literal，否則 \n 變真換行造成
+// SyntaxError、\d 變 d 令 regex 失效（50 款全壞嘅根源）。
+const GAMES_JS = __GAMES_JS_JSON__;
 const CLIENT_JS = __CLIENT_JS__;
 function mkRng(seed){let x=seed%2147483647;if(x<=0)x+=2147483646;return()=>{x=(x*48271)%2147483647;return x/2147483647}}
 function pubState(g,s){return {slug:g.slug,title:g.title,score:s.score,over:!!s.over,msg:s.msg||'',state:s,view:g.view(s),actions:g.actions(s)}}
@@ -60,7 +64,7 @@ function playPage(g){
   <div id="lb" style="margin-top:28px"><h2>🏆 ${g.title} 天梯</h2>
   <div id="lbform" style="display:none;margin:12px 0"><input id="lbname" placeholder="輸入名字上天梯" maxlength="24"> <button class="abtn" id="lbsubmit">提交分數</button></div>
   <div id="lblist">載入中…</div></div>
-  <script>const GAMES=[];__GAMES_JS_INLINE__</script>
+  <script>const GAMES=[];${GAMES_JS}</script>
   <script>${CLIENT_JS}</script>`);
 }
 function docsPage(origin){
@@ -162,35 +166,6 @@ export default{
     if(path==='/api/leaderboards'){const stub=env.SESSIONS.get(env.SESSIONS.idFromName('main'));return stub.fetch(new Request('https://do/leaderboards',req))}
     if(path.startsWith('/mini/')){const g=BY_SLUG[path.split('/')[2]];return g?playPage(g):json({error:'unknown game'},404)}
     if(path==='/healthz')return json({ok:true,games:GAMES.length});
-    if(parts[0]==='leaderboard'){
-      const g=BY_SLUG[parts[1]];if(!g)return json({error:'unknown game'},404);
-      const key='lb:'+g.slug;
-      let list=await this.state.storage.get(key)||[];
-      if(req.method==='POST'){
-        const body=await req.json().catch(()=>({}));
-        const name=String(body.name||'無名玩家').slice(0,24);
-        let entry;
-        if(body.sessionId){
-          const rec=this.map.get(body.sessionId)||await this.state.storage.get(body.sessionId);
-          if(!rec||rec.slug!==g.slug)return json({error:'unknown session'},404);
-          if(!rec.state.over)return json({error:'game not finished'},409);
-          if(rec.submitted)return json({error:'already submitted'},409);
-          rec.submitted=true;this.map.set(body.sessionId,rec);await this.state.storage.put(body.sessionId,rec);
-          entry={name,score:rec.state.score,source:body.source==='bot'?'bot':'human',verified:true,date:new Date().toISOString()};
-        }else{
-          entry={name,score:Math.max(0,Math.floor(+body.score||0)),source:body.source==='bot'?'bot':'human',verified:false,date:new Date().toISOString()};
-        }
-        list.push(entry);list.sort((a,b)=>b.score-a.score);list=list.slice(0,50);
-        await this.state.storage.put(key,list);
-        return json({slug:g.slug,rank:list.indexOf(entry)+1,leaderboard:list.slice(0,20)},201);
-      }
-      return json({slug:g.slug,title:g.title,metric:'分數（高分排前）',leaderboard:list.slice(0,20)});
-    }
-    if(parts[0]==='leaderboards'){
-      const out={};
-      for(const g of GAMES){const l=await this.state.storage.get('lb:'+g.slug)||[];out[g.slug]=l[0]||null}
-      return json({tops:out});
-    }
     return json({error:'not found'},404);
   }
 };
