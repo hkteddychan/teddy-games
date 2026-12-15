@@ -8,8 +8,9 @@
 :root{--ink:#2b2118;--paper:#fff7e8;--teal:#0f766e;--coral:#e4572e;--gold:#f2b705;--red:#b91c1c}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#7c2d12,#1c1410 65%);color:var(--ink);min-height:100vh}
-.wrap{max-width:1040px;margin:0 auto;padding:18px 14px 28px}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;color:#fff7e8;margin:4px 2px 12px}
+.wrap{max-width:1040px;margin:0 auto;padding:10px 14px 20px}
+#lbTable{overflow-x:auto}#lbTable table{min-width:560px}#lbTable th,#lbTable td{padding:5px 10px;white-space:nowrap;border-bottom:1px solid #e7d7b8;text-align:left}#lbTable td.num,#lbTable th.num{text-align:right}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;color:#fff7e8;margin:2px 2px 8px}
 h1{font-size:clamp(26px,4vw,42px);margin:0;letter-spacing:.04em}
 h1 small{display:block;font-size:13px;letter-spacing:.28em;color:#fcd9a8;font-weight:600;margin-top:4px}
 .tag{font-size:14px;color:#ffe9c4;max-width:460px;line-height:1.55}
@@ -22,7 +23,7 @@ button.ghost{background:#fff}button.on{background:var(--teal);color:#fff}
 input,select,textarea{font:inherit;border:2px solid #3b2a1c;border-radius:10px;padding:8px 10px;background:#fff}
 textarea{width:100%;min-height:118px;font-size:12.5px;line-height:1.5}
 label{font-size:14px;font-weight:700}
-.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.hud{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
 .stat{background:var(--paper);border:2px solid #3b2a1c;border-radius:12px;padding:8px 12px;box-shadow:0 3px 0 #3b2a1c}
 .stat b{display:block;font-size:22px;line-height:1.1}.stat span{font-size:12px;color:#7a6753;letter-spacing:.12em}
 .stage{position:relative;border:3px solid #3b2a1c;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45);background:#f7e3bd}
@@ -56,7 +57,7 @@ a{color:#9a3412;font-weight:800}
 <button id="quickBtn" class="ghost">快速試玩 90 秒</button>
 <span id="status">揀模式開始</span>
 </div>
-<small class="note">單機：玩家一 WASD；2 人同屏玩家二方向鍵。聯機：WASD 或方向鍵控制自己。</small>
+<small class="note">單機：玩家一 WASD；2 人同屏玩家二方向鍵。聯機：WASD 或方向鍵控制自己，<b>最少 2 位玩家</b>先開始。<br>拎料／交貨要<b>貼近企定約半秒</b>，快速經過唔會拾取。計分：基礎分＋剩餘時間小費＋連擊加成；客人等唔切扣 60 分（最低分 0）兼斷連擊。難度分三段：熱身→繁忙→高峰。</small>
 </div>
 
 <div class="panel" id="onlinePanel" hidden>
@@ -84,6 +85,7 @@ a{color:#9a3412;font-weight:800}
 
 <div class="hud">
 <div class="stat"><span>分數 SCORE</span><b id="score">0</b></div>
+<div class="stat"><span>連擊 COMBO</span><b id="combo">×0</b></div>
 <div class="stat"><span>更次 SHIFT</span><b id="shift">1 / 3</b></div>
 <div class="stat"><span>剩餘時間 TIME</span><b id="time">2:00</b></div>
 <div class="stat"><span>完成訂單 ORDERS</span><b id="done">0</b></div>
@@ -94,17 +96,17 @@ a{color:#9a3412;font-weight:800}
 <button id="lbSubmit">提交分數上天梯</button><span id="lbMsg"></span></div>
 <small class="note">聯機分數由 server 結算驗證（全隊共用隊名提交一次）；單機提交會標明 local。</small>
 </div>
-<div class="panel">
-<h2>🏆 分數天梯</h2>
-<div id="lbTable">載入中…</div>
-<div class="row" style="margin-top:6px"><button id="lbRefresh" class="ghost">重新整理天梯</button>
-<a href="https://duo-cha-chaan-teng.teddy-spot.workers.dev/api/leaderboard" target="_blank" rel="noopener">天梯 API</a></div>
-</div>
 <div class="stage"><canvas id="game" width="960" height="600" aria-label="茶檔大作戰遊戲畫面"></canvas></div>
 
 <div class="pads" aria-hidden="true">
 <div class="pad" data-player="0"><button class="up" data-k="up">▲</button><button class="left" data-k="left">◀</button><button class="right" data-k="right">▶</button><button class="down" data-k="down">▼</button></div>
 <div class="pad" data-player="1"><button class="up" data-k="up">▲</button><button class="left" data-k="left">◀</button><button class="right" data-k="right">▶</button><button class="down" data-k="down">▼</button></div>
+</div>
+<div class="panel">
+<h2>🏆 分數天梯</h2>
+<div id="lbTable">載入中…</div>
+<div class="row" style="margin-top:6px"><button id="lbRefresh" class="ghost">重新整理天梯</button>
+<a href="https://duo-cha-chaan-teng.teddy-spot.workers.dev/api/leaderboard" target="_blank" rel="noopener">天梯 API</a></div>
 </div>
 </div>
 
@@ -123,17 +125,48 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- shared simulation (local modes) ---------- */
 function mkPlayer(x,y,i,name,type){return{x,y,r:22,color:COLORS[i%4],name,type:type||'human',carry:null,stand:0,face:1,bob:Math.random()*6,keys:{},goto:null}}
-function newOrder(S){const item=MENU[Math.floor(Math.random()*MENU.length)];const patience=Math.max(38,62-S.shift*7)+Math.random()*14;S.orders.push({item,got:[],patience,maxPatience:patience,id:Math.random().toString(36).slice(2)})}
-function freshState(players,quick){const S={phase:'playing',score:0,done:0,lost:0,combo:0,shift:1,timeLeft:quick?90:120,quick:!!quick,orders:[],players,spawnT:0,elapsed:0,msg:''};newOrder(S);newOrder(S);newOrder(S);return S}
+function rngNext(S){S.rngState=(S.rngState+0x6D2B79F5)>>>0;let t=S.rngState;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}
+function stageOf(S){return S.quick?(S.elapsed<30?1:S.elapsed<60?2:3):S.shift}
+const STAGE={1:{name:'熱身',spawn:9,patience:62,complex:.15},2:{name:'繁忙',spawn:6.5,patience:52,complex:.45},3:{name:'高峰',spawn:4.5,patience:44,complex:.7}};
+function newOrder(S){const st=STAGE[stageOf(S)];
+  const outstanding=new Set(S.orders.flatMap(o=>o.item.need.filter(id=>!o.got.includes(id))));
+  let pool=MENU.filter(m=>m.need.some(id=>!outstanding.has(id)));if(!pool.length)pool=MENU;
+  const simple=pool.filter(m=>m.pts<=110),complex=pool.filter(m=>m.pts>110);
+  const pick=(rngNext(S)<st.complex&&complex.length)?complex:(simple.length?simple:pool);
+  const item=pick[Math.floor(rngNext(S)*pick.length)];
+  const patience=st.patience+rngNext(S)*12;
+  S.orders.push({item,got:[],patience,maxPatience:patience,id:Math.random().toString(36).slice(2)})}
+function freshState(players,quick){const seed=(+new URLSearchParams(location.search).get('seed')>>>0)||((Math.random()*4294967295)>>>0);const S={phase:'playing',score:0,done:0,lost:0,combo:0,shift:1,timeLeft:quick?90:120,quick:!!quick,orders:[],players,spawnT:0,elapsed:0,msg:'',seed,rngState:seed,lastScore:null,stars:0};newOrder(S);newOrder(S);newOrder(S);return S}
 function deliver(S,p){
   const target=S.orders.filter(o=>o.item.need.includes(p.carry)&&!o.got.includes(p.carry)).sort((a,b)=>a.patience-b.patience)[0];
   if(!target){p.stand=-0.7;S.msg='冇單要'+ING[p.carry].n+'，去垃圾桶掉咗佢';return}
   target.got.push(p.carry);p.carry=null;p.stand=-0.35;
   if(target.got.length===target.item.need.length){
     S.orders=S.orders.filter(o=>o!==target);S.done++;S.combo++;
-    S.score+=target.item.pts+Math.round(60*(target.patience/target.maxPatience))+Math.min(50,(S.combo-1)*10);
-    S.msg=target.item.e+' '+target.item.n+' 完成！';newOrder(S);
+    const base=target.item.pts,tip=Math.round(60*clamp(target.patience/target.maxPatience,0,1)),comboBonus=Math.min(100,(S.combo-1)*15),total=base+tip+comboBonus;
+    S.score+=total;S.lastScore={item:target.item.n,base,tip,combo:S.combo,comboBonus,total};
+    S.msg=target.item.e+' '+target.item.n+' 完成！基礎'+base+'＋小費'+tip+(comboBonus?'＋連擊'+comboBonus:'')+'＝+'+total;newOrder(S);
   }
+}
+function gotoStep(p){ // route goto around the counter; stop at its edge to deliver
+  const g=p.goto; if(!g)return null;
+  const inX=x=>Math.abs(x-COUNTER.x)<COUNTER.w/2+26, inY=y=>Math.abs(y-COUNTER.y)<COUNTER.h/2+30;
+  if(inX(p.x)&&inY(p.y)&&inX(g.x)&&inY(g.y)){p.goto=null;return p}
+  let target=g;
+  if(inX(g.x)&&inY(g.y)){ // aim for nearest counter edge point instead of inside it
+    const edges=[[COUNTER.x-COUNTER.w/2-18,COUNTER.y],[COUNTER.x+COUNTER.w/2+18,COUNTER.y],
+      [COUNTER.x,COUNTER.y-COUNTER.h/2-18],[COUNTER.x,COUNTER.y+COUNTER.h/2+18]];
+    edges.sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.y)-Math.hypot(b[0]-p.x,b[1]-p.y));
+    target={x:edges[0][0],y:edges[0][1]};
+  }
+  let crosses=false;
+  for(let i=1;i<12;i++){const x=p.x+(target.x-p.x)*i/12,y=p.y+(target.y-p.y)*i/12;
+    if(Math.abs(x-COUNTER.x)<COUNTER.w/2+14&&Math.abs(y-COUNTER.y)<COUNTER.h/2+14){crosses=true;break}}
+  if(crosses){
+    const wy=p.y<COUNTER.y?COUNTER.y-COUNTER.h/2-64:COUNTER.y+COUNTER.h/2+64;
+    if(Math.abs(p.y-wy)>14)return{x:p.x,y:wy};
+  }
+  return target;
 }
 function botThink(S,p){
   p.keys={};
@@ -157,19 +190,19 @@ function stepSim(S,dt){
   if(S.phase!=='playing')return;
   S.elapsed+=dt;S.timeLeft-=dt;S.spawnT-=dt;
   if(S.timeLeft<=0){
-    if(S.quick||S.shift>=3){S.phase='over';S.msg='收檔！總分 '+S.score+'，完成 '+S.done+' 張單';return}
+    if(S.quick||S.shift>=3){S.phase='over';S.stars=S.score>=1800?3:S.score>=1000?2:S.score>=400?1:0;S.msg='收檔！'+'★'.repeat(S.stars)+'☆'.repeat(3-S.stars)+' 總分 '+S.score+'，完成 '+S.done+' 張單';return}
     S.shift++;S.timeLeft=120;S.orders=[];S.combo=0;S.players.forEach(p=>p.carry=null);
     newOrder(S);newOrder(S);newOrder(S);newOrder(S);S.msg='第 '+S.shift+' 更！';return;
   }
-  const cap=S.quick?3:3+S.shift;
-  if(S.spawnT<=0&&S.orders.length<cap){newOrder(S);S.spawnT=Math.max(2,9-S.shift)}
+  const cap=Math.min(6,2+S.players.length+stageOf(S)-1);
+  if(S.spawnT<=0&&S.orders.length<cap){newOrder(S);S.spawnT=STAGE[stageOf(S)].spawn}
   for(const o of[...S.orders]){o.patience-=dt;
-    if(o.patience<=0){S.orders=S.orders.filter(x=>x!==o);S.lost++;S.combo=0;S.score=Math.max(0,S.score-60);S.msg='客人等唔切走咗 −60';newOrder(S)}}
+    if(o.patience<=0){S.orders=S.orders.filter(x=>x!==o);S.lost++;S.combo=0;S.score=Math.max(0,S.score-60);S.msg='客人等唔切走咗，扣 60 分（最低分 0），連擊中斷';newOrder(S)}}
   for(const p of S.players){
     if(p.type==='bot'&&p.localBot)botThink(S,p);
     let dx=(p.keys.right?1:0)-(p.keys.left?1:0),dy=(p.keys.down?1:0)-(p.keys.up?1:0);
-    if(p.goto&&!dx&&!dy){const gx=p.goto.x-p.x,gy=p.goto.y-p.y;
-      if(Math.hypot(gx,gy)<10)p.goto=null;else{dx=gx;dy=gy}}
+    if(p.goto&&!dx&&!dy){const gt=gotoStep(p),gx=gt.x-p.x,gy=gt.y-p.y;
+      if(!p.goto||Math.hypot(p.goto.x-p.x,p.goto.y-p.y)<10)p.goto=null;else{dx=gx;dy=gy}}
     const len=Math.hypot(dx,dy);
     if(len){dx/=len;dy/=len;p.face=dx||p.face;p.bob+=dt*11;
       p.x=clamp(p.x+dx*238*dt,36,W-36);p.y=clamp(p.y+dy*238*dt,112,H-36);
@@ -193,8 +226,9 @@ let mode='menu',S=freshState([mkPlayer(380,330,0,'阿明'),mkPlayer(580,330,1,'�
 S.phase='lobby';
 let online={roomId:null,playerId:null,token:null,type:null,ws:null,state:null};
 function setStatus(t){$('status').textContent=t}
+function markMode(){[['mSolo','solo'],['mDuo','duo'],['mOnline','online']].forEach(([id,m])=>{const b=$(id);b.classList.toggle('on',mode===m);b.classList.toggle('ghost',mode!==m)})}
 function startLocal(solo,quick){
-  closeOnline();mode=solo?'solo':'duo';$('onlinePanel').hidden=true;
+  closeOnline();mode=solo?'solo':'duo';markMode();$('onlinePanel').hidden=true;
   const p2=mkPlayer(580,330,1,solo?'Bot 阿珍':'阿珍',solo?'bot':'human');
   if(solo)p2.localBot=true;
   S=freshState([mkPlayer(380,330,0,'阿明'),p2],quick);
@@ -203,13 +237,13 @@ function startLocal(solo,quick){
 $('mSolo').onclick=()=>startLocal(true,false);
 $('mDuo').onclick=()=>startLocal(false,false);
 $('quickBtn').onclick=()=>startLocal(mode!=='duo',true);
-$('mOnline').onclick=()=>{mode='online';$('onlinePanel').hidden=false;setStatus('聯機：建房、入房或觀戰')};
+$('mOnline').onclick=()=>{mode='online';markMode();$('onlinePanel').hidden=false;setStatus('聯機：建房、入房或觀戰')};
 
 const KEYMAP=[{w:'up',a:'left',s:'down',d:'right'},{arrowup:'up',arrowleft:'left',arrowdown:'down',arrowright:'right'}];
-const myDir={};
+const myDir={};let inputSeq=0;
 function sendDir(){
   if(mode!=='online'||online.type==='spectator')return;
-  if(online.ws&&online.ws.readyState===1)online.ws.send(JSON.stringify({type:'input',dir:myDir}));
+  if(online.ws&&online.ws.readyState===1)online.ws.send(JSON.stringify({type:'input',dir:myDir,seq:++inputSeq}));
 }
 addEventListener('keydown',e=>{
   if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
@@ -277,7 +311,7 @@ function connectWs(){
   const q='?room='+encodeURIComponent(online.roomId)+(online.token?'&token='+encodeURIComponent(online.token):'&spectator=1&name='+encodeURIComponent($('pname').value||'觀眾'));
   const ws=new WebSocket(WSAPI+'/ws'+q);online.ws=ws;
   ws.onmessage=e=>{try{const m=JSON.parse(e.data);
-    if(m.type==='state'){online.state=m.state;showRoom(m.state);
+    if(m.type==='state'){online.prev=online.state;online.prevAt=Date.now();online.state=m.state;showRoom(m.state);
       setStatus(m.state.phase==='playing'?'聯機進行中':m.state.phase==='over'?'完局':'等齊人（'+m.state.players.length+'/'+m.state.maxPlayers+'）')}
   }catch(_){}};
   ws.onclose=()=>{if(mode==='online'&&online.roomId)setTimeout(()=>{if(online.roomId)connectWs()},2000)};
@@ -285,7 +319,7 @@ function connectWs(){
 function closeOnline(){online.roomId=null;online.token=null;online.playerId=null;online.state=null;
   if(online.ws)try{online.ws.close()}catch(_){}online.ws=null}
 async function enterRoom(d,type){
-  online.roomId=d.roomId;online.playerId=d.playerId||null;online.token=d.token||null;online.type=type;
+  mode='online';markMode();online.roomId=d.roomId;online.playerId=d.playerId||null;online.token=d.token||null;online.type=type;
   mode='online';$('onlinePanel').hidden=false;
   if(d.state){online.state=d.state;showRoom(d.state)}
   connectWs();
@@ -329,20 +363,23 @@ function draw(S){
   for(let x=0;x<W;x+=48)for(let y=96;y<H;y+=48){ctx.fillStyle=((x+y)/48)%2?'#eed9ae':'#f7e7c6';ctx.fillRect(x,y,48,48)}
   ctx.fillStyle='#3b2a1c';ctx.fillRect(0,0,W,96);
   ctx.fillStyle='#fcd9a8';ctx.font='700 15px "Noto Sans TC",sans-serif';ctx.textAlign='left';
-  ctx.fillText('訂單 ORDER',18,26);
+  ctx.fillText('訂單 ORDER · '+(S.stageName||STAGE[stageOf(S)].name)+'段',18,26);
   if(S.combo>=2){ctx.fillStyle='#f2b705';ctx.textAlign='right';ctx.fillText('連擊 ×'+S.combo,W-18,26)}
   if(S.msg){ctx.fillStyle='#ffe9c4';ctx.font='700 14px "Noto Sans TC",sans-serif';ctx.textAlign='center';ctx.fillText(S.msg,W/2,26)}
   (S.orders||[]).slice(0,6).forEach((o,i)=>{
     const x=18+i*154,y=36,w=142,h=50;
-    rr(x,y,w,h,10);ctx.fillStyle='#fff7e8';ctx.fill();
-    ctx.strokeStyle=o.patience<12?'#b91c1c':'#3b2a1c';ctx.lineWidth=o.patience<12?3:2;ctx.stroke();
+    const frac=clamp(o.patience/o.maxPatience,0,1),urgent=o.patience<10;
+    rr(x,y,w,h,10);ctx.fillStyle=urgent&&(Date.now()/300|0)%2?'#fee2e2':'#fff7e8';ctx.fill();
+    ctx.strokeStyle=urgent?'#b91c1c':frac<.45?'#d97706':'#0f766e';ctx.lineWidth=urgent?3:2;ctx.stroke();
     ctx.fillStyle='#2b2118';ctx.font='700 16px "Noto Sans TC",sans-serif';ctx.textAlign='left';
     ctx.fillText(o.item.e+' '+o.item.n,x+9,y+21);
     ctx.font='14px "Noto Sans TC",sans-serif';
     o.item.need.forEach((id,j)=>{const got=o.got.includes(id);ctx.globalAlpha=got?.35:1;
       ctx.fillText((got?'✓':'')+ING[id].e+ING[id].n,x+9+j*66,y+42);ctx.globalAlpha=1});
-    rr(x+8,y+h-6,(w-16)*clamp(o.patience/o.maxPatience,0,1),4,2);
-    ctx.fillStyle=o.patience<12?'#b91c1c':'#0f766e';ctx.fill();
+    rr(x+8,y+h-6,(w-16)*frac,4,2);
+    ctx.fillStyle=urgent?'#b91c1c':frac<.45?'#d97706':'#0f766e';ctx.fill();
+    ctx.fillStyle=urgent?'#b91c1c':'#574433';ctx.font='700 12px sans-serif';ctx.textAlign='right';
+    ctx.fillText(Math.ceil(o.patience)+'s',x+w-8,y+21);ctx.textAlign='left';
   });
   for(const s of STATIONS){const ing=ING[s.id];
     rr(s.x-46,s.y-34,92,68,12);ctx.fillStyle='#fff7e8';ctx.fill();ctx.strokeStyle='#3b2a1c';ctx.lineWidth=2;ctx.stroke();
@@ -370,9 +407,10 @@ function draw(S){
     ctx.strokeStyle='#3b2a1c';ctx.lineWidth=2;ctx.stroke();
     ctx.fillStyle='#2b2118';ctx.font='700 13px "Noto Sans TC",sans-serif';ctx.textAlign='center';
     ctx.fillText((p.type==='bot'?'🤖 ':'')+p.name,p.x,p.y+40);
-    if(p.carry){rr(p.x-27,p.y-62+bobY,54,30,9);ctx.fillStyle='#fff';ctx.fill();
+    if(p.carry){const bx=clamp(p.x,44,W-44),by=Math.max(112,p.y-62+bobY);
+      rr(bx-38,by,76,32,9);ctx.fillStyle='#fff';ctx.fill();
       ctx.strokeStyle=p.color;ctx.lineWidth=2.5;ctx.stroke();
-      ctx.font='17px sans-serif';ctx.fillText(ING[p.carry].e+' '+ING[p.carry].n,p.x,p.y-41+bobY)}
+      ctx.font='700 16px "Noto Sans TC",sans-serif';ctx.fillText(ING[p.carry].e+' '+ING[p.carry].n,bx,by+22)}
   }
   if(S.phase==='lobby'||S.phase==='over'){
     ctx.fillStyle='rgba(28,18,10,.45)';ctx.fillRect(0,96,W,H-96);
@@ -381,24 +419,30 @@ function draw(S){
   }
 }
 function hud(S){
-  $('score').textContent=S.score||0;
+  $('score').textContent=S.score||0;$('combo').textContent='×'+(S.combo||0);
   $('shift').textContent=S.quick?'試玩':(S.shift||1)+' / 3';
   const t=Math.max(0,Math.ceil(S.timeLeft||0));
   $('time').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
   $('done').textContent=S.done||0;
 }
+function interpState(){ // render between server snapshots (100ms tick)
+  const cur=online.state,prev=online.prev;if(!prev||!cur.players||!prev.players)return cur;
+  const t=clamp((Date.now()-(online.prevAt||0))/100,0,1);
+  const players=cur.players.map(cp=>{const pp=prev.players.find(x=>x.id===cp.id);
+    return pp?{...cp,x:pp.x+(cp.x-pp.x)*t,y:pp.y+(cp.y-pp.y)*t}:cp});
+  return {...cur,players}}
 let last=0;
 function frame(ts){
   const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
-  if(mode==='online'&&online.state){draw(online.state);hud(online.state);maybeShowEnd(online.state,'online-'+online.roomId+'-'+online.state.score)}
+  if(mode==='online'&&online.state){draw(interpState());hud(online.state);maybeShowEnd(online.state,'online-'+online.roomId+'-'+online.state.score)}
   else{stepSim(S,dt);draw(S);hud(S);maybeShowEnd(S,'local-'+S.elapsed.toFixed(0)+'-'+S.score)}
   /* leaderboard */
 let lbShownFor='';
 async function loadLb(){
   try{const d=await api('/api/leaderboard?limit=20');
     const rows=d.leaderboard||[];
-    $('lbTable').innerHTML=rows.length?('<table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th align="left">#</th><th align="left">名字</th><th align="right">分數</th><th align="right">訂單</th><th align="left">模式</th><th align="left">日期</th></tr>'+
-      rows.map((e,i)=>'<tr><td>'+(i+1)+'</td><td>'+e.name.replace(/</g,'&lt;')+(e.verified?' ✓':'')+'</td><td align="right"><b>'+e.score+'</b></td><td align="right">'+e.done+'</td><td>'+({online:'聯機','local-solo':'單機1人','local-duo':'單機2人'}[e.mode]||e.mode)+' '+e.players+'人'+(e.verified?'':'（local）')+'</td><td>'+String(e.date).slice(0,10)+'</td></tr>').join('')+'</table>')
+    $('lbTable').innerHTML=rows.length?('<table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th align="left">#</th><th align="left">名字</th><th class="num">分數</th><th class="num">訂單</th><th align="left">模式</th><th align="left">日期</th></tr>'+
+      rows.map((e,i)=>'<tr><td>'+(i+1)+'</td><td>'+e.name.replace(/</g,'&lt;')+(e.verified?' ✓':'')+'</td><td class="num"><b>'+e.score+'</b></td><td class="num">'+e.done+'</td><td>'+({online:'聯機','local-solo':'單機1人','local-duo':'單機2人'}[e.mode]||e.mode)+' '+e.players+'人'+(e.verified?'':'（local）')+'</td><td>'+String(e.date).slice(0,10)+'</td></tr>').join('')+'</table>')
       :'未有紀錄，快啲開局上榜！';
   }catch(e){$('lbTable').textContent='天梯載入失敗'}
 }
